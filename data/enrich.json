@@ -48,45 +48,24 @@
    "spec_url": "https://www.shelfdrilling.com/rig/compact-driller/"
   },
   "deepsea-aberdeen": {
-   "image": "https://www.odfjelldrilling.com/wp-content/uploads/2022/03/deepsea-aberdeen-3-scaled.jpg",
-   "image_credit": "Odfjell Drilling",
-   "image_page": "https://www.odfjelldrilling.com/rig/deepsea-aberdeen/",
    "spec_url": "https://www.odfjelldrilling.com/rig/deepsea-aberdeen/"
   },
   "deepsea-atlantic": {
-   "image": "https://www.odfjelldrilling.com/wp-content/uploads/2022/03/odl-rig-03-1-1024x575.jpg",
-   "image_credit": "Odfjell Drilling",
-   "image_page": "https://www.odfjelldrilling.com/rig/deepsea-atlantic/",
    "spec_url": "https://www.odfjelldrilling.com/rig/deepsea-atlantic/"
   },
   "deepsea-bergen": {
-   "image": "https://www.odfjelldrilling.com/wp-content/uploads/2022/03/bollstaklokken-22-1024x767.jpg",
-   "image_credit": "Odfjell Drilling",
-   "image_page": "https://www.odfjelldrilling.com/rig/deepsea-bollsta/",
    "spec_url": "https://www.odfjelldrilling.com/rig/deepsea-bollsta/"
   },
   "deepsea-mira": {
-   "image": "https://www.odfjelldrilling.com/wp-content/uploads/2022/03/img-0965-scaled.jpg",
-   "image_credit": "Odfjell Drilling",
-   "image_page": "https://www.odfjelldrilling.com/rig/deepsea-mira/",
    "spec_url": "https://www.odfjelldrilling.com/rig/deepsea-mira/"
   },
   "deepsea-nordkapp": {
-   "image": "https://www.odfjelldrilling.com/wp-content/uploads/2022/03/odl-rig-08-scaled.jpg",
-   "image_credit": "Odfjell Drilling",
-   "image_page": "https://www.odfjelldrilling.com/rig/deepsea-nordkapp/",
    "spec_url": "https://www.odfjelldrilling.com/rig/deepsea-nordkapp/"
   },
   "deepsea-stavanger": {
-   "image": "https://www.odfjelldrilling.com/wp-content/uploads/2022/03/odl-rig-11-1-scaled.jpg",
-   "image_credit": "Odfjell Drilling",
-   "image_page": "https://www.odfjelldrilling.com/rig/deepsea-stavanger/",
    "spec_url": "https://www.odfjelldrilling.com/rig/deepsea-stavanger/"
   },
   "deepsea-yantai": {
-   "image": "https://www.odfjelldrilling.com/wp-content/uploads/2022/03/odl-rig-12-wide-v02-scaled.jpg",
-   "image_credit": "Odfjell Drilling",
-   "image_page": "https://www.odfjelldrilling.com/rig/deepsea-yantai/",
    "spec_url": "https://www.odfjelldrilling.com/rig/deepsea-yantai/"
   },
   "deepwater-aquila": {},
@@ -115,12 +94,7 @@
   "gersemi": {},
   "gilbert-rowe": {},
   "gold-star": {},
-  "grid": {
-   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/2010_Events_montage_16-grid_version.jpg/1280px-2010_Events_montage_16-grid_version.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "image_credit": "From a variety of images credited above.",
-   "image_license": "CC BY 4.0",
-   "image_page": "https://commons.wikimedia.org/wiki/File:2010_Events_montage_16-grid_version.jpg"
-  },
+  "grid": {},
   "groa": {},
   "gunnlod": {},
   "hank-boswell": {},
@@ -128,9 +102,6 @@
    "spec_url": "https://www.shelfdrilling.com/rig/harvey-h-ward/"
   },
   "hercules": {
-   "image": "https://www.odfjelldrilling.com/wp-content/uploads/2023/01/dji-0335-scaled.jpg",
-   "image_credit": "Odfjell Drilling",
-   "image_page": "https://www.odfjelldrilling.com/rig/hercules/",
    "spec_url": "https://www.odfjelldrilling.com/rig/hercules/"
   },
   "high-island-ii": {
@@ -161,179 +132,48 @@
   "kingdom-1": {},
   "kingdom-2": {},
   "laguna-star": {},
-  "lone-star": {
-   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Lone_Star_Park_panorama.jpg/1280px-Lone_Star_Park_panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "image_credit": "Allspamme",
-   "image_license": "CC BY-SA 3.0",
-   "image_page": "https://commons.wikimedia.org/wiki/File:Lone_Star_Park_panorama.jpg"
-  },
+  "lone-star": {},
   "mad-dog": {},
   "main-pass-iv": {
    "spec_url": "https://www.shelfdrilling.com/rig/main-pass-iv/"
   },
-  "mist": {
-   "image": "https://upload.wikimedia.org/wikipedia/commons/3/35/Oil_Platform_in_mist%2C_Cromarty_Firth_near_Rosskeen_-_geograph.org.uk_-_851812.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "image_credit": "Peter Bond",
-   "image_license": "CC BY-SA 2.0",
-   "image_page": "https://commons.wikimedia.org/wiki/File:Oil_Platform_in_mist,_Cromarty_Firth_near_Rosskeen_-_geograph.org.uk_-_851812.jpg"
-  },
+  "mist": {},
   "natt": {},
-  "njord": {
-   "image": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Njord.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "image_credit": "Znuddel",
-   "image_license": "CC BY-SA 4.0",
-   "image_page": "https://commons.wikimedia.org/wiki/File:Njord.jpg"
-  },
-  "noble-blackhawk": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-BlackHawk.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-blackhawk/"
-  },
-  "noble-blackhornet": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-BlackHornet.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-blackhornet/"
-  },
-  "noble-blacklion": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-BlackLion.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-blacklion/"
-  },
-  "noble-blackrhino": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-BlackRhino.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-blackrhino/"
-  },
-  "noble-bob-douglas": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-Bob-Douglas.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-bob-douglas/"
-  },
-  "noble-claus-bachmann": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-Claus-Bachmann.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-claus-bachmann/"
-  },
-  "noble-courage": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-Courage.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-courage/"
-  },
-  "noble-deliverer": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-Deliverer.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-deliverer/"
-  },
-  "noble-developer": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-Developer.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-developer/"
-  },
-  "noble-discoverer": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-Discoverer.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-discoverer/"
-  },
-  "noble-don-taylor": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-Don-Taylor.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-don-taylor/"
-  },
-  "noble-endeavor": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-Endeavor.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-endeavor/"
-  },
-  "noble-faye-kozack": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-Faye-Kozack.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-faye-kozack/"
-  },
-  "noble-gerry-de-souza": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-Gerry-de-Souza.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-gerry-de-souza/"
-  },
-  "noble-globetrotter-i": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-Globetrotter-I.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-globetrotter-i/"
-  },
-  "noble-innovator": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-Innovator.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-innovator/"
-  },
-  "noble-integrator": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-Integrator.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-integrator/"
-  },
-  "noble-interceptor": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-Interceptor.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-interceptor/"
-  },
-  "noble-intrepid": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-Intrepid.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-intrepid/"
-  },
-  "noble-invincible": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/03/Noble-Invincible.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-invincible/"
-  },
-  "noble-patriot": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-Patriot.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-patriot/"
-  },
-  "noble-sam-croft": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-Sam-Croft.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-sam-croft/"
-  },
-  "noble-stanley-lafosse": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-Stanley-Lafosse.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-stanley-lafosse/"
-  },
-  "noble-tom-madden": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-Tom-Madden.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-tom-madden/"
-  },
-  "noble-valiant": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/03/Noble-Valiant.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-valiant/"
-  },
-  "noble-venturer": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/03/Noble-Venturer.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-venturer/"
-  },
-  "noble-viking": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/03/Noble-Viking.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-viking/"
-  },
-  "noble-voyager": {
-   "image": "https://noblecorp.com/wp-content/uploads/2026/03/Noble-Voyager.webp",
-   "image_credit": "Noble Corporation",
-   "image_page": "https://noblecorp.com/rig/noble-voyager/"
-  },
+  "njord": {},
+  "noble-blackhawk": {},
+  "noble-blackhornet": {},
+  "noble-blacklion": {},
+  "noble-blackrhino": {},
+  "noble-bob-douglas": {},
+  "noble-claus-bachmann": {},
+  "noble-courage": {},
+  "noble-deliverer": {},
+  "noble-developer": {},
+  "noble-discoverer": {},
+  "noble-don-taylor": {},
+  "noble-endeavor": {},
+  "noble-faye-kozack": {},
+  "noble-gerry-de-souza": {},
+  "noble-globetrotter-i": {},
+  "noble-innovator": {},
+  "noble-integrator": {},
+  "noble-interceptor": {},
+  "noble-intrepid": {},
+  "noble-invincible": {},
+  "noble-patriot": {},
+  "noble-sam-croft": {},
+  "noble-stanley-lafosse": {},
+  "noble-tom-madden": {},
+  "noble-valiant": {},
+  "noble-venturer": {},
+  "noble-viking": {},
+  "noble-voyager": {},
   "norve": {},
   "ocean-rig-apollo": {},
   "ocean-rig-athena": {},
   "ocean-rig-mylos": {},
   "odin": {},
   "parameswara": {
-   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Rig_Parameswara_-_panoramio.jpg/1280px-Rig_Parameswara_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "image_credit": "---=XEON=---",
-   "image_license": "CC BY 3.0",
-   "image_page": "https://commons.wikimedia.org/wiki/File:Rig_Parameswara_-_panoramio.jpg",
    "spec_url": "https://www.shelfdrilling.com/rig/parameswara/"
   },
   "petrobras-10000": {},
@@ -389,55 +229,27 @@
   "sonangol-libongos": {},
   "sonangol-quenguela": {},
   "stena-carron": {
-   "image": "https://www.stena-drilling.com/wp-content/uploads/2020/10/DJI_0004.jpg",
-   "image_credit": "Stena Drilling",
-   "image_page": "https://www.stena-drilling.com/fleet/stena-carron/",
    "spec_url": "https://www.stena-drilling.com/fleet/stena-carron/"
   },
   "stena-don": {
-   "image": "https://www.stena-drilling.com/wp-content/uploads/2020/10/DJI_0004.jpg",
-   "image_credit": "Stena Drilling",
-   "image_page": "https://www.stena-drilling.com/fleet/stena-don/",
    "spec_url": "https://www.stena-drilling.com/fleet/stena-don/"
   },
   "stena-drillmax": {
-   "image": "https://www.stena-drilling.com/wp-content/uploads/2020/10/DJI_0004.jpg",
-   "image_credit": "Stena Drilling",
-   "image_page": "https://www.stena-drilling.com/fleet/stena-drillmax/",
    "spec_url": "https://www.stena-drilling.com/fleet/stena-drillmax/"
   },
   "stena-evolution": {
-   "image": "https://www.stena-drilling.com/wp-content/uploads/2020/10/DJI_0004.jpg",
-   "image_credit": "Stena Drilling",
-   "image_page": "https://www.stena-drilling.com/fleet/stena-evolution/",
    "spec_url": "https://www.stena-drilling.com/fleet/stena-evolution/"
   },
   "stena-forth": {
-   "image": "https://www.stena-drilling.com/wp-content/uploads/2020/10/DJI_0004.jpg",
-   "image_credit": "Stena Drilling",
-   "image_page": "https://www.stena-drilling.com/fleet/stena-forth/",
    "spec_url": "https://www.stena-drilling.com/fleet/stena-forth/"
   },
   "stena-icemax": {
-   "image": "https://www.stena-drilling.com/wp-content/uploads/2020/10/DJI_0004.jpg",
-   "image_credit": "Stena Drilling",
-   "image_page": "https://www.stena-drilling.com/fleet/stena-icemax/",
    "spec_url": "https://www.stena-drilling.com/fleet/stena-icemax/"
   },
   "stena-spey": {},
-  "thor": {
-   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Thor_Barge_in_Gaillard_Cut.JPG/1280px-Thor_Barge_in_Gaillard_Cut.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "image_credit": "Jean-Philippe Boulet",
-   "image_license": "CC BY 3.0",
-   "image_page": "https://commons.wikimedia.org/wiki/File:Thor_Barge_in_Gaillard_Cut.JPG"
-  },
+  "thor": {},
   "thunder-horse": {},
-  "transocean-barents": {
-   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Transocean_Barents.jpg/1280px-Transocean_Barents.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "image_credit": "Fiver, der Hellseher",
-   "image_license": "CC BY-SA 4.0",
-   "image_page": "https://commons.wikimedia.org/wiki/File:Transocean_Barents.jpg"
-  },
+  "transocean-barents": {},
   "transocean-enabler": {},
   "transocean-encourage": {},
   "transocean-endurance": {},
@@ -497,12 +309,7 @@
   "var": {},
   "west-aquarius": {},
   "west-auriga": {},
-  "west-capella": {
-   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Drillship_West_Capella_in_Brunei_Bay%2C_April_2025_01.jpg/1280px-Drillship_West_Capella_in_Brunei_Bay%2C_April_2025_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "image_credit": "Calistemon",
-   "image_license": "CC BY-SA 4.0",
-   "image_page": "https://commons.wikimedia.org/wiki/File:Drillship_West_Capella_in_Brunei_Bay,_April_2025_01.jpg"
-  },
+  "west-capella": {},
   "west-carina": {},
   "west-eclipse": {},
   "west-elara": {},

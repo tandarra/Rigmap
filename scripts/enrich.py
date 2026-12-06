@@ -100,7 +100,7 @@ def find_spec(rig):
     return None
 
 
-def commons(name, typ):
+def commons(name, typ, ops_name=""):
     q = f'"{name}" {"drilling rig" if typ != "drillship" else "drillship"}'
     r = get("https://commons.wikimedia.org/w/api.php", params={
         "action": "query", "format": "json", "generator": "search", "gsrsearch": q,
@@ -115,7 +115,8 @@ def commons(name, typ):
         ii = (p.get("imageinfo") or [{}])[0]
         if ii.get("mime") not in ("image/jpeg", "image/png", "image/webp"):
             continue
-        if all(t in norm(title) for t in toks):
+        rigword = re.search(r"rig|jack|drill|semi|platform|" + re.escape(norm(ops_name)), norm(title))
+        if all(t in norm(title) for t in toks) and (len(toks) >= 2 and rigword or len(toks) >= 2 and len(norm(name)) >= 10 or rigword and len(toks) >= 1 and re.search(r"rig|jack|drill", norm(title))):
             md = ii.get("extmetadata", {})
             strip = lambda v: re.sub(r"<[^>]+>", "", (md.get(v) or {}).get("value", "")).strip()
             return {"image": ii.get("thumburl") or ii.get("url"), "image_page": ii.get("descriptionurl"),
@@ -148,11 +149,18 @@ for rig in rigs:
         if img:
             e.update({"image": img, "image_credit": ops[rig["operator"]]["name"], "image_page": spec})
         else:
-            c = commons(rig["name"], rig["type"])
+            c = commons(rig["name"], rig["type"], ops[rig["operator"]]["name"].split()[0])
             if c:
                 e.update(c)
     print(rig["id"], "spec" if e.get("spec_url") else "-", "img" if e.get("image") else "-")
     out["rigs"][rig["id"]] = e
+
+from collections import Counter
+dupes = Counter(v.get("image") for v in out["rigs"].values() if v.get("image"))
+for v in out["rigs"].values():
+    if v.get("image") and dupes[v["image"]] > 1:
+        for k in ("image", "image_credit", "image_page", "image_license"):
+            v.pop(k, None)
 
 out["updated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 out_path.write_text(json.dumps(out, indent=1, sort_keys=True))
