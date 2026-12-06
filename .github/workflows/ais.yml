@@ -1,0 +1,37 @@
+name: AIS positions (Norway)
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: "Collection time in seconds"
+        default: "720"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "pyais>=2.6"
+      - run: python scripts/ais_norway.py "${{ github.event.inputs.seconds || '720' }}"
+      - name: Commit if changed
+        run: |
+          git config user.name "rigmap-bot"
+          git config user.email "rigmap-bot@users.noreply.github.com"
+          git add data/ais.json data/mmsi_cache.json
+          git diff --cached --quiet && exit 0
+          git commit -m "AIS update $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase && git push

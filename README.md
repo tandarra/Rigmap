@@ -1,0 +1,60 @@
+# RigMap — offshore drilling fleet map
+
+Interactive map of offshore drilling rigs (drillships, semisubmersibles, jackups and managed platform rigs) with the contractor, client, contract dates, disclosed dayrates, specs, photos and position. It's a static site with a small optional Cloudflare function, hosted on **Cloudflare Pages**.
+
+## What's in it
+
+| File | What it is |
+|---|---|
+| `data/rigs.csv` | **The fleet dataset.** One row per rig. Edit it on GitHub, which shows it as a table. |
+| `data/operators.json` | Each drilling contractor's name, brand colour, fleet page, and latest fleet status report link and date. |
+| `data/ais.json` | Live AIS positions, written by the AIS workflow. |
+| `data/mmsi_cache.json` | MMSI-to-rig matches the AIS workflow has learned. |
+| `data/enrich.json` | Photos, spec-sheet links and logos, written by the enrich workflow. |
+| `functions/api/positions.js` | Optional paid or free AIS provider slot (Cloudflare Pages Function). |
+| `scripts/` | Data scripts: `seed_rigs.py` (initial dataset), `ais_norway.py`, `enrich.py`. |
+
+Coverage at launch: 208 rigs from Transocean, Valaris (including ARO Drilling), Noble, Seadrill (including Sonadrill), Borr, Shelf Drilling/ADES, Odfjell, Stena and Constellation.
+
+## Where positions come from
+
+When a rig has more than one position, the map uses them in this order:
+
+1. **Live AIS, Norway.** `ais.yml` runs every 6 hours. It listens to the Norwegian Coastal Administration's open AIS stream (Kystverket) for 12 minutes, learns each rig's MMSI from its broadcast name, and saves positions. This covers the Norwegian shelf only.
+2. **Optional provider** (`/api/positions`). Add one of these as a secret in Cloudflare Pages:
+   - `VESSELFINDER_KEY`: paid; terrestrial and satellite AIS, so it reaches rigs worldwide.
+   - `AISHUB_USER`: free if you feed AISHub from your own receiver.
+
+   Results are cached for 6 hours. The provider can only look up rigs that have an `imo` or `mmsi`, either in `rigs.csv` or learned in `mmsi_cache.json`. Fill those in as you find them.
+3. **Approximate.** If there's no AIS fix, the rig is placed at the region named in the contractor's fleet status report, with a small offset so markers don't stack. These rigs are labelled **APPROX** on the map.
+
+Every rig also links to MarineTraffic and VesselFinder for its current position.
+
+## Deploying on Cloudflare Pages
+
+1. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git** and pick `tandarra/rigmap`.
+2. Set the framework preset to **None**, leave the build command empty, and set the output directory to `/`.
+3. Optional: add a custom domain, such as `rigmap.tandarra.net`.
+4. Optional: add `VESSELFINDER_KEY` or `AISHUB_USER` under **Settings → Variables and Secrets**.
+
+Each workflow commit to `data/` triggers a redeploy automatically.
+
+## Updating the fleet data
+
+Fleet status reports come out quarterly. Edit the affected rows in `data/rigs.csv`, and update `fsr_url`/`fsr_date` in `operators.json`.
+
+Status values are `operating`, `contracted` (contract starts in the future), `available`, `stacked`, `sold` and `unknown`.
+
+To set a value by hand, fill these optional columns:
+
+- `spec_url`, `image`: a spec sheet or photo of your choice.
+- `imo`, `mmsi`: AIS identifiers.
+- `tour_url`: a virtual tour link. rig-tours.com currently hosts one generic jackup walkthrough, so every jackup links to it.
+
+## Caveats
+
+- Contract and dayrate information comes from the contractors' public fleet status reports. Each operator's report date is shown in the app.
+- Shelf Drilling's latest standalone report is from August 2025, before ADES acquired it. Those rows are marked **Unverified**.
+- Transocean and Valaris are combining. The legacy Valaris fleet status report is now hosted on deepwater.com.
+- Photos come from operator websites, through the `og:image` tag on each rig's spec page, or from Wikimedia Commons with the author and licence shown.
+- This project is not affiliated with any operator.

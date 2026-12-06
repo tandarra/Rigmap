@@ -1,0 +1,161 @@
+"""Enrich rigs with spec-sheet links, photos and operator logos.
+
+For each rig (unless the CSV already sets spec_url / image):
+  * spec page: find a link on the operator's fleet page whose text matches the
+    rig name, then try common URL patterns; a page counts only if it returns
+    200 and mentions the rig name.
+  * photo: the spec page's og:image (operator's own photo), else the best
+    Wikimedia Commons match (with author + licence for attribution).
+Operator logos: apple-touch-icon / icon links from the operator homepage.
+
+Writes data/enrich.json. Runs in GitHub Actions (needs open internet).
+"""
+import csv, json, re, time, pathlib, html
+from urllib.parse import urljoin, quote
+
+import requests
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+UA = {"User-Agent": "Mozilla/5.0 (compatible; tandarra-rigmap/1.0; +https://github.com/tandarra/rigmap)"}
+S = requests.Session(); S.headers.update(UA)
+
+rigs = list(csv.DictReader(open(ROOT / "data/rigs.csv")))
+ops = json.loads((ROOT / "data/operators.json").read_text())
+out_path = ROOT / "data/enrich.json"
+out = json.loads(out_path.read_text()) if out_path.exists() else {}
+out.setdefault("rigs", {}); out.setdefault("operators", {})
+
+PATTERNS = {
+    "transocean": ["https://www.deepwater.com/fleet/{s}", "https://www.deepwater.com/fleet/{s2}"],
+    "valaris": ["https://www.valaris.com/fleet/{s}", "https://www.valaris.com/fleet/{s}/", "https://www.valaris.com/our-fleet/{s}"],
+    "noble": ["https://noblecorp.com/rig/{s}/"],
+    "seadrill": ["https://www.seadrill.com/fleet/{s}/", "https://www.seadrill.com/our-fleet/{s}/", "https://www.seadrill.com/rig/{s}/"],
+    "borr": ["https://www.borrdrilling.com/fleet/{s}/", "https://www.borrdrilling.com/rig/{s}/", "https://www.borrdrilling.com/rigs/{s}/"],
+    "shelf": ["https://www.shelfdrilling.com/rig/{s}/", "https://www.shelfdrilling.com/fleet/{s}/"],
+    "odfjell": ["https://www.odfjelldrilling.com/our-fleet/{s}/", "https://www.odfjelldrilling.com/our-fleet/our-fleet2/{s}/"],
+    "stena": ["https://www.stena-drilling.com/fleet/{s}/", "https://www.stena-drilling.com/{s}/"],
+    "constellation": [],
+}
+
+
+def norm(s):
+    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def get(url, **kw):
+    try:
+        r = S.get(url, timeout=20, allow_redirects=True, **kw)
+        time.sleep(0.4)
+        return r
+    except Exception:
+        return None
+
+
+page_cache = {}
+def page(url):
+    if url not in page_cache:
+        r = get(url)
+        page_cache[url] = r.text if r is not None and r.status_code == 200 and "html" in r.headers.get("content-type", "") else None
+    return page_cache[url]
+
+
+def mentions(text, name):
+    return text is not None and norm(name) in norm(re.sub(r"<[^>]+>", " ", text))
+
+
+def og_image(text, base):
+    m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', text or "", re.I) or \
+        re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image', text or "", re.I)
+    if not m:
+        return None
+    u = urljoin(base, html.unescape(m.group(1)))
+    return None if re.search(r"logo|favicon|default", u, re.I) else u
+
+
+def links_on(url):
+    t = page(url)
+    if not t:
+        return []
+    return [(urljoin(url, html.unescape(h)), re.sub(r"<[^>]+>|\s+", " ", txt).strip())
+            for h, txt in re.findall(r'<a[^>]+href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', t, re.I | re.S)]
+
+
+def find_spec(rig):
+    op = ops[rig["operator"]]
+    n = norm(rig["name"])
+    for href, txt in links_on(op["fleet_url"]):
+        if norm(txt) == n or norm(href.rstrip("/").split("/")[-1]) == n:
+            if mentions(page(href), rig["name"]):
+                return href
+    s = slug(rig["name"])
+    s2 = slug(re.sub(r"^(deepwater|transocean|valaris|noble|west|stena|deepsea)\s+", "", rig["name"], flags=re.I))
+    for p in PATTERNS.get(rig["operator"], []):
+        u = p.format(s=s, s2=s2)
+        if mentions(page(u), rig["name"]):
+            return u
+    return None
+
+
+def commons(name, typ):
+    q = f'"{name}" {"drilling rig" if typ != "drillship" else "drillship"}'
+    r = get("https://commons.wikimedia.org/w/api.php", params={
+        "action": "query", "format": "json", "generator": "search", "gsrsearch": q,
+        "gsrnamespace": 6, "gsrlimit": 8, "prop": "imageinfo", "iiprop": "url|extmetadata|mime",
+        "iiurlwidth": 1280})
+    if r is None or r.status_code != 200:
+        return None
+    pages = sorted(r.json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    toks = [t for t in re.findall(r"[a-z0-9]+", name.lower()) if t not in ("the", "of")]
+    for p in pages:
+        title = p["title"].lower()
+        ii = (p.get("imageinfo") or [{}])[0]
+        if ii.get("mime") not in ("image/jpeg", "image/png", "image/webp"):
+            continue
+        if all(t in norm(title) for t in toks):
+            md = ii.get("extmetadata", {})
+            strip = lambda v: re.sub(r"<[^>]+>", "", (md.get(v) or {}).get("value", "")).strip()
+            return {"image": ii.get("thumburl") or ii.get("url"), "image_page": ii.get("descriptionurl"),
+                    "image_credit": strip("Artist")[:120], "image_license": strip("LicenseShortName")}
+    return None
+
+
+for op_id, op in ops.items():
+    home = f"https://www.{op['domain']}/" if not op["domain"].startswith("www") else f"https://{op['domain']}/"
+    t = page(home) or page(f"https://{op['domain']}/")
+    logo = None
+    if t:
+        for rel in ("apple-touch-icon", "icon"):
+            m = re.search(rf'<link[^>]+rel=["\'][^"\']*{rel}[^"\']*["\'][^>]+href=["\']([^"\']+)', t, re.I)
+            if m:
+                logo = urljoin(home, html.unescape(m.group(1))); break
+    if logo:
+        out["operators"].setdefault(op_id, {})["logo"] = logo
+    print("operator", op_id, logo)
+
+for rig in rigs:
+    e = out["rigs"].setdefault(rig["id"], {})
+    if not rig.get("spec_url") and not e.get("spec_url"):
+        u = find_spec(rig)
+        if u:
+            e["spec_url"] = u
+    spec = rig.get("spec_url") or e.get("spec_url")
+    if not rig.get("image") and not e.get("image"):
+        img = og_image(page(spec), spec) if spec else None
+        if img:
+            e.update({"image": img, "image_credit": ops[rig["operator"]]["name"], "image_page": spec})
+        else:
+            c = commons(rig["name"], rig["type"])
+            if c:
+                e.update(c)
+    print(rig["id"], "spec" if e.get("spec_url") else "-", "img" if e.get("image") else "-")
+    out["rigs"][rig["id"]] = e
+
+out["updated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+out_path.write_text(json.dumps(out, indent=1, sort_keys=True))
+n_img = sum(1 for v in out["rigs"].values() if v.get("image"))
+n_spec = sum(1 for v in out["rigs"].values() if v.get("spec_url"))
+print(f"done: {n_spec} spec pages, {n_img} images")
