@@ -20,7 +20,11 @@ Coverage at launch: 208 rigs from Transocean, Valaris (including ARO Drilling), 
 
 When a rig has more than one position, the map uses them in this order:
 
-1. **Live AIS, Norway.** `ais.yml` runs every 6 hours. It listens to the Norwegian Coastal Administration's open AIS stream (Kystverket) for 12 minutes, learns each rig's MMSI from its broadcast name, and saves positions. This covers the Norwegian shelf only.
+1. **Live AIS, Norway.** `ais.yml` runs every 6 hours and saves positions for rigs on the Norwegian shelf. It gets the data one of two ways:
+   - **BarentsWatch Live AIS API (recommended).** This is free. Register at barentswatch.no and create an API client, then add `BW_CLIENT_ID` and `BW_CLIENT_SECRET` as GitHub repo secrets (Settings → Secrets and variables → Actions). It carries the same Kystverket data over HTTPS.
+   - **Fallback: Kystverket's open TCP stream** (`153.44.253.27:5631`). It needs no account, but it timed out from GitHub's runners. To use it, run `scripts/ais_norway.py` from a non-cloud machine, such as a homelab cron job that commits `data/ais.json`.
+
+   Either way, the script learns each rig's MMSI from its broadcast name.
 2. **Optional provider** (`/api/positions`). Add one of these as a secret in Cloudflare Pages:
    - `VESSELFINDER_KEY`: paid; terrestrial and satellite AIS, so it reaches rigs worldwide.
    - `AISHUB_USER`: free if you feed AISHub from your own receiver.
