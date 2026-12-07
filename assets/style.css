@@ -128,3 +128,7 @@ a{color:var(--accent2)}
   .hero{height:190px}
 }
 .fact b span{display:inline;text-transform:none;letter-spacing:0;font-size:12px}
+.country{width:100%;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);padding:0 10px;font-size:15px}
+.hint{font:400 11px var(--font);letter-spacing:0;text-transform:none;color:var(--muted);margin-left:auto}
+.reset{height:34px;border-radius:9px;border:1px dashed var(--line);background:transparent;color:var(--muted);cursor:pointer;font-size:12.5px}
+.reset:hover{color:var(--text);border-color:var(--accent)}

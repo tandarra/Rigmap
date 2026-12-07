@@ -283,6 +283,26 @@ add("Laguna Star", C, "drillship", "", None, None, "operating", "Petrobras", "Br
 add("Amaralina Star", C, "drillship", "", 2012, None, "operating", "Petrobras", "Brazil", "brazil-santos", "", "", None, "Three-year frontier exploration contract")
 
 
+COUNTRY_BY_REGION = {
+    "us-gulf": "United States", "mexico": "Mexico", "brazil": "Brazil", "guyana": "Guyana", "suriname": "Suriname",
+    "trinidad": "Trinidad and Tobago", "peru": "Peru", "nigeria": "Nigeria", "ghana": "Ghana", "cote-divoire": "Côte d'Ivoire",
+    "angola": "Angola", "congo": "Republic of the Congo", "namibia": "Namibia", "egypt": "Egypt", "east-med": "Eastern Mediterranean",
+    "romania": "Romania", "libya": "Libya", "italy": "Italy", "croatia": "Croatia", "canaries": "Spain", "norway": "Norway",
+    "uk": "United Kingdom", "netherlands": "Netherlands", "denmark": "Denmark", "poland": "Poland", "saudi": "Saudi Arabia",
+    "qatar": "Qatar", "uae": "United Arab Emirates", "india": "India", "thailand": "Thailand", "vietnam": "Vietnam",
+    "malaysia": "Malaysia", "brunei": "Brunei", "indonesia": "Indonesia", "singapore": "Singapore", "aus": "Australia",
+}
+COUNTRY_OVERRIDE = {"Thunder Horse": "United States", "Mad Dog": "United States", "VALARIS MS-1": "Malaysia",
+                    "Noble Claus Bachmann": "United Kingdom", "Deepwater Skyros": "Australia"}
+
+def country_for(name, reg):
+    if name in COUNTRY_OVERRIDE:
+        return COUNTRY_OVERRIDE[name]
+    for k, v in COUNTRY_BY_REGION.items():
+        if reg.startswith(k):
+            return v
+    return "Undisclosed"
+
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
@@ -291,7 +311,7 @@ def jitter(name):
     return (h[0] / 255 - 0.5) * 0.7, (h[1] / 255 - 0.5) * 0.7
 
 FIELDS = ["id", "name", "operator", "type", "design", "year", "water_depth_ft", "status", "client",
-          "location", "contract_start", "contract_end", "dayrate_usd", "notes", "lat", "lon",
+          "location", "country", "contract_start", "contract_end", "dayrate_usd", "notes", "lat", "lon",
           "pos_source", "imo", "mmsi", "spec_url", "image", "tour_url"]
 
 rows, seen = [], set()
@@ -308,7 +328,7 @@ for (name, op, typ, design, yr, wd, st, cl, loc, reg, s, e, rate, notes) in R:
     if op == "noble":
         spec = f"https://noblecorp.com/rig/{rid}/"
     rows.append(dict(id=rid, name=name, operator=op, type=typ, design=design, year=yr or "",
-                     water_depth_ft=wd or "", status=st, client=cl, location=loc,
+                     water_depth_ft=wd or "", status=st, client=cl, location=loc, country=country_for(name, reg),
                      contract_start=s, contract_end=e, dayrate_usd=rate or "", notes=notes,
                      lat=lat, lon=lon, pos_source=src, imo="", mmsi="", spec_url=spec, image="",
                      tour_url="https://rig-tours.com/" if typ == "jackup" else ""))

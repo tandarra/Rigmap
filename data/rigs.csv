@@ -1,209 +1,209 @@
-id,name,operator,type,design,year,water_depth_ft,status,client,location,contract_start,contract_end,dayrate_usd,notes,lat,lon,pos_source,imo,mmsi,spec_url,image,tour_url
-deepwater-titan,Deepwater Titan,transocean,drillship,"1,700 st hookload",2023,12000,operating,Chevron,US Gulf,Apr 2023,Apr 2028,463000,,27.3241,-90.2025,region,,,,,
-deepwater-atlas,Deepwater Atlas,transocean,drillship,"1,700 st hookload",2022,12000,operating,Beacon Offshore,US Gulf,Sep 2026,Nov 2026,580000,Later contract periods listed in FSR,27.25,-90.4853,region,,,,,
-deepwater-aquila,Deepwater Aquila,transocean,drillship,"1,400 st hookload",2024,12000,operating,Petrobras,Brazil,Apr 2026,Dec 2026,438000,Later contract periods listed in FSR,-25.0002,-42.55,region,,,,,
-deepwater-poseidon,Deepwater Poseidon,transocean,drillship,"1,400 st hookload",2018,12000,operating,Shell,US Gulf,Sep 2018,Feb 2028,501000,,27.7963,-90.0543,region,,,,,
-deepwater-pontus,Deepwater Pontus,transocean,drillship,"1,400 st hookload",2017,12000,operating,Shell,US Gulf,Oct 2017,Oct 2027,499000,,27.8759,-90.1175,region,,,,,
-deepwater-conqueror,Deepwater Conqueror,transocean,drillship,"1,400 st hookload",2016,12000,operating,Undisclosed,US Gulf,Oct 2025,Dec 2026,530000,Two-well extension awarded Aug 2026,27.4531,-90.1751,region,,,,,
-deepwater-proteus,Deepwater Proteus,transocean,drillship,"1,400 st hookload",2016,12000,operating,Undisclosed,US Gulf,Oct 2026,Feb 2027,,,27.2555,-90.5539,region,,,,,
-deepwater-thalassa,Deepwater Thalassa,transocean,drillship,"1,400 st hookload",2016,12000,operating,Woodside,Mexico (Trion),Mar 2026,Feb 2029,495000,,25.7531,-95.5994,region,,,,,
-deepwater-asgard,Deepwater Asgard,transocean,drillship,,,12000,contracted,Undisclosed,Eastern Mediterranean,Dec 2026,Dec 2027,405000,20 days contract preparation,34.1978,32.3955,region,,,,,
-deepwater-invictus,Deepwater Invictus,transocean,drillship,"1,400 st hookload",2014,12000,operating,bp,US Gulf,Apr 2025,Apr 2028,494000,,27.9143,-90.392,region,,,,,
-deepwater-skyros,Deepwater Skyros,transocean,drillship,,,12000,contracted,Undisclosed,Australia (from Mar 2027),Mar 2027,Feb 2028,,60 days contract preparation; current location not stated,,,,,,,,
-deepwater-corcovado,Deepwater Corcovado,transocean,drillship,"1,000 st hookload",2011,10000,operating,Petrobras,Brazil,Apr 2026,Dec 2026,381000,Later contract periods listed in FSR,-24.6186,-42.8602,region,,,,,
-deepwater-mykonos,Deepwater Mykonos,transocean,drillship,"1,000 st hookload",2011,10000,operating,bp,Brazil,Aug 2026,Jun 2027,420000,,-24.6982,-42.8053,region,,,,,
-deepwater-orion,Deepwater Orion,transocean,drillship,"1,000 st hookload",2011,10000,operating,Petrobras,Brazil,Apr 2026,Dec 2026,377000,"1,095-day extension with Petrobras awarded May 2026",-22.1131,-40.0245,region,,,,,
-dhirubhai-deepwater-kg2,Dhirubhai Deepwater KG2,transocean,drillship,"1,000 st hookload",2010,10000,contracted,ONGC,India,Feb 2027,Feb 2029,389000,Priced options to Feb 2031,16.4978,82.5798,region,,,,,
-petrobras-10000,Petrobras 10000,transocean,drillship,"1,000 st hookload",2009,10000,operating,Petrobras,Brazil,Oct 2026,May 2027,428000,20 days planned maintenance May 2027,-24.7778,-43.2171,region,,,,,
-dhirubhai-deepwater-kg1,Dhirubhai Deepwater KG1,transocean,drillship,"1,000 st hookload",2009,10000,operating,Reliance Industries,India,Aug 2026,Mar 2028,410000,Priced options to Aug 2029,16.2178,82.3712,region,,,,,
-ocean-rig-apollo,Ocean Rig Apollo,transocean,drillship,"1,250 st hookload",2015,12000,stacked,,Stacked (location not stated),,,,Stacked since May 2016,,,,,,,,
-ocean-rig-athena,Ocean Rig Athena,transocean,drillship,"1,250 st hookload",2014,12000,stacked,,Stacked (location not stated),,,,Stacked since Mar 2017,,,,,,,,
-ocean-rig-mylos,Ocean Rig Mylos,transocean,drillship,"1,250 st hookload",2013,12000,stacked,,Stacked (location not stated),,,,Stacked since Sep 2016,,,,,,,,
-transocean-norge,Transocean Norge,transocean,semi,"Harsh environment, 1,000 st",2019,10000,operating,Harbour Energy / OMV,Norway,Jun 2026,Dec 2027,476000,Later contract periods listed; A/S Norske Shell two-well award Nov 2026,59.1378,2.7116,region,,,,,
-transocean-spitsbergen,Transocean Spitsbergen,transocean,semi,"Harsh environment, 1,000 st",2010,10000,operating,Equinor,Norway,Sep 2026,Apr 2027,417000,Later contract periods listed in FSR,65.5853,7.5457,region,,,,,
-transocean-barents,Transocean Barents,transocean,semi,"Harsh environment, 1,000 st",2009,10000,operating,OMV Petrom,Romania (Neptun Deep),Sep 2026,Jan 2027,498000,"145 days out of service Feb–Jun 2027; 1,095-day Vår Energi contract to follow",43.6269,30.7155,region,,,,,
-transocean-enabler,Transocean Enabler,transocean,semi,"Harsh environment, 750 st (Cat D)",2016,1640,operating,Equinor,Norway,May 2026,Dec 2026,440000,Three-year Equinor program approved Sep 2026,59.3986,2.6814,region,,,,,
-transocean-encourage,Transocean Encourage,transocean,semi,"Harsh environment, 750 st (Cat D)",2016,1640,operating,Equinor,Norway,Jan 2026,May 2027,516000,Two-year Equinor program approved Sep 2026,59.3547,2.0912,region,,,,,
-transocean-endurance,Transocean Endurance,transocean,semi,Harsh environment (Cat D),,1640,operating,Undisclosed,Australia,,,419000,Equinor Norway contract Jun 2027–Jun 2029 at $402k; Australia dayrate from earlier option,-19.5382,115.53,region,,,,,
-transocean-equinox,Transocean Equinox,transocean,semi,"Harsh environment, 750 st (Cat D)",2015,1640,operating,Santos,Australia,Aug 2026,Nov 2026,540000,Client exercised one optional well (~50 days) Nov 2026,-19.4916,115.5575,region,,,,,
-valaris-ds-18,VALARIS DS-18,valaris,drillship,GustoMSC P10000,2015,12000,contracted,Petronas,Suriname,Nov 2026,Jun 2027,,"Two-well exploration, up to 7 months",7.0959,-55.6096,region,,,,,
-valaris-ds-17,VALARIS DS-17,valaris,drillship,GustoMSC P10000,2014,12000,operating,Equinor,Brazil (Bacalhau),Mar 2026,Jan 2028,,TCV $498M; three priced options,-25.1018,-43.2225,region,,,,,
-valaris-ds-16,VALARIS DS-16,valaris,drillship,GustoMSC P10000,2014,12000,operating,Occidental,US Gulf,,Dec 2029,,940-day extension from May 2027; ~35 days maintenance 4Q26,27.6535,-90.4963,region,,,,,
-valaris-ds-15,VALARIS DS-15,valaris,drillship,GustoMSC P10000,2014,12000,operating,CNR International,Côte d'Ivoire,Sep 2026,May 2027,,TCV ~$135M,4.8618,-4.3269,region,,,,,
-valaris-ds-12,VALARIS DS-12,valaris,drillship,DSME 12000,2013,12000,operating,bp,Egypt,Apr 2026,Dec 2027,,Priced 60-day extension,32.1457,31.5198,region,,,,,
-valaris-ds-10,VALARIS DS-10,valaris,drillship,Samsung GF12000,2017,12000,operating,Shell,Nigeria,Jun 2026,Jul 2028,,TCV $352M; ~45 days out of service 1Q27,3.8771,4.8586,region,,,,,
-valaris-ds-9,VALARIS DS-9,valaris,drillship,Samsung GF12000,2015,12000,operating,ExxonMobil,Angola,Jul 2026,Jul 2028,,,-6.9186,11.652,region,,,,,
-valaris-ds-8,VALARIS DS-8,valaris,drillship,Samsung GF12000,2015,12000,operating,Petrobras,Brazil,Dec 2023,Dec 2026,428000,Shell Brazil contract Mar 2027–May 2029,-25.1649,-42.6653,region,,,,,
-valaris-ds-7,VALARIS DS-7,valaris,drillship,Samsung 96K,2013,12000,operating,Azule Energy,Angola,Jun 2024,Jul 2027,,TCV ~$364M,-7.5363,11.5531,region,,,,,
-valaris-ds-4,VALARIS DS-4,valaris,drillship,Samsung 96K,2010,10000,operating,Petrobras,Brazil,Dec 2024,Oct 2030,,"1,064-day extension from Nov 2027",-24.7202,-43.2418,region,,,,,
-valaris-ds-14,VALARIS DS-14,valaris,drillship,DSME 12000,2023,12000,stacked,,Spain (Canary Islands),,,,,28.3427,-15.1873,region,,,,,
-valaris-ds-13,VALARIS DS-13,valaris,drillship,DSME 12000,2023,12000,stacked,,Spain (Canary Islands),,,,,27.8541,-15.6814,region,,,,,
-valaris-ds-11,VALARIS DS-11,valaris,drillship,DSME 12000,2013,12000,stacked,,Spain (Canary Islands),,,,,28.2,-15.7006,region,,,,,
-valaris-ms-1,VALARIS MS-1,valaris,semi,"F&G ExD Millennium, moored",2011,8200,sold,,Malaysia,,,,Sold for recycling 2026,,,,,,,,
-valaris-norway,VALARIS Norway,valaris,jackup,KFELS N Class (harsh),2011,400,operating,Ithaca Energy,UK North Sea,May 2026,Dec 2027,,30 days maintenance 2Q27,57.0022,1.3273,region,,,,,https://rig-tours.com/
-valaris-stavanger,VALARIS Stavanger,valaris,jackup,KFELS N Class (harsh),2011,400,operating,NEO NEXT+,UK North Sea,Jan 2026,Aug 2027,,"600-day extension, TCV >$75M",57.252,1.1516,region,,,,,https://rig-tours.com/
-valaris-viking,VALARIS Viking,valaris,jackup,KFELS N Class (harsh),2010,400,stacked,,UK,,,,,57.4276,1.2669,region,,,,,https://rig-tours.com/
-valaris-249,VALARIS 249,valaris,jackup,LT Super Gorilla (harsh),2001,550,operating,Shell,Trinidad,Nov 2026,Nov 2027,,,10.6457,-60.0845,region,,,,,https://rig-tours.com/
-valaris-248,VALARIS 248,valaris,jackup,LT Super Gorilla (harsh),2000,550,operating,Seatrium (accommodation),UK,Nov 2025,Nov 2026,,"Undisclosed contract Apr 2027–Mar 2030, TCV ~$140M",57.3206,1.5743,region,,,,,https://rig-tours.com/
-valaris-123,VALARIS 123,valaris,jackup,KFELS Super A (harsh),2019,400,operating,CEP,Poland (Baltic),Sep 2026,Jan 2027,,Earlier TAQA accommodation work in Netherlands,54.7367,18.5437,region,,,,,https://rig-tours.com/
-valaris-122,VALARIS 122,valaris,jackup,KFELS Super A (harsh),2014,400,operating,INEOS,UK / Denmark,Sep 2026,Jul 2027,115000,Accommodation support,55.7975,4.7202,region,,,,,https://rig-tours.com/
-valaris-121,VALARIS 121,valaris,jackup,KFELS Super A (harsh),2014,400,operating,Eni,UK,Nov 2026,Aug 2027,,Took part of VALARIS 72 program,53.1516,1.9865,region,,,,,https://rig-tours.com/
-valaris-120,VALARIS 120,valaris,jackup,KFELS Super A (harsh),2013,400,operating,Eni,UK,Jan 2026,Jan 2028,,Two 3-month options,53.7061,1.7833,region,,,,,https://rig-tours.com/
-valaris-92,VALARIS 92,valaris,jackup,LT 116-C,1982,225,operating,Shell,UK,Aug 2025,Oct 2027,,,53.2202,2.228,region,,,,,https://rig-tours.com/
-valaris-72,VALARIS 72,valaris,jackup,Hitachi 300C,1981,300,operating,Eni,UK,Oct 2025,Mar 2027,,,53.7308,1.6873,region,,,,,https://rig-tours.com/
-valaris-144,VALARIS 144,valaris,jackup,LT Super 116-E,2010,400,operating,Azule Energy,Angola,Sep 2025,Oct 2027,,,-5.9457,11.7175,region,,,,,https://rig-tours.com/
-valaris-118,VALARIS 118,valaris,jackup,LT 240-C,2012,400,operating,bp,Trinidad,Nov 2025,Aug 2028,,TCV ~$168M,10.5441,-59.9802,region,,,,,https://rig-tours.com/
-valaris-117,VALARIS 117,valaris,jackup,LT 240-C,2009,400,operating,Undisclosed,Trinidad,Aug 2026,Aug 2028,,,10.6292,-60.4276,region,,,,,https://rig-tours.com/
-valaris-115,VALARIS 115,valaris,jackup,BM Pacific Class 400,2013,400,operating,Brunei Shell,Brunei,Apr 2023,Apr 2029,,Two-year extension from Apr 2027,4.7159,114.6331,region,,,,,https://rig-tours.com/
-valaris-110,VALARIS 110,valaris,jackup,KFELS MOD V-B,2015,400,operating,NOC (North Oil Co),Qatar,Oct 2025,Oct 2029,,~60 days maintenance 1Q27,25.8053,52.499,region,,,,,https://rig-tours.com/
-valaris-107,VALARIS 107,valaris,jackup,KFELS MOD V-B,2006,400,operating,GB Energy,Australia,Nov 2026,Apr 2027,165000,Then Emperor Energy and undisclosed to Jul 2028,-38.0582,147.7002,region,,,,,https://rig-tours.com/
-valaris-106,VALARIS 106,valaris,jackup,KFELS MOD V-B,2005,400,contracted,bp,Indonesia (Tangguh),Nov 2026,Nov 2028,,Three one-well options,-2.0802,133.3951,region,,,,,https://rig-tours.com/
-valaris-148,VALARIS 148,valaris,jackup,LT Super 116-E,2013,400,stacked,,UAE,,,,,25.7431,55.4484,region,,,,,https://rig-tours.com/
-valaris-147,VALARIS 147,valaris,jackup,LT Super 116-E,2013,400,stacked,,UAE,,,,,25.6471,55.6818,region,,,,,https://rig-tours.com/
-valaris-143,VALARIS 143,valaris,jackup,LT Super 116-E,2010,400,stacked,,UAE,,,,,25.3341,55.421,region,,,,,https://rig-tours.com/
-valaris-111,VALARIS 111,valaris,jackup,KFELS MOD V-B,2003,400,sold,,Croatia,,,,Sold for conversion to MOPU,45.3447,14.4722,region,,,,,https://rig-tours.com/
-valaris-250,VALARIS 250,valaris,jackup,LT Super Gorilla XL,2003,,operating,ARO Drilling (Saudi Aramco),Saudi Arabia,,2030,,Bareboat charter to ARO Drilling,27.728,49.7904,region,,,,,https://rig-tours.com/
-valaris-146,VALARIS 146,valaris,jackup,LT Super 116-E,2011,,operating,ARO Drilling (Saudi Aramco),Saudi Arabia,,2030,,Bareboat charter to ARO Drilling,27.1049,49.9441,region,,,,,https://rig-tours.com/
-valaris-141,VALARIS 141,valaris,jackup,LT Super 116-E,2016,,operating,ARO Drilling (Saudi Aramco),Saudi Arabia,,2030,,Bareboat charter to ARO Drilling,27.0555,49.6861,region,,,,,https://rig-tours.com/
-valaris-140,VALARIS 140,valaris,jackup,LT Super 116-E,2016,,operating,ARO Drilling (Saudi Aramco),Saudi Arabia,,2030,,Bareboat charter to ARO Drilling,27.4069,49.9194,region,,,,,https://rig-tours.com/
-valaris-116,VALARIS 116,valaris,jackup,LT 240-C,2008,,operating,ARO Drilling (Saudi Aramco),Saudi Arabia,,2030,,Bareboat charter to ARO Drilling,27.6127,50.0182,region,,,,,https://rig-tours.com/
-valaris-108,VALARIS 108,valaris,jackup,KFELS MOD V-B,2007,,operating,ARO Drilling (Saudi Aramco),Saudi Arabia,,Mar 2027,,Bareboat charter to ARO Drilling,27.0939,49.9222,region,,,,,https://rig-tours.com/
-valaris-76,VALARIS 76,valaris,jackup,LT Super 116-C,2000,,operating,ARO Drilling (Saudi Aramco),Saudi Arabia,,2030,,Bareboat charter to ARO Drilling,27.3575,49.4857,region,,,,,https://rig-tours.com/
-thunder-horse,Thunder Horse,valaris,platform,BP platform rig (managed),,,operating,bp,US Gulf (Thunder Horse),Jan 2024,Jan 2030,,Managed by Valaris for BP,28.191,-88.496,fixed,,,,,
-mad-dog,Mad Dog,valaris,platform,BP spar rig (managed),,,operating,bp,US Gulf (Mad Dog),Jan 2024,Jan 2030,,Managed by Valaris for BP,27.188,-90.268,fixed,,,,,
-gilbert-rowe,Gilbert Rowe,aro,jackup,LT 116-C,,,operating,Saudi Aramco,Saudi Arabia,,,,ARO Drilling (Aramco/Valaris JV) owned rig,27.6594,49.9441,region,,,,,https://rig-tours.com/
-sar-201,SAR 201,aro,jackup,BM 200-H,,,operating,Saudi Aramco,Saudi Arabia,,,,ARO Drilling (Aramco/Valaris JV) owned rig,27.2284,49.4555,region,,,,,https://rig-tours.com/
-bob-keller,Bob Keller,aro,jackup,LT Tarzan 225-C,,,operating,Saudi Aramco,Saudi Arabia,,,,ARO Drilling (Aramco/Valaris JV) owned rig,27.7335,49.601,region,,,,,https://rig-tours.com/
-j-p-bussell,J.P. Bussell,aro,jackup,LT Tarzan 225-C,,,operating,Saudi Aramco,Saudi Arabia,,,,ARO Drilling (Aramco/Valaris JV) owned rig,27.3794,50.0759,region,,,,,https://rig-tours.com/
-scooter-yeargain,Scooter Yeargain,aro,jackup,LT Tarzan 225-C,,,operating,Saudi Aramco,Saudi Arabia,,,,ARO Drilling (Aramco/Valaris JV) owned rig,27.3684,49.881,region,,,,,https://rig-tours.com/
-hank-boswell,Hank Boswell,aro,jackup,LT Tarzan 225-C,,,operating,Saudi Aramco,Saudi Arabia,,,,ARO Drilling (Aramco/Valaris JV) owned rig,27.6237,50.0841,region,,,,,https://rig-tours.com/
-sar-202,SAR 202,aro,jackup,KFELS Super B,,,operating,Saudi Aramco,Saudi Arabia,,,,ARO Drilling (Aramco/Valaris JV) owned rig,27.6594,49.8508,region,,,,,https://rig-tours.com/
-kingdom-1,Kingdom 1,aro,jackup,LT 116-C,,,operating,Saudi Aramco,Saudi Arabia,,,,ARO Drilling (Aramco/Valaris JV) owned rig,27.3629,49.5186,region,,,,,https://rig-tours.com/
-kingdom-2,Kingdom 2,aro,jackup,LT 116-C,,,operating,Saudi Aramco,Saudi Arabia,,,,ARO Drilling (Aramco/Valaris JV) owned rig,27.6814,49.5653,region,,,,,https://rig-tours.com/
-noble-faye-kozack,Noble Faye Kozack,noble,drillship,Samsung 96K,2013,12000,operating,Petrobras,Brazil,Jul 2024,Jan 2027,,Tullow Ghana five-well contract from mid-2027,-25.1347,-42.9206,region,,,https://noblecorp.com/rig/noble-faye-kozack/,,
-noble-stanley-lafosse,Noble Stanley Lafosse,noble,drillship,Samsung 96K,2014,12000,operating,Murphy Oil,US Gulf,Feb 2025,Jan 2027,,,27.4559,-90.5978,region,,,https://noblecorp.com/rig/noble-stanley-lafosse/,,
-noble-valiant,Noble Valiant,noble,drillship,Samsung 96K,2014,12000,operating,TotalEnergies,Suriname,Dec 2026,Q4 2029,,"16-well program (~1,060 days)",7.3759,-55.8347,region,,,https://noblecorp.com/rig/noble-valiant/,,
-noble-venturer,Noble Venturer,noble,drillship,Samsung 96K,2014,12000,operating,Planet One,Ghana,Oct 2026,Q4 2027,430000,Shell US Gulf four-year contract ($606M) to follow,4.4284,-2.679,region,,,https://noblecorp.com/rig/noble-venturer/,,
-noble-viking,Noble Viking,noble,drillship,Samsung 96K,2014,12000,contracted,Undisclosed,Asia Pacific,Q1 2028,Q4 2028,,Current location not stated,,,,,,https://noblecorp.com/rig/noble-viking/,,
-noble-voyager,Noble Voyager,noble,drillship,Samsung 96K,2015,12000,operating,Shell,US Gulf,Sep 2026,Sep 2030,,"Four-year, $606M base value",27.4916,-90.6335,region,,,https://noblecorp.com/rig/noble-voyager/,,
-noble-tom-madden,Noble Tom Madden,noble,drillship,Gusto P10000,2014,12000,operating,ExxonMobil,Guyana (Stabroek),Dec 2019,Feb 2029,,"Commercial Enabling Agreement, market-based dayrate",7.7284,-56.9559,region,,,https://noblecorp.com/rig/noble-tom-madden/,,
-noble-sam-croft,Noble Sam Croft,noble,drillship,Gusto P10000,2014,12000,operating,ExxonMobil,Guyana (Stabroek),Apr 2019,Feb 2029,,"Commercial Enabling Agreement, market-based dayrate",7.6516,-56.89,region,,,https://noblecorp.com/rig/noble-sam-croft/,,
-noble-don-taylor,Noble Don Taylor,noble,drillship,Gusto P10000,2013,12000,operating,ExxonMobil,Guyana (Stabroek),Nov 2019,Feb 2029,,"Commercial Enabling Agreement, market-based dayrate",7.7614,-56.8324,region,,,https://noblecorp.com/rig/noble-don-taylor/,,
-noble-bob-douglas,Noble Bob Douglas,noble,drillship,Gusto P10000,2013,12000,operating,ExxonMobil,Guyana (Stabroek),Apr 2018,Feb 2029,,"Commercial Enabling Agreement, market-based dayrate",7.5967,-57.0327,region,,,https://noblecorp.com/rig/noble-bob-douglas/,,
-noble-blackhawk,Noble BlackHawk,noble,drillship,Gusto P10000,2014,12000,operating,Apache,US Gulf,Nov 2026,Q4 2027,,Occidental two-year contract ($350M) to Q4 2027,27.4943,-90.3096,region,,,https://noblecorp.com/rig/noble-blackhawk/,,
-noble-blackhornet,Noble BlackHornet,noble,drillship,Gusto P10000,2014,12000,operating,bp,US Gulf,Feb 2025,Feb 2029,,"Two two-year terms ($350M, $310M)",27.7908,-90.1971,region,,,https://noblecorp.com/rig/noble-blackhornet/,,
-noble-blacklion,Noble BlackLion,noble,drillship,Gusto P10000,2015,12000,operating,bp,US Gulf,Sep 2026,Sep 2028,,"Two-year, $310M",27.9418,-90.068,region,,,https://noblecorp.com/rig/noble-blacklion/,,
-noble-blackrhino,Noble BlackRhino,noble,drillship,Gusto P10000,2014,12000,operating,TotalEnergies,Nigeria,Nov 2026,Apr 2027,,Four wells plus six priced options,3.8331,5.0892,region,,,https://noblecorp.com/rig/noble-blackrhino/,,
-noble-globetrotter-i,Noble Globetrotter I,noble,drillship,Globetrotter Class,2011,10000,contracted,Occidental,Peru (then West Africa),Q2 2027,2030,,TotalEnergies three-year light well intervention CRA to follow,-3.8049,-81.6233,region,,,https://noblecorp.com/rig/noble-globetrotter-i/,,
-noble-gerry-de-souza,Noble Gerry de Souza,noble,drillship,Samsung 12000,2011,12000,operating,ExxonMobil,Nigeria,Aug 2026,Aug 2028,,"Two-year, $292M",3.8798,4.7927,region,,,https://noblecorp.com/rig/noble-gerry-de-souza/,,
-noble-deliverer,Noble Deliverer,noble,drillship,DSS21-DPS2,2010,10000,contracted,Woodside,Australia,Q2 2027,Q1 2028,,"Five wells, $121M",-19.7194,115.5959,region,,,https://noblecorp.com/rig/noble-deliverer/,,
-noble-developer,Noble Developer,noble,drillship,DSS21-DPS2,2009,10000,operating,ExxonMobil,Guyana,Nov 2026,Jan 2027,375000,Then bp Trinidad Jan–Sep 2027 at $375k,7.7229,-57.019,region,,,https://noblecorp.com/rig/noble-developer/,,
-noble-discoverer,Noble Discoverer,noble,drillship,DSS21-DPS2,2009,10000,operating,TotalEnergies,Suriname,Dec 2026,Q4 2029,,16-well program,6.8131,-55.5547,region,,,https://noblecorp.com/rig/noble-discoverer/,,
-noble-claus-bachmann,Noble Claus Bachmann,noble,semi,Moss CS-60E (harsh),2016,10000,contracted,bp,UK (then Norway),Mar 2027,Sep 2030,320000,Aker BP three-year Norway contract ($473M) from Sep 2027,,,,,,https://noblecorp.com/rig/noble-claus-bachmann/,,
-noble-courage,Noble Courage,noble,semi,F&G ExD Millennium,2009,10000,operating,Petrobras,Brazil,Dec 2023,Dec 2030,,,-22.3547,-40.03,region,,,https://noblecorp.com/rig/noble-courage/,,
-noble-endeavor,Noble Endeavor,noble,semi,Enhanced Victory,2006,10000,contracted,Undisclosed,South America,Jan 2027,Jun 2028,300000,,,,,,,https://noblecorp.com/rig/noble-endeavor/,,
-noble-patriot,Noble Patriot,noble,semi,Bingo 3000,1983,1500,operating,TAQA,UK,Jan 2025,Jun 2028,,52-well P&A scope,57.2575,1.0912,region,,,https://noblecorp.com/rig/noble-patriot/,,
-noble-innovator,Noble Innovator,noble,jackup,MSC CJ70-XL,2003,492,available,,UK,,,,,57.5457,1.2531,region,,,https://noblecorp.com/rig/noble-innovator/,,https://rig-tours.com/
-noble-integrator,Noble Integrator,noble,jackup,MSC CJ70-XLE,2015,492,operating,Aker BP,Norway,Apr 2024,Nov 2027,,Frame agreement,59.6484,2.3245,region,,,https://noblecorp.com/rig/noble-integrator/,,https://rig-tours.com/
-noble-interceptor,Noble Interceptor,noble,jackup,MSC CJ70-XLE,2014,492,operating,Aker BP,Norway,Sep 2026,Jan 2027,,Accommodation; DNO and ConocoPhillips P&A (~670 days) to follow,59.1516,2.621,region,,,https://noblecorp.com/rig/noble-interceptor/,,https://rig-tours.com/
-noble-intrepid,Noble Intrepid,noble,jackup,MSC CJ70-XLE,2014,492,operating,bp,UK,Apr 2026,Sep 2027,150000,Then ORLEN Norway one well,57.2931,1.6841,region,,,https://noblecorp.com/rig/noble-intrepid/,,https://rig-tours.com/
-noble-invincible,Noble Invincible,noble,jackup,MSC CJ70-XLE,2016,492,operating,Aker BP,Norway,Dec 2024,Nov 2027,,Frame agreement,59.5935,2.5469,region,,,https://noblecorp.com/rig/noble-invincible/,,https://rig-tours.com/
-sevan-louisiana,Sevan Louisiana,seadrill,semi,Sevan 650 cylindrical,2013,10000,operating,Kosmos / LLOG,US Gulf,Nov 2026,2027,,25-day Kosmos contract then ~60 days LLOG,27.7331,-90.0763,region,,,,,
-west-auriga,West Auriga,seadrill,drillship,Samsung 12000,2013,12000,operating,Petrobras,Brazil,Dec 2024,Nov 2027,,TCV ~$577M,-24.712,-43.2006,region,,,,,
-west-capella,West Capella,seadrill,drillship,Samsung 10000,2008,10000,operating,PTTEP,Malaysia,Mar 2026,Aug 2027,,TCV ~$157M,6.4594,103.8029,region,,,,,
-west-carina,West Carina,seadrill,drillship,Samsung 12000,2015,12000,contracted,Undisclosed,Namibia (Indonesia next),,,,~880-day Indonesia award (~$420M) announced Nov 2026,-22.9267,14.3747,region,,,,,
-west-jupiter,West Jupiter,seadrill,drillship,Samsung 12000,2014,12000,operating,Petrobras,Brazil,Mar 2026,Mar 2029,,TCV ~$525M,-25.2445,-42.8437,region,,,,,
-west-neptune,West Neptune,seadrill,drillship,Samsung 12000,2014,12000,operating,LLOG,US Gulf,Oct 2026,Oct 2027,,,27.9033,-90.6061,region,,,,,
-west-polaris,West Polaris,seadrill,drillship,Samsung 10000,2008,10000,operating,Petrobras,Brazil,Feb 2025,Jan 2031,413400,"Rate steps to $459,400 from Apr 2027",-22.4727,-40.3073,region,,,,,
-west-saturn,West Saturn,seadrill,drillship,Samsung 12000,2014,12000,operating,Equinor,Brazil,Oct 2022,Oct 2027,,Priced options to Oct 2030,-25.2473,-42.9288,region,,,,,
-west-tellus,West Tellus,seadrill,drillship,Samsung 12000,2013,12000,operating,Petrobras,Brazil,Jun 2026,Jun 2029,,TCV ~$539M,-25.0084,-42.6076,region,,,,,
-west-vela,West Vela,seadrill,drillship,Samsung 12000,2013,12000,operating,LLOG,US Gulf,Sep 2026,Jun 2027,,Talos Jun 2027–Jun 2028,27.9253,-90.4578,region,,,,,
-west-elara,West Elara,seadrill,jackup,GustoMSC CJ70 (harsh),2011,492,operating,Equinor,Norway,Aug 2026,Dec 2027,,Accommodation contract,59.5414,2.6512,region,,,,,https://rig-tours.com/
-west-gemini,West Gemini,seadrill,drillship,Samsung 10000,2010,10000,operating,Sonangol,Angola,Feb 2026,Nov 2026,,Sonadrill JV; management fee,-7.0422,11.8825,region,,,,,
-sonangol-libongos,Sonangol Libongos,seadrill,drillship,Samsung 12000,2019,12000,operating,Undisclosed,Angola,Dec 2020,Feb 2027,,"Sonangol-owned, Sonadrill JV",-7.388,11.6382,region,,,,,
-sonangol-quenguela,Sonangol Quenguela,seadrill,drillship,Samsung 12000,2019,12000,operating,TotalEnergies,Angola,May 2024,Jul 2028,,"Sonangol-owned, Sonadrill JV",-6.85,12.05,region,,,,,
-west-aquarius,West Aquarius,seadrill,semi,Harsh environment,2008,,stacked,,Norway,,,,,59.4069,2.7473,region,,,,,
-west-phoenix,West Phoenix,seadrill,semi,Harsh environment,2008,,stacked,,Norway,,,,,59.4124,2.6567,region,,,,,
-west-eclipse,West Eclipse,seadrill,semi,Moss CS-50 MkII,2011,10000,stacked,,Namibia,,,,,-22.6604,14.7014,region,,,,,
-arabia-i,Arabia I,borr,jackup,KFELS B Class,2020,400,operating,Petrobras (charter),Brazil,Apr 2025,Apr 2029,,,-22.4288,-40.2029,region,,,,,https://rig-tours.com/
-arabia-ii,Arabia II,borr,jackup,KFELS B Class,2019,400,operating,Bunduq,UAE,Sep 2025,Jan 2027,,,24.7861,53.5335,region,,,,,https://rig-tours.com/
-arabia-iii,Arabia III,borr,jackup,KFELS Super A,2013,400,operating,Saudi Aramco,Saudi Arabia,Sep 2023,Sep 2028,,,27.7061,49.8041,region,,,,,https://rig-tours.com/
-bestla,Bestla,borr,jackup,GustoMSC CJ50,2008,350,operating,Eni,Netherlands,Dec 2025,Sep 2027,,Extension to Sep 2027,53.4778,3.7802,region,,,,,https://rig-tours.com/
-forseti,Forseti,borr,jackup,F&G JU-3000N,2013,400,operating,Noble (bareboat),UAE,Dec 2025,Dec 2026,,,25.0716,53.3524,region,,,,,https://rig-tours.com/
-freyja,Freyja,borr,jackup,F&G JU-3000N,2014,400,stacked,,Singapore,,,,Warm stacked,1.3045,103.6165,region,,,,,https://rig-tours.com/
-galar,Galar,borr,jackup,PPL Pacific Class 400,2017,400,operating,PEMEX (charter),Mexico,Apr 2024,May 2030,,,19.0806,-92.3053,region,,,,,https://rig-tours.com/
-gerd,Gerd,borr,jackup,PPL Pacific Class 400,2018,400,operating,Foxtrot International,Côte d'Ivoire,Feb 2026,Mar 2027,,,4.8975,-4.6096,region,,,,,https://rig-tours.com/
-gersemi,Gersemi,borr,jackup,PPL Pacific Class 400,2018,400,operating,PEMEX,Mexico,Jan 2024,May 2030,,,18.8582,-92.3382,region,,,,,https://rig-tours.com/
-grid,Grid,borr,jackup,PPL Pacific Class 400,2018,400,operating,Halliburton,Angola,Mar 2026,Dec 2026,,,-5.8276,11.8684,region,,,,,https://rig-tours.com/
-groa,Groa,borr,jackup,PPL Pacific Class 400,2018,400,stacked,,UAE,,,,Warm stacked,25.2737,55.5473,region,,,,,https://rig-tours.com/
-gunnlod,Gunnlod,borr,jackup,PPL Pacific Class 400,2018,400,operating,PVEP-NCS,Vietnam,Aug 2026,Apr 2027,,,9.6845,108.2276,region,,,,,https://rig-tours.com/
-hild,Hild,borr,jackup,KFELS Super B,2020,400,contracted,Undisclosed,Nigeria,Feb 2027,Feb 2028,,Binding LOA,3.9076,5.7229,region,,,,,https://rig-tours.com/
-idun,Idun,borr,jackup,KFELS Super B Bigfoot,2013,350,operating,PVEP-HCM,Vietnam,Nov 2026,Mar 2027,,,9.6186,107.9202,region,,,,,https://rig-tours.com/
-joro,Joro,borr,jackup,GustoMSC CJ50,2008,350,operating,Undisclosed,UK,Oct 2026,Jan 2027,,,53.6375,1.6818,region,,,,,https://rig-tours.com/
-mist,Mist,borr,jackup,KFELS Super B Bigfoot,2013,350,operating,Sarawak Shell,Malaysia,Oct 2026,Dec 2026,,,4.8896,113.3602,region,,,,,https://rig-tours.com/
-natt,Natt,borr,jackup,PPL Pacific Class 400,2018,400,operating,SNEPCO (Shell),Nigeria,Apr 2026,Aug 2027,,,4.0751,6.0688,region,,,,,https://rig-tours.com/
-njord,Njord,borr,jackup,PPL Pacific Class 400,2019,400,operating,PEMEX (charter),Mexico,May 2026,Apr 2028,,,19.2508,-92.481,region,,,,,https://rig-tours.com/
-norve,Norve,borr,jackup,PPL Pacific Class 400,2011,400,contracted,Eni,Congo,Dec 2026,Aug 2027,,,-4.6653,11.732,region,,,,,https://rig-tours.com/
-odin,Odin,borr,jackup,KFELS Super B Bigfoot,2013,350,operating,Undisclosed,USA (Gulf shelf),Sep 2026,Feb 2027,,Cantium contract Apr–Jul 2027,28.8245,-90.7661,region,,,,,https://rig-tours.com/
-prospector-1,Prospector 1,borr,jackup,F&G JU-2000E,2013,400,operating,ONE-Dyas,Netherlands,Dec 2025,May 2027,,,53.2802,4.0876,region,,,,,https://rig-tours.com/
-ran,Ran,borr,jackup,KFELS Super A,2013,400,operating,Eni,Mexico,May 2025,Dec 2027,,,19.0284,-92.2586,region,,,,,https://rig-tours.com/
-saga,Saga,borr,jackup,KFELS Super B Bigfoot,2018,400,operating,Brunei Shell,Brunei,Nov 2022,Apr 2027,,,5.1029,114.2049,region,,,,,https://rig-tours.com/
-sif,Sif,borr,jackup,F&G JU-3000N,2013,400,operating,Petronas,Suriname,Jul 2026,Jan 2027,,,7.1782,-55.5547,region,,,,,https://rig-tours.com/
-skald,Skald,borr,jackup,KFELS Super B Bigfoot,2018,400,operating,Vestigo Petroleum,Malaysia,May 2026,Jan 2027,,,6.1986,103.7755,region,,,,,https://rig-tours.com/
-thor,Thor,borr,jackup,KFELS Super B Bigfoot,2019,400,operating,PVEP-Cuu Long,Vietnam,Aug 2026,May 2027,,,10.0139,107.8735,region,,,,,https://rig-tours.com/
-var,Var,borr,jackup,KFELS Super B Bigfoot,2024,400,stacked,,Singapore,,,,Warm stacked,1.1371,104.0008,region,,,,,https://rig-tours.com/
-vali,Vali,borr,jackup,KFELS Super B Bigfoot,2024,400,operating,Mellitah Oil & Gas,Libya,Mar 2025,Sep 2027,,,33.4257,12.23,region,,,,,https://rig-tours.com/
-high-island-v,High Island V,shelf,jackup,MLT 82-SD-C,,270,unknown,Saudi Aramco,Saudi Arabia,Jul 2022,Jul 2030,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,27.2476,49.7959,region,,,,,https://rig-tours.com/
-high-island-ix,High Island IX,shelf,jackup,MLT 82-SD-C,,250,unknown,Saudi Aramco,Saudi Arabia,Jun 2021,Jun 2031,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,27.5414,49.9908,region,,,,,https://rig-tours.com/
-harvey-h-ward,Harvey H. Ward,shelf,jackup,F&G L-780 Mod II,,300,unknown,Saudi Aramco,Saudi Arabia,,,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,27.5276,49.7437,region,,,,,https://rig-tours.com/
-high-island-iv,High Island IV,shelf,jackup,MLT 82-SD-C,,270,unknown,Saudi Aramco,Saudi Arabia,,Jul 2031,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,27.2065,49.8508,region,,,,,https://rig-tours.com/
-shelf-drilling-odyssey,Shelf Drilling Odyssey,shelf,jackup,F&G JU-3000N,,400,unknown,QatarEnergy LNG,Qatar,Oct 2022,Mar 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,26.228,51.9939,region,,,,,https://rig-tours.com/
-key-manhattan,Key Manhattan,shelf,jackup,MLT 116-C,,350,unknown,Eni,Italy (Adriatic),Nov 2023,Nov 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,43.9245,13.5006,region,,,,,https://rig-tours.com/
-shelf-drilling-resourceful,Shelf Drilling Resourceful,shelf,jackup,LT Super 116-C,,350,unknown,Eni,Italy (Adriatic),Jan 2025,Jul 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,43.7159,13.0202,region,,,,,https://rig-tours.com/
-rig-141,Rig 141,shelf,jackup,MLT 82-SD-C,,250,unknown,Gempetco,Egypt (Gulf of Suez),Feb 2024,Feb 2027,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,28.0775,33.3088,region,,,,,https://rig-tours.com/
-trident-16,Trident 16,shelf,jackup,Modec 300-C38,,300,unknown,Petrobel,Egypt (Gulf of Suez),Feb 2025,Nov 2025,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,28.1131,32.9025,region,,,,,https://rig-tours.com/
-shelf-drilling-chaophraya,Shelf Drilling Chaophraya,shelf,jackup,LT Super 116-E,,350,unknown,Chevron,Thailand,Aug 2022,Jan 2028,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,9.6375,101.6567,region,,,,,https://rig-tours.com/
-shelf-drilling-enterprise,Shelf Drilling Enterprise,shelf,jackup,BMC Pacific 375,,375,unknown,Undisclosed,Vietnam,Oct 2025,Nov 2025,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,9.5637,108.1618,region,,,,,https://rig-tours.com/
-shelf-drilling-krathong,Shelf Drilling Krathong,shelf,jackup,LT Super 116-E,,350,unknown,Chevron,Thailand,Aug 2022,Sep 2027,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,9.7253,101.3876,region,,,,,https://rig-tours.com/
-shelf-drilling-perseverance,Shelf Drilling Perseverance,shelf,jackup,F&G JU-2000E,,400,unknown,PVEP POC,Vietnam,Aug 2024,Oct 2025,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,9.8135,108.0602,region,,,,,https://rig-tours.com/
-c-e-thornton,C.E. Thornton,shelf,jackup,MLT 53-SC,,300,unknown,ONGC,India (West),May 2023,May 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,19.448,71.0076,region,,,,,https://rig-tours.com/
-compact-driller,Compact Driller,shelf,jackup,MLT 116-C,,300,unknown,ONGC,India (West),May 2023,May 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,19.5249,71.6225,region,,,,,https://rig-tours.com/
-f-g-mcclintock,F.G. McClintock,shelf,jackup,MLT 53-SC,,300,unknown,ONGC,India (West),Feb 2023,Feb 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,19.4755,70.9775,region,,,,,https://rig-tours.com/
-j-t-angel,J.T. Angel,shelf,jackup,F&G L-780 Mod II,,300,unknown,ONGC,India (West),Oct 2025,Oct 2028,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,19.1735,71.5622,region,,,,,https://rig-tours.com/
-key-singapore,Key Singapore,shelf,jackup,MLT 116-C,,350,unknown,ONGC,India (West),Oct 2023,Oct 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,19.3355,71.2794,region,,,,,https://rig-tours.com/
-ron-tappmeyer,Ron Tappmeyer,shelf,jackup,MLT 116-C,,300,unknown,ONGC,India (West),Jan 2023,Jan 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,19.4947,71.3041,region,,,,,https://rig-tours.com/
-trident-ii,Trident II,shelf,jackup,MLT 84-SC Mod,,300,unknown,ONGC,India (West),Mar 2024,Mar 2027,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,19.1433,71.1367,region,,,,,https://rig-tours.com/
-parameswara,Parameswara,shelf,jackup,BMC 300-IC,,300,unknown,,India,,,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,19.3025,71.3535,region,,,,,https://rig-tours.com/
-shelf-drilling-achiever,Shelf Drilling Achiever,shelf,jackup,GustoMSC CJ46-X100-D,,350,unknown,Undisclosed,Nigeria,Oct 2024,Oct 2027,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,4.0998,5.5967,region,,,,,https://rig-tours.com/
-shelf-drilling-mentor,Shelf Drilling Mentor,shelf,jackup,LT Super 116-E,,350,unknown,Undisclosed,Nigeria,Sep 2024,Aug 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,3.9269,5.5582,region,,,,,https://rig-tours.com/
-shelf-drilling-scepter,Shelf Drilling Scepter,shelf,jackup,KFELS Super B,,350,unknown,Chevron,Nigeria,Jun 2023,Jul 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,3.861,6.2253,region,,,,,https://rig-tours.com/
-shelf-drilling-tenacious,Shelf Drilling Tenacious,shelf,jackup,BMC Pacific 375,,375,unknown,CABGOC (Chevron),Angola,Jan 2022,Feb 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,-5.8359,12.1292,region,,,,,https://rig-tours.com/
-shelf-drilling-victory,Shelf Drilling Victory,shelf,jackup,BMC Pacific 375,,375,unknown,,West Africa,,,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,,,,,,,,https://rig-tours.com/
-adriatic-i,Adriatic I,shelf,jackup,MLT 116-C,,350,unknown,Undisclosed,Nigeria,Oct 2023,Feb 2027,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,4.2206,5.7888,region,,,,,https://rig-tours.com/
-high-island-ii,High Island II,shelf,jackup,MLT 82-SD-C,,270,unknown,,West Africa,,,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,,,,,,,,https://rig-tours.com/
-main-pass-iv,Main Pass IV,shelf,jackup,F&G L-780 Mod II,,300,unknown,Undisclosed,Nigeria,Dec 2024,Dec 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,4.4841,5.679,region,,,,,https://rig-tours.com/
-shelf-drilling-barsk,Shelf Drilling Barsk,shelf,jackup,GustoMSC CJ70-X150-ST,,492,unknown,Equinor,Norway,Nov 2024,Dec 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,59.212,2.6594,region,,,,,https://rig-tours.com/
-shelf-drilling-fortress,Shelf Drilling Fortress,shelf,jackup,F&G JU-3000N,,400,unknown,Undisclosed,UK,Sep 2025,Dec 2025,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,57.1806,1.2202,region,,,,,https://rig-tours.com/
-shelf-drilling-winner,Shelf Drilling Winner,shelf,jackup,F&G JU-3000N,,400,unknown,,Denmark,,,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,55.9018,4.7833,region,,,,,https://rig-tours.com/
-deepsea-atlantic,Deepsea Atlantic,odfjell,semi,GVA 7500 (harsh),2009,,operating,Equinor,Norway (Johan Sverdrup),2009,mid 2027,,Equinor priced options,58.6125,2.8402,region,,,,,
-deepsea-aberdeen,Deepsea Aberdeen,odfjell,semi,Enhanced GVA 7500 (harsh),2014,,operating,Equinor,Norway,Q4 2026,Q1 2029,,Contract ~$373M; Fram Sør project,59.2229,2.3684,region,,,,,
-deepsea-stavanger,Deepsea Stavanger,odfjell,semi,GVA 7500 (harsh),2010,,unknown,,Norway,,,,Owned fleet contracted through at least end-2027 (Q3 2026),59.0939,2.5194,region,,,,,
-deepsea-nordkapp,Deepsea Nordkapp,odfjell,semi,Moss CS60 ECO MW (harsh),2019,,operating,Aker BP,Norway,,2028,,,59.3382,2.6704,region,,,,,
-deepsea-bergen,Deepsea Bergen,odfjell,semi,Harsh environment,,,operating,Vår Energi,Norway,,early 2031,,Four priced one-year options to 2035,59.2614,2.1653,region,,,,,
-deepsea-yantai,Deepsea Yantai,odfjell,semi,Frigstad D90 (harsh),2019,,unknown,,,,,,Managed by Odfjell (external fleet),,,,,,,,
-deepsea-mira,Deepsea Mira,odfjell,semi,Moss CS60E (harsh),2019,,unknown,,,,,,Managed by Odfjell (external fleet),,,,,,,,
-hercules,Hercules,odfjell,semi,Harsh environment,2008,,unknown,,,,,,Managed by Odfjell (external fleet),,,,,,,,
-stena-icemax,Stena IceMAX,stena,drillship,Samsung (ice class),2012,,operating,Undisclosed,Egypt,Feb 2026,,,Egypt campaign with further options,31.8739,30.8637,region,,,,,
-stena-drillmax,Stena DrillMAX,stena,drillship,Samsung,2007,,unknown,,,,,,Previously Suriname (Shell / TotalEnergies),,,,,,,,
-stena-carron,Stena Carron,stena,drillship,Samsung,2008,,operating,Undisclosed,,,2026,,Committed throughout 2026,,,,,,,,
-stena-forth,Stena Forth,stena,drillship,Samsung,2009,,unknown,,,,,,,,,,,,,,
-stena-evolution,Stena Evolution,stena,drillship,Samsung (7th gen),2024,12000,operating,Shell,US Gulf (Sparta),2025,,,Five-year Shell commitment; 20K upgrade,27.6508,-90.1284,region,,,,,
-stena-don,Stena Don,stena,semi,Harsh environment,2001,,operating,Undisclosed,UK,Feb 2026,,,Four-well programme,57.1476,1.1708,region,,,,,
-stena-spey,Stena Spey,stena,semi,Harsh environment,1983,,unknown,,UK,,,,,57.3673,1.1406,region,,,,,
-alpha-star,Alpha Star,constellation,semi,,,,operating,Petrobras,Brazil,Feb 2025,Dec 2030,,Extended Apr 2026,-22.1159,-39.8625,region,,,,,
-gold-star,Gold Star,constellation,semi,,,,operating,Petrobras,Brazil,Aug 2022,,,Extended Apr 2026,-22.6567,-40.288,region,,,,,
-lone-star,Lone Star,constellation,semi,,,,operating,Brava Energia,Brazil,,,,,-22.7143,-40.4473,region,,,,,
-atlantic-star,Atlantic Star,constellation,semi,,,,operating,Petrobras,Brazil,,,,,-22.7116,-40.2331,region,,,,,
-brava-star,Brava Star,constellation,drillship,,,,operating,Petrobras,Brazil (Búzios),,Dec 2030,,MPD upgrade from 2027,-25.0276,-42.8629,region,,,,,
-laguna-star,Laguna Star,constellation,drillship,,,,operating,Petrobras,Brazil (Roncador),Oct 2025,,,,-22.4975,-40.1041,region,,,,,
-amaralina-star,Amaralina Star,constellation,drillship,,2012,,operating,Petrobras,Brazil,,,,Three-year frontier exploration contract,-24.7175,-42.8273,region,,,,,
+id,name,operator,type,design,year,water_depth_ft,status,client,location,country,contract_start,contract_end,dayrate_usd,notes,lat,lon,pos_source,imo,mmsi,spec_url,image,tour_url
+deepwater-titan,Deepwater Titan,transocean,drillship,"1,700 st hookload",2023,12000,operating,Chevron,US Gulf,United States,Apr 2023,Apr 2028,463000,,27.3241,-90.2025,region,,,,,
+deepwater-atlas,Deepwater Atlas,transocean,drillship,"1,700 st hookload",2022,12000,operating,Beacon Offshore,US Gulf,United States,Sep 2026,Nov 2026,580000,Later contract periods listed in FSR,27.25,-90.4853,region,,,,,
+deepwater-aquila,Deepwater Aquila,transocean,drillship,"1,400 st hookload",2024,12000,operating,Petrobras,Brazil,Brazil,Apr 2026,Dec 2026,438000,Later contract periods listed in FSR,-25.0002,-42.55,region,,,,,
+deepwater-poseidon,Deepwater Poseidon,transocean,drillship,"1,400 st hookload",2018,12000,operating,Shell,US Gulf,United States,Sep 2018,Feb 2028,501000,,27.7963,-90.0543,region,,,,,
+deepwater-pontus,Deepwater Pontus,transocean,drillship,"1,400 st hookload",2017,12000,operating,Shell,US Gulf,United States,Oct 2017,Oct 2027,499000,,27.8759,-90.1175,region,,,,,
+deepwater-conqueror,Deepwater Conqueror,transocean,drillship,"1,400 st hookload",2016,12000,operating,Undisclosed,US Gulf,United States,Oct 2025,Dec 2026,530000,Two-well extension awarded Aug 2026,27.4531,-90.1751,region,,,,,
+deepwater-proteus,Deepwater Proteus,transocean,drillship,"1,400 st hookload",2016,12000,operating,Undisclosed,US Gulf,United States,Oct 2026,Feb 2027,,,27.2555,-90.5539,region,,,,,
+deepwater-thalassa,Deepwater Thalassa,transocean,drillship,"1,400 st hookload",2016,12000,operating,Woodside,Mexico (Trion),Mexico,Mar 2026,Feb 2029,495000,,25.7531,-95.5994,region,,,,,
+deepwater-asgard,Deepwater Asgard,transocean,drillship,,,12000,contracted,Undisclosed,Eastern Mediterranean,Eastern Mediterranean,Dec 2026,Dec 2027,405000,20 days contract preparation,34.1978,32.3955,region,,,,,
+deepwater-invictus,Deepwater Invictus,transocean,drillship,"1,400 st hookload",2014,12000,operating,bp,US Gulf,United States,Apr 2025,Apr 2028,494000,,27.9143,-90.392,region,,,,,
+deepwater-skyros,Deepwater Skyros,transocean,drillship,,,12000,contracted,Undisclosed,Australia (from Mar 2027),Australia,Mar 2027,Feb 2028,,60 days contract preparation; current location not stated,,,,,,,,
+deepwater-corcovado,Deepwater Corcovado,transocean,drillship,"1,000 st hookload",2011,10000,operating,Petrobras,Brazil,Brazil,Apr 2026,Dec 2026,381000,Later contract periods listed in FSR,-24.6186,-42.8602,region,,,,,
+deepwater-mykonos,Deepwater Mykonos,transocean,drillship,"1,000 st hookload",2011,10000,operating,bp,Brazil,Brazil,Aug 2026,Jun 2027,420000,,-24.6982,-42.8053,region,,,,,
+deepwater-orion,Deepwater Orion,transocean,drillship,"1,000 st hookload",2011,10000,operating,Petrobras,Brazil,Brazil,Apr 2026,Dec 2026,377000,"1,095-day extension with Petrobras awarded May 2026",-22.1131,-40.0245,region,,,,,
+dhirubhai-deepwater-kg2,Dhirubhai Deepwater KG2,transocean,drillship,"1,000 st hookload",2010,10000,contracted,ONGC,India,India,Feb 2027,Feb 2029,389000,Priced options to Feb 2031,16.4978,82.5798,region,,,,,
+petrobras-10000,Petrobras 10000,transocean,drillship,"1,000 st hookload",2009,10000,operating,Petrobras,Brazil,Brazil,Oct 2026,May 2027,428000,20 days planned maintenance May 2027,-24.7778,-43.2171,region,,,,,
+dhirubhai-deepwater-kg1,Dhirubhai Deepwater KG1,transocean,drillship,"1,000 st hookload",2009,10000,operating,Reliance Industries,India,India,Aug 2026,Mar 2028,410000,Priced options to Aug 2029,16.2178,82.3712,region,,,,,
+ocean-rig-apollo,Ocean Rig Apollo,transocean,drillship,"1,250 st hookload",2015,12000,stacked,,Stacked (location not stated),Undisclosed,,,,Stacked since May 2016,,,,,,,,
+ocean-rig-athena,Ocean Rig Athena,transocean,drillship,"1,250 st hookload",2014,12000,stacked,,Stacked (location not stated),Undisclosed,,,,Stacked since Mar 2017,,,,,,,,
+ocean-rig-mylos,Ocean Rig Mylos,transocean,drillship,"1,250 st hookload",2013,12000,stacked,,Stacked (location not stated),Undisclosed,,,,Stacked since Sep 2016,,,,,,,,
+transocean-norge,Transocean Norge,transocean,semi,"Harsh environment, 1,000 st",2019,10000,operating,Harbour Energy / OMV,Norway,Norway,Jun 2026,Dec 2027,476000,Later contract periods listed; A/S Norske Shell two-well award Nov 2026,59.1378,2.7116,region,,,,,
+transocean-spitsbergen,Transocean Spitsbergen,transocean,semi,"Harsh environment, 1,000 st",2010,10000,operating,Equinor,Norway,Norway,Sep 2026,Apr 2027,417000,Later contract periods listed in FSR,65.5853,7.5457,region,,,,,
+transocean-barents,Transocean Barents,transocean,semi,"Harsh environment, 1,000 st",2009,10000,operating,OMV Petrom,Romania (Neptun Deep),Romania,Sep 2026,Jan 2027,498000,"145 days out of service Feb–Jun 2027; 1,095-day Vår Energi contract to follow",43.6269,30.7155,region,,,,,
+transocean-enabler,Transocean Enabler,transocean,semi,"Harsh environment, 750 st (Cat D)",2016,1640,operating,Equinor,Norway,Norway,May 2026,Dec 2026,440000,Three-year Equinor program approved Sep 2026,59.3986,2.6814,region,,,,,
+transocean-encourage,Transocean Encourage,transocean,semi,"Harsh environment, 750 st (Cat D)",2016,1640,operating,Equinor,Norway,Norway,Jan 2026,May 2027,516000,Two-year Equinor program approved Sep 2026,59.3547,2.0912,region,,,,,
+transocean-endurance,Transocean Endurance,transocean,semi,Harsh environment (Cat D),,1640,operating,Undisclosed,Australia,Australia,,,419000,Equinor Norway contract Jun 2027–Jun 2029 at $402k; Australia dayrate from earlier option,-19.5382,115.53,region,,,,,
+transocean-equinox,Transocean Equinox,transocean,semi,"Harsh environment, 750 st (Cat D)",2015,1640,operating,Santos,Australia,Australia,Aug 2026,Nov 2026,540000,Client exercised one optional well (~50 days) Nov 2026,-19.4916,115.5575,region,,,,,
+valaris-ds-18,VALARIS DS-18,valaris,drillship,GustoMSC P10000,2015,12000,contracted,Petronas,Suriname,Suriname,Nov 2026,Jun 2027,,"Two-well exploration, up to 7 months",7.0959,-55.6096,region,,,,,
+valaris-ds-17,VALARIS DS-17,valaris,drillship,GustoMSC P10000,2014,12000,operating,Equinor,Brazil (Bacalhau),Brazil,Mar 2026,Jan 2028,,TCV $498M; three priced options,-25.1018,-43.2225,region,,,,,
+valaris-ds-16,VALARIS DS-16,valaris,drillship,GustoMSC P10000,2014,12000,operating,Occidental,US Gulf,United States,,Dec 2029,,940-day extension from May 2027; ~35 days maintenance 4Q26,27.6535,-90.4963,region,,,,,
+valaris-ds-15,VALARIS DS-15,valaris,drillship,GustoMSC P10000,2014,12000,operating,CNR International,Côte d'Ivoire,Côte d'Ivoire,Sep 2026,May 2027,,TCV ~$135M,4.8618,-4.3269,region,,,,,
+valaris-ds-12,VALARIS DS-12,valaris,drillship,DSME 12000,2013,12000,operating,bp,Egypt,Egypt,Apr 2026,Dec 2027,,Priced 60-day extension,32.1457,31.5198,region,,,,,
+valaris-ds-10,VALARIS DS-10,valaris,drillship,Samsung GF12000,2017,12000,operating,Shell,Nigeria,Nigeria,Jun 2026,Jul 2028,,TCV $352M; ~45 days out of service 1Q27,3.8771,4.8586,region,,,,,
+valaris-ds-9,VALARIS DS-9,valaris,drillship,Samsung GF12000,2015,12000,operating,ExxonMobil,Angola,Angola,Jul 2026,Jul 2028,,,-6.9186,11.652,region,,,,,
+valaris-ds-8,VALARIS DS-8,valaris,drillship,Samsung GF12000,2015,12000,operating,Petrobras,Brazil,Brazil,Dec 2023,Dec 2026,428000,Shell Brazil contract Mar 2027–May 2029,-25.1649,-42.6653,region,,,,,
+valaris-ds-7,VALARIS DS-7,valaris,drillship,Samsung 96K,2013,12000,operating,Azule Energy,Angola,Angola,Jun 2024,Jul 2027,,TCV ~$364M,-7.5363,11.5531,region,,,,,
+valaris-ds-4,VALARIS DS-4,valaris,drillship,Samsung 96K,2010,10000,operating,Petrobras,Brazil,Brazil,Dec 2024,Oct 2030,,"1,064-day extension from Nov 2027",-24.7202,-43.2418,region,,,,,
+valaris-ds-14,VALARIS DS-14,valaris,drillship,DSME 12000,2023,12000,stacked,,Spain (Canary Islands),Spain,,,,,28.3427,-15.1873,region,,,,,
+valaris-ds-13,VALARIS DS-13,valaris,drillship,DSME 12000,2023,12000,stacked,,Spain (Canary Islands),Spain,,,,,27.8541,-15.6814,region,,,,,
+valaris-ds-11,VALARIS DS-11,valaris,drillship,DSME 12000,2013,12000,stacked,,Spain (Canary Islands),Spain,,,,,28.2,-15.7006,region,,,,,
+valaris-ms-1,VALARIS MS-1,valaris,semi,"F&G ExD Millennium, moored",2011,8200,sold,,Malaysia,Malaysia,,,,Sold for recycling 2026,,,,,,,,
+valaris-norway,VALARIS Norway,valaris,jackup,KFELS N Class (harsh),2011,400,operating,Ithaca Energy,UK North Sea,United Kingdom,May 2026,Dec 2027,,30 days maintenance 2Q27,57.0022,1.3273,region,,,,,https://rig-tours.com/
+valaris-stavanger,VALARIS Stavanger,valaris,jackup,KFELS N Class (harsh),2011,400,operating,NEO NEXT+,UK North Sea,United Kingdom,Jan 2026,Aug 2027,,"600-day extension, TCV >$75M",57.252,1.1516,region,,,,,https://rig-tours.com/
+valaris-viking,VALARIS Viking,valaris,jackup,KFELS N Class (harsh),2010,400,stacked,,UK,United Kingdom,,,,,57.4276,1.2669,region,,,,,https://rig-tours.com/
+valaris-249,VALARIS 249,valaris,jackup,LT Super Gorilla (harsh),2001,550,operating,Shell,Trinidad,Trinidad and Tobago,Nov 2026,Nov 2027,,,10.6457,-60.0845,region,,,,,https://rig-tours.com/
+valaris-248,VALARIS 248,valaris,jackup,LT Super Gorilla (harsh),2000,550,operating,Seatrium (accommodation),UK,United Kingdom,Nov 2025,Nov 2026,,"Undisclosed contract Apr 2027–Mar 2030, TCV ~$140M",57.3206,1.5743,region,,,,,https://rig-tours.com/
+valaris-123,VALARIS 123,valaris,jackup,KFELS Super A (harsh),2019,400,operating,CEP,Poland (Baltic),Poland,Sep 2026,Jan 2027,,Earlier TAQA accommodation work in Netherlands,54.7367,18.5437,region,,,,,https://rig-tours.com/
+valaris-122,VALARIS 122,valaris,jackup,KFELS Super A (harsh),2014,400,operating,INEOS,UK / Denmark,Denmark,Sep 2026,Jul 2027,115000,Accommodation support,55.7975,4.7202,region,,,,,https://rig-tours.com/
+valaris-121,VALARIS 121,valaris,jackup,KFELS Super A (harsh),2014,400,operating,Eni,UK,United Kingdom,Nov 2026,Aug 2027,,Took part of VALARIS 72 program,53.1516,1.9865,region,,,,,https://rig-tours.com/
+valaris-120,VALARIS 120,valaris,jackup,KFELS Super A (harsh),2013,400,operating,Eni,UK,United Kingdom,Jan 2026,Jan 2028,,Two 3-month options,53.7061,1.7833,region,,,,,https://rig-tours.com/
+valaris-92,VALARIS 92,valaris,jackup,LT 116-C,1982,225,operating,Shell,UK,United Kingdom,Aug 2025,Oct 2027,,,53.2202,2.228,region,,,,,https://rig-tours.com/
+valaris-72,VALARIS 72,valaris,jackup,Hitachi 300C,1981,300,operating,Eni,UK,United Kingdom,Oct 2025,Mar 2027,,,53.7308,1.6873,region,,,,,https://rig-tours.com/
+valaris-144,VALARIS 144,valaris,jackup,LT Super 116-E,2010,400,operating,Azule Energy,Angola,Angola,Sep 2025,Oct 2027,,,-5.9457,11.7175,region,,,,,https://rig-tours.com/
+valaris-118,VALARIS 118,valaris,jackup,LT 240-C,2012,400,operating,bp,Trinidad,Trinidad and Tobago,Nov 2025,Aug 2028,,TCV ~$168M,10.5441,-59.9802,region,,,,,https://rig-tours.com/
+valaris-117,VALARIS 117,valaris,jackup,LT 240-C,2009,400,operating,Undisclosed,Trinidad,Trinidad and Tobago,Aug 2026,Aug 2028,,,10.6292,-60.4276,region,,,,,https://rig-tours.com/
+valaris-115,VALARIS 115,valaris,jackup,BM Pacific Class 400,2013,400,operating,Brunei Shell,Brunei,Brunei,Apr 2023,Apr 2029,,Two-year extension from Apr 2027,4.7159,114.6331,region,,,,,https://rig-tours.com/
+valaris-110,VALARIS 110,valaris,jackup,KFELS MOD V-B,2015,400,operating,NOC (North Oil Co),Qatar,Qatar,Oct 2025,Oct 2029,,~60 days maintenance 1Q27,25.8053,52.499,region,,,,,https://rig-tours.com/
+valaris-107,VALARIS 107,valaris,jackup,KFELS MOD V-B,2006,400,operating,GB Energy,Australia,Australia,Nov 2026,Apr 2027,165000,Then Emperor Energy and undisclosed to Jul 2028,-38.0582,147.7002,region,,,,,https://rig-tours.com/
+valaris-106,VALARIS 106,valaris,jackup,KFELS MOD V-B,2005,400,contracted,bp,Indonesia (Tangguh),Indonesia,Nov 2026,Nov 2028,,Three one-well options,-2.0802,133.3951,region,,,,,https://rig-tours.com/
+valaris-148,VALARIS 148,valaris,jackup,LT Super 116-E,2013,400,stacked,,UAE,United Arab Emirates,,,,,25.7431,55.4484,region,,,,,https://rig-tours.com/
+valaris-147,VALARIS 147,valaris,jackup,LT Super 116-E,2013,400,stacked,,UAE,United Arab Emirates,,,,,25.6471,55.6818,region,,,,,https://rig-tours.com/
+valaris-143,VALARIS 143,valaris,jackup,LT Super 116-E,2010,400,stacked,,UAE,United Arab Emirates,,,,,25.3341,55.421,region,,,,,https://rig-tours.com/
+valaris-111,VALARIS 111,valaris,jackup,KFELS MOD V-B,2003,400,sold,,Croatia,Croatia,,,,Sold for conversion to MOPU,45.3447,14.4722,region,,,,,https://rig-tours.com/
+valaris-250,VALARIS 250,valaris,jackup,LT Super Gorilla XL,2003,,operating,ARO Drilling (Saudi Aramco),Saudi Arabia,Saudi Arabia,,2030,,Bareboat charter to ARO Drilling,27.728,49.7904,region,,,,,https://rig-tours.com/
+valaris-146,VALARIS 146,valaris,jackup,LT Super 116-E,2011,,operating,ARO Drilling (Saudi Aramco),Saudi Arabia,Saudi Arabia,,2030,,Bareboat charter to ARO Drilling,27.1049,49.9441,region,,,,,https://rig-tours.com/
+valaris-141,VALARIS 141,valaris,jackup,LT Super 116-E,2016,,operating,ARO Drilling (Saudi Aramco),Saudi Arabia,Saudi Arabia,,2030,,Bareboat charter to ARO Drilling,27.0555,49.6861,region,,,,,https://rig-tours.com/
+valaris-140,VALARIS 140,valaris,jackup,LT Super 116-E,2016,,operating,ARO Drilling (Saudi Aramco),Saudi Arabia,Saudi Arabia,,2030,,Bareboat charter to ARO Drilling,27.4069,49.9194,region,,,,,https://rig-tours.com/
+valaris-116,VALARIS 116,valaris,jackup,LT 240-C,2008,,operating,ARO Drilling (Saudi Aramco),Saudi Arabia,Saudi Arabia,,2030,,Bareboat charter to ARO Drilling,27.6127,50.0182,region,,,,,https://rig-tours.com/
+valaris-108,VALARIS 108,valaris,jackup,KFELS MOD V-B,2007,,operating,ARO Drilling (Saudi Aramco),Saudi Arabia,Saudi Arabia,,Mar 2027,,Bareboat charter to ARO Drilling,27.0939,49.9222,region,,,,,https://rig-tours.com/
+valaris-76,VALARIS 76,valaris,jackup,LT Super 116-C,2000,,operating,ARO Drilling (Saudi Aramco),Saudi Arabia,Saudi Arabia,,2030,,Bareboat charter to ARO Drilling,27.3575,49.4857,region,,,,,https://rig-tours.com/
+thunder-horse,Thunder Horse,valaris,platform,BP platform rig (managed),,,operating,bp,US Gulf (Thunder Horse),United States,Jan 2024,Jan 2030,,Managed by Valaris for BP,28.191,-88.496,fixed,,,,,
+mad-dog,Mad Dog,valaris,platform,BP spar rig (managed),,,operating,bp,US Gulf (Mad Dog),United States,Jan 2024,Jan 2030,,Managed by Valaris for BP,27.188,-90.268,fixed,,,,,
+gilbert-rowe,Gilbert Rowe,aro,jackup,LT 116-C,,,operating,Saudi Aramco,Saudi Arabia,Saudi Arabia,,,,ARO Drilling (Aramco/Valaris JV) owned rig,27.6594,49.9441,region,,,,,https://rig-tours.com/
+sar-201,SAR 201,aro,jackup,BM 200-H,,,operating,Saudi Aramco,Saudi Arabia,Saudi Arabia,,,,ARO Drilling (Aramco/Valaris JV) owned rig,27.2284,49.4555,region,,,,,https://rig-tours.com/
+bob-keller,Bob Keller,aro,jackup,LT Tarzan 225-C,,,operating,Saudi Aramco,Saudi Arabia,Saudi Arabia,,,,ARO Drilling (Aramco/Valaris JV) owned rig,27.7335,49.601,region,,,,,https://rig-tours.com/
+j-p-bussell,J.P. Bussell,aro,jackup,LT Tarzan 225-C,,,operating,Saudi Aramco,Saudi Arabia,Saudi Arabia,,,,ARO Drilling (Aramco/Valaris JV) owned rig,27.3794,50.0759,region,,,,,https://rig-tours.com/
+scooter-yeargain,Scooter Yeargain,aro,jackup,LT Tarzan 225-C,,,operating,Saudi Aramco,Saudi Arabia,Saudi Arabia,,,,ARO Drilling (Aramco/Valaris JV) owned rig,27.3684,49.881,region,,,,,https://rig-tours.com/
+hank-boswell,Hank Boswell,aro,jackup,LT Tarzan 225-C,,,operating,Saudi Aramco,Saudi Arabia,Saudi Arabia,,,,ARO Drilling (Aramco/Valaris JV) owned rig,27.6237,50.0841,region,,,,,https://rig-tours.com/
+sar-202,SAR 202,aro,jackup,KFELS Super B,,,operating,Saudi Aramco,Saudi Arabia,Saudi Arabia,,,,ARO Drilling (Aramco/Valaris JV) owned rig,27.6594,49.8508,region,,,,,https://rig-tours.com/
+kingdom-1,Kingdom 1,aro,jackup,LT 116-C,,,operating,Saudi Aramco,Saudi Arabia,Saudi Arabia,,,,ARO Drilling (Aramco/Valaris JV) owned rig,27.3629,49.5186,region,,,,,https://rig-tours.com/
+kingdom-2,Kingdom 2,aro,jackup,LT 116-C,,,operating,Saudi Aramco,Saudi Arabia,Saudi Arabia,,,,ARO Drilling (Aramco/Valaris JV) owned rig,27.6814,49.5653,region,,,,,https://rig-tours.com/
+noble-faye-kozack,Noble Faye Kozack,noble,drillship,Samsung 96K,2013,12000,operating,Petrobras,Brazil,Brazil,Jul 2024,Jan 2027,,Tullow Ghana five-well contract from mid-2027,-25.1347,-42.9206,region,,,https://noblecorp.com/rig/noble-faye-kozack/,,
+noble-stanley-lafosse,Noble Stanley Lafosse,noble,drillship,Samsung 96K,2014,12000,operating,Murphy Oil,US Gulf,United States,Feb 2025,Jan 2027,,,27.4559,-90.5978,region,,,https://noblecorp.com/rig/noble-stanley-lafosse/,,
+noble-valiant,Noble Valiant,noble,drillship,Samsung 96K,2014,12000,operating,TotalEnergies,Suriname,Suriname,Dec 2026,Q4 2029,,"16-well program (~1,060 days)",7.3759,-55.8347,region,,,https://noblecorp.com/rig/noble-valiant/,,
+noble-venturer,Noble Venturer,noble,drillship,Samsung 96K,2014,12000,operating,Planet One,Ghana,Ghana,Oct 2026,Q4 2027,430000,Shell US Gulf four-year contract ($606M) to follow,4.4284,-2.679,region,,,https://noblecorp.com/rig/noble-venturer/,,
+noble-viking,Noble Viking,noble,drillship,Samsung 96K,2014,12000,contracted,Undisclosed,Asia Pacific,Undisclosed,Q1 2028,Q4 2028,,Current location not stated,,,,,,https://noblecorp.com/rig/noble-viking/,,
+noble-voyager,Noble Voyager,noble,drillship,Samsung 96K,2015,12000,operating,Shell,US Gulf,United States,Sep 2026,Sep 2030,,"Four-year, $606M base value",27.4916,-90.6335,region,,,https://noblecorp.com/rig/noble-voyager/,,
+noble-tom-madden,Noble Tom Madden,noble,drillship,Gusto P10000,2014,12000,operating,ExxonMobil,Guyana (Stabroek),Guyana,Dec 2019,Feb 2029,,"Commercial Enabling Agreement, market-based dayrate",7.7284,-56.9559,region,,,https://noblecorp.com/rig/noble-tom-madden/,,
+noble-sam-croft,Noble Sam Croft,noble,drillship,Gusto P10000,2014,12000,operating,ExxonMobil,Guyana (Stabroek),Guyana,Apr 2019,Feb 2029,,"Commercial Enabling Agreement, market-based dayrate",7.6516,-56.89,region,,,https://noblecorp.com/rig/noble-sam-croft/,,
+noble-don-taylor,Noble Don Taylor,noble,drillship,Gusto P10000,2013,12000,operating,ExxonMobil,Guyana (Stabroek),Guyana,Nov 2019,Feb 2029,,"Commercial Enabling Agreement, market-based dayrate",7.7614,-56.8324,region,,,https://noblecorp.com/rig/noble-don-taylor/,,
+noble-bob-douglas,Noble Bob Douglas,noble,drillship,Gusto P10000,2013,12000,operating,ExxonMobil,Guyana (Stabroek),Guyana,Apr 2018,Feb 2029,,"Commercial Enabling Agreement, market-based dayrate",7.5967,-57.0327,region,,,https://noblecorp.com/rig/noble-bob-douglas/,,
+noble-blackhawk,Noble BlackHawk,noble,drillship,Gusto P10000,2014,12000,operating,Apache,US Gulf,United States,Nov 2026,Q4 2027,,Occidental two-year contract ($350M) to Q4 2027,27.4943,-90.3096,region,,,https://noblecorp.com/rig/noble-blackhawk/,,
+noble-blackhornet,Noble BlackHornet,noble,drillship,Gusto P10000,2014,12000,operating,bp,US Gulf,United States,Feb 2025,Feb 2029,,"Two two-year terms ($350M, $310M)",27.7908,-90.1971,region,,,https://noblecorp.com/rig/noble-blackhornet/,,
+noble-blacklion,Noble BlackLion,noble,drillship,Gusto P10000,2015,12000,operating,bp,US Gulf,United States,Sep 2026,Sep 2028,,"Two-year, $310M",27.9418,-90.068,region,,,https://noblecorp.com/rig/noble-blacklion/,,
+noble-blackrhino,Noble BlackRhino,noble,drillship,Gusto P10000,2014,12000,operating,TotalEnergies,Nigeria,Nigeria,Nov 2026,Apr 2027,,Four wells plus six priced options,3.8331,5.0892,region,,,https://noblecorp.com/rig/noble-blackrhino/,,
+noble-globetrotter-i,Noble Globetrotter I,noble,drillship,Globetrotter Class,2011,10000,contracted,Occidental,Peru (then West Africa),Peru,Q2 2027,2030,,TotalEnergies three-year light well intervention CRA to follow,-3.8049,-81.6233,region,,,https://noblecorp.com/rig/noble-globetrotter-i/,,
+noble-gerry-de-souza,Noble Gerry de Souza,noble,drillship,Samsung 12000,2011,12000,operating,ExxonMobil,Nigeria,Nigeria,Aug 2026,Aug 2028,,"Two-year, $292M",3.8798,4.7927,region,,,https://noblecorp.com/rig/noble-gerry-de-souza/,,
+noble-deliverer,Noble Deliverer,noble,drillship,DSS21-DPS2,2010,10000,contracted,Woodside,Australia,Australia,Q2 2027,Q1 2028,,"Five wells, $121M",-19.7194,115.5959,region,,,https://noblecorp.com/rig/noble-deliverer/,,
+noble-developer,Noble Developer,noble,drillship,DSS21-DPS2,2009,10000,operating,ExxonMobil,Guyana,Guyana,Nov 2026,Jan 2027,375000,Then bp Trinidad Jan–Sep 2027 at $375k,7.7229,-57.019,region,,,https://noblecorp.com/rig/noble-developer/,,
+noble-discoverer,Noble Discoverer,noble,drillship,DSS21-DPS2,2009,10000,operating,TotalEnergies,Suriname,Suriname,Dec 2026,Q4 2029,,16-well program,6.8131,-55.5547,region,,,https://noblecorp.com/rig/noble-discoverer/,,
+noble-claus-bachmann,Noble Claus Bachmann,noble,semi,Moss CS-60E (harsh),2016,10000,contracted,bp,UK (then Norway),United Kingdom,Mar 2027,Sep 2030,320000,Aker BP three-year Norway contract ($473M) from Sep 2027,,,,,,https://noblecorp.com/rig/noble-claus-bachmann/,,
+noble-courage,Noble Courage,noble,semi,F&G ExD Millennium,2009,10000,operating,Petrobras,Brazil,Brazil,Dec 2023,Dec 2030,,,-22.3547,-40.03,region,,,https://noblecorp.com/rig/noble-courage/,,
+noble-endeavor,Noble Endeavor,noble,semi,Enhanced Victory,2006,10000,contracted,Undisclosed,South America,Undisclosed,Jan 2027,Jun 2028,300000,,,,,,,https://noblecorp.com/rig/noble-endeavor/,,
+noble-patriot,Noble Patriot,noble,semi,Bingo 3000,1983,1500,operating,TAQA,UK,United Kingdom,Jan 2025,Jun 2028,,52-well P&A scope,57.2575,1.0912,region,,,https://noblecorp.com/rig/noble-patriot/,,
+noble-innovator,Noble Innovator,noble,jackup,MSC CJ70-XL,2003,492,available,,UK,United Kingdom,,,,,57.5457,1.2531,region,,,https://noblecorp.com/rig/noble-innovator/,,https://rig-tours.com/
+noble-integrator,Noble Integrator,noble,jackup,MSC CJ70-XLE,2015,492,operating,Aker BP,Norway,Norway,Apr 2024,Nov 2027,,Frame agreement,59.6484,2.3245,region,,,https://noblecorp.com/rig/noble-integrator/,,https://rig-tours.com/
+noble-interceptor,Noble Interceptor,noble,jackup,MSC CJ70-XLE,2014,492,operating,Aker BP,Norway,Norway,Sep 2026,Jan 2027,,Accommodation; DNO and ConocoPhillips P&A (~670 days) to follow,59.1516,2.621,region,,,https://noblecorp.com/rig/noble-interceptor/,,https://rig-tours.com/
+noble-intrepid,Noble Intrepid,noble,jackup,MSC CJ70-XLE,2014,492,operating,bp,UK,United Kingdom,Apr 2026,Sep 2027,150000,Then ORLEN Norway one well,57.2931,1.6841,region,,,https://noblecorp.com/rig/noble-intrepid/,,https://rig-tours.com/
+noble-invincible,Noble Invincible,noble,jackup,MSC CJ70-XLE,2016,492,operating,Aker BP,Norway,Norway,Dec 2024,Nov 2027,,Frame agreement,59.5935,2.5469,region,,,https://noblecorp.com/rig/noble-invincible/,,https://rig-tours.com/
+sevan-louisiana,Sevan Louisiana,seadrill,semi,Sevan 650 cylindrical,2013,10000,operating,Kosmos / LLOG,US Gulf,United States,Nov 2026,2027,,25-day Kosmos contract then ~60 days LLOG,27.7331,-90.0763,region,,,,,
+west-auriga,West Auriga,seadrill,drillship,Samsung 12000,2013,12000,operating,Petrobras,Brazil,Brazil,Dec 2024,Nov 2027,,TCV ~$577M,-24.712,-43.2006,region,,,,,
+west-capella,West Capella,seadrill,drillship,Samsung 10000,2008,10000,operating,PTTEP,Malaysia,Malaysia,Mar 2026,Aug 2027,,TCV ~$157M,6.4594,103.8029,region,,,,,
+west-carina,West Carina,seadrill,drillship,Samsung 12000,2015,12000,contracted,Undisclosed,Namibia (Indonesia next),Namibia,,,,~880-day Indonesia award (~$420M) announced Nov 2026,-22.9267,14.3747,region,,,,,
+west-jupiter,West Jupiter,seadrill,drillship,Samsung 12000,2014,12000,operating,Petrobras,Brazil,Brazil,Mar 2026,Mar 2029,,TCV ~$525M,-25.2445,-42.8437,region,,,,,
+west-neptune,West Neptune,seadrill,drillship,Samsung 12000,2014,12000,operating,LLOG,US Gulf,United States,Oct 2026,Oct 2027,,,27.9033,-90.6061,region,,,,,
+west-polaris,West Polaris,seadrill,drillship,Samsung 10000,2008,10000,operating,Petrobras,Brazil,Brazil,Feb 2025,Jan 2031,413400,"Rate steps to $459,400 from Apr 2027",-22.4727,-40.3073,region,,,,,
+west-saturn,West Saturn,seadrill,drillship,Samsung 12000,2014,12000,operating,Equinor,Brazil,Brazil,Oct 2022,Oct 2027,,Priced options to Oct 2030,-25.2473,-42.9288,region,,,,,
+west-tellus,West Tellus,seadrill,drillship,Samsung 12000,2013,12000,operating,Petrobras,Brazil,Brazil,Jun 2026,Jun 2029,,TCV ~$539M,-25.0084,-42.6076,region,,,,,
+west-vela,West Vela,seadrill,drillship,Samsung 12000,2013,12000,operating,LLOG,US Gulf,United States,Sep 2026,Jun 2027,,Talos Jun 2027–Jun 2028,27.9253,-90.4578,region,,,,,
+west-elara,West Elara,seadrill,jackup,GustoMSC CJ70 (harsh),2011,492,operating,Equinor,Norway,Norway,Aug 2026,Dec 2027,,Accommodation contract,59.5414,2.6512,region,,,,,https://rig-tours.com/
+west-gemini,West Gemini,seadrill,drillship,Samsung 10000,2010,10000,operating,Sonangol,Angola,Angola,Feb 2026,Nov 2026,,Sonadrill JV; management fee,-7.0422,11.8825,region,,,,,
+sonangol-libongos,Sonangol Libongos,seadrill,drillship,Samsung 12000,2019,12000,operating,Undisclosed,Angola,Angola,Dec 2020,Feb 2027,,"Sonangol-owned, Sonadrill JV",-7.388,11.6382,region,,,,,
+sonangol-quenguela,Sonangol Quenguela,seadrill,drillship,Samsung 12000,2019,12000,operating,TotalEnergies,Angola,Angola,May 2024,Jul 2028,,"Sonangol-owned, Sonadrill JV",-6.85,12.05,region,,,,,
+west-aquarius,West Aquarius,seadrill,semi,Harsh environment,2008,,stacked,,Norway,Norway,,,,,59.4069,2.7473,region,,,,,
+west-phoenix,West Phoenix,seadrill,semi,Harsh environment,2008,,stacked,,Norway,Norway,,,,,59.4124,2.6567,region,,,,,
+west-eclipse,West Eclipse,seadrill,semi,Moss CS-50 MkII,2011,10000,stacked,,Namibia,Namibia,,,,,-22.6604,14.7014,region,,,,,
+arabia-i,Arabia I,borr,jackup,KFELS B Class,2020,400,operating,Petrobras (charter),Brazil,Brazil,Apr 2025,Apr 2029,,,-22.4288,-40.2029,region,,,,,https://rig-tours.com/
+arabia-ii,Arabia II,borr,jackup,KFELS B Class,2019,400,operating,Bunduq,UAE,United Arab Emirates,Sep 2025,Jan 2027,,,24.7861,53.5335,region,,,,,https://rig-tours.com/
+arabia-iii,Arabia III,borr,jackup,KFELS Super A,2013,400,operating,Saudi Aramco,Saudi Arabia,Saudi Arabia,Sep 2023,Sep 2028,,,27.7061,49.8041,region,,,,,https://rig-tours.com/
+bestla,Bestla,borr,jackup,GustoMSC CJ50,2008,350,operating,Eni,Netherlands,Netherlands,Dec 2025,Sep 2027,,Extension to Sep 2027,53.4778,3.7802,region,,,,,https://rig-tours.com/
+forseti,Forseti,borr,jackup,F&G JU-3000N,2013,400,operating,Noble (bareboat),UAE,United Arab Emirates,Dec 2025,Dec 2026,,,25.0716,53.3524,region,,,,,https://rig-tours.com/
+freyja,Freyja,borr,jackup,F&G JU-3000N,2014,400,stacked,,Singapore,Singapore,,,,Warm stacked,1.3045,103.6165,region,,,,,https://rig-tours.com/
+galar,Galar,borr,jackup,PPL Pacific Class 400,2017,400,operating,PEMEX (charter),Mexico,Mexico,Apr 2024,May 2030,,,19.0806,-92.3053,region,,,,,https://rig-tours.com/
+gerd,Gerd,borr,jackup,PPL Pacific Class 400,2018,400,operating,Foxtrot International,Côte d'Ivoire,Côte d'Ivoire,Feb 2026,Mar 2027,,,4.8975,-4.6096,region,,,,,https://rig-tours.com/
+gersemi,Gersemi,borr,jackup,PPL Pacific Class 400,2018,400,operating,PEMEX,Mexico,Mexico,Jan 2024,May 2030,,,18.8582,-92.3382,region,,,,,https://rig-tours.com/
+grid,Grid,borr,jackup,PPL Pacific Class 400,2018,400,operating,Halliburton,Angola,Angola,Mar 2026,Dec 2026,,,-5.8276,11.8684,region,,,,,https://rig-tours.com/
+groa,Groa,borr,jackup,PPL Pacific Class 400,2018,400,stacked,,UAE,United Arab Emirates,,,,Warm stacked,25.2737,55.5473,region,,,,,https://rig-tours.com/
+gunnlod,Gunnlod,borr,jackup,PPL Pacific Class 400,2018,400,operating,PVEP-NCS,Vietnam,Vietnam,Aug 2026,Apr 2027,,,9.6845,108.2276,region,,,,,https://rig-tours.com/
+hild,Hild,borr,jackup,KFELS Super B,2020,400,contracted,Undisclosed,Nigeria,Nigeria,Feb 2027,Feb 2028,,Binding LOA,3.9076,5.7229,region,,,,,https://rig-tours.com/
+idun,Idun,borr,jackup,KFELS Super B Bigfoot,2013,350,operating,PVEP-HCM,Vietnam,Vietnam,Nov 2026,Mar 2027,,,9.6186,107.9202,region,,,,,https://rig-tours.com/
+joro,Joro,borr,jackup,GustoMSC CJ50,2008,350,operating,Undisclosed,UK,United Kingdom,Oct 2026,Jan 2027,,,53.6375,1.6818,region,,,,,https://rig-tours.com/
+mist,Mist,borr,jackup,KFELS Super B Bigfoot,2013,350,operating,Sarawak Shell,Malaysia,Malaysia,Oct 2026,Dec 2026,,,4.8896,113.3602,region,,,,,https://rig-tours.com/
+natt,Natt,borr,jackup,PPL Pacific Class 400,2018,400,operating,SNEPCO (Shell),Nigeria,Nigeria,Apr 2026,Aug 2027,,,4.0751,6.0688,region,,,,,https://rig-tours.com/
+njord,Njord,borr,jackup,PPL Pacific Class 400,2019,400,operating,PEMEX (charter),Mexico,Mexico,May 2026,Apr 2028,,,19.2508,-92.481,region,,,,,https://rig-tours.com/
+norve,Norve,borr,jackup,PPL Pacific Class 400,2011,400,contracted,Eni,Congo,Republic of the Congo,Dec 2026,Aug 2027,,,-4.6653,11.732,region,,,,,https://rig-tours.com/
+odin,Odin,borr,jackup,KFELS Super B Bigfoot,2013,350,operating,Undisclosed,USA (Gulf shelf),United States,Sep 2026,Feb 2027,,Cantium contract Apr–Jul 2027,28.8245,-90.7661,region,,,,,https://rig-tours.com/
+prospector-1,Prospector 1,borr,jackup,F&G JU-2000E,2013,400,operating,ONE-Dyas,Netherlands,Netherlands,Dec 2025,May 2027,,,53.2802,4.0876,region,,,,,https://rig-tours.com/
+ran,Ran,borr,jackup,KFELS Super A,2013,400,operating,Eni,Mexico,Mexico,May 2025,Dec 2027,,,19.0284,-92.2586,region,,,,,https://rig-tours.com/
+saga,Saga,borr,jackup,KFELS Super B Bigfoot,2018,400,operating,Brunei Shell,Brunei,Brunei,Nov 2022,Apr 2027,,,5.1029,114.2049,region,,,,,https://rig-tours.com/
+sif,Sif,borr,jackup,F&G JU-3000N,2013,400,operating,Petronas,Suriname,Suriname,Jul 2026,Jan 2027,,,7.1782,-55.5547,region,,,,,https://rig-tours.com/
+skald,Skald,borr,jackup,KFELS Super B Bigfoot,2018,400,operating,Vestigo Petroleum,Malaysia,Malaysia,May 2026,Jan 2027,,,6.1986,103.7755,region,,,,,https://rig-tours.com/
+thor,Thor,borr,jackup,KFELS Super B Bigfoot,2019,400,operating,PVEP-Cuu Long,Vietnam,Vietnam,Aug 2026,May 2027,,,10.0139,107.8735,region,,,,,https://rig-tours.com/
+var,Var,borr,jackup,KFELS Super B Bigfoot,2024,400,stacked,,Singapore,Singapore,,,,Warm stacked,1.1371,104.0008,region,,,,,https://rig-tours.com/
+vali,Vali,borr,jackup,KFELS Super B Bigfoot,2024,400,operating,Mellitah Oil & Gas,Libya,Libya,Mar 2025,Sep 2027,,,33.4257,12.23,region,,,,,https://rig-tours.com/
+high-island-v,High Island V,shelf,jackup,MLT 82-SD-C,,270,unknown,Saudi Aramco,Saudi Arabia,Saudi Arabia,Jul 2022,Jul 2030,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,27.2476,49.7959,region,,,,,https://rig-tours.com/
+high-island-ix,High Island IX,shelf,jackup,MLT 82-SD-C,,250,unknown,Saudi Aramco,Saudi Arabia,Saudi Arabia,Jun 2021,Jun 2031,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,27.5414,49.9908,region,,,,,https://rig-tours.com/
+harvey-h-ward,Harvey H. Ward,shelf,jackup,F&G L-780 Mod II,,300,unknown,Saudi Aramco,Saudi Arabia,Saudi Arabia,,,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,27.5276,49.7437,region,,,,,https://rig-tours.com/
+high-island-iv,High Island IV,shelf,jackup,MLT 82-SD-C,,270,unknown,Saudi Aramco,Saudi Arabia,Saudi Arabia,,Jul 2031,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,27.2065,49.8508,region,,,,,https://rig-tours.com/
+shelf-drilling-odyssey,Shelf Drilling Odyssey,shelf,jackup,F&G JU-3000N,,400,unknown,QatarEnergy LNG,Qatar,Qatar,Oct 2022,Mar 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,26.228,51.9939,region,,,,,https://rig-tours.com/
+key-manhattan,Key Manhattan,shelf,jackup,MLT 116-C,,350,unknown,Eni,Italy (Adriatic),Italy,Nov 2023,Nov 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,43.9245,13.5006,region,,,,,https://rig-tours.com/
+shelf-drilling-resourceful,Shelf Drilling Resourceful,shelf,jackup,LT Super 116-C,,350,unknown,Eni,Italy (Adriatic),Italy,Jan 2025,Jul 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,43.7159,13.0202,region,,,,,https://rig-tours.com/
+rig-141,Rig 141,shelf,jackup,MLT 82-SD-C,,250,unknown,Gempetco,Egypt (Gulf of Suez),Egypt,Feb 2024,Feb 2027,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,28.0775,33.3088,region,,,,,https://rig-tours.com/
+trident-16,Trident 16,shelf,jackup,Modec 300-C38,,300,unknown,Petrobel,Egypt (Gulf of Suez),Egypt,Feb 2025,Nov 2025,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,28.1131,32.9025,region,,,,,https://rig-tours.com/
+shelf-drilling-chaophraya,Shelf Drilling Chaophraya,shelf,jackup,LT Super 116-E,,350,unknown,Chevron,Thailand,Thailand,Aug 2022,Jan 2028,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,9.6375,101.6567,region,,,,,https://rig-tours.com/
+shelf-drilling-enterprise,Shelf Drilling Enterprise,shelf,jackup,BMC Pacific 375,,375,unknown,Undisclosed,Vietnam,Vietnam,Oct 2025,Nov 2025,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,9.5637,108.1618,region,,,,,https://rig-tours.com/
+shelf-drilling-krathong,Shelf Drilling Krathong,shelf,jackup,LT Super 116-E,,350,unknown,Chevron,Thailand,Thailand,Aug 2022,Sep 2027,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,9.7253,101.3876,region,,,,,https://rig-tours.com/
+shelf-drilling-perseverance,Shelf Drilling Perseverance,shelf,jackup,F&G JU-2000E,,400,unknown,PVEP POC,Vietnam,Vietnam,Aug 2024,Oct 2025,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,9.8135,108.0602,region,,,,,https://rig-tours.com/
+c-e-thornton,C.E. Thornton,shelf,jackup,MLT 53-SC,,300,unknown,ONGC,India (West),India,May 2023,May 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,19.448,71.0076,region,,,,,https://rig-tours.com/
+compact-driller,Compact Driller,shelf,jackup,MLT 116-C,,300,unknown,ONGC,India (West),India,May 2023,May 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,19.5249,71.6225,region,,,,,https://rig-tours.com/
+f-g-mcclintock,F.G. McClintock,shelf,jackup,MLT 53-SC,,300,unknown,ONGC,India (West),India,Feb 2023,Feb 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,19.4755,70.9775,region,,,,,https://rig-tours.com/
+j-t-angel,J.T. Angel,shelf,jackup,F&G L-780 Mod II,,300,unknown,ONGC,India (West),India,Oct 2025,Oct 2028,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,19.1735,71.5622,region,,,,,https://rig-tours.com/
+key-singapore,Key Singapore,shelf,jackup,MLT 116-C,,350,unknown,ONGC,India (West),India,Oct 2023,Oct 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,19.3355,71.2794,region,,,,,https://rig-tours.com/
+ron-tappmeyer,Ron Tappmeyer,shelf,jackup,MLT 116-C,,300,unknown,ONGC,India (West),India,Jan 2023,Jan 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,19.4947,71.3041,region,,,,,https://rig-tours.com/
+trident-ii,Trident II,shelf,jackup,MLT 84-SC Mod,,300,unknown,ONGC,India (West),India,Mar 2024,Mar 2027,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,19.1433,71.1367,region,,,,,https://rig-tours.com/
+parameswara,Parameswara,shelf,jackup,BMC 300-IC,,300,unknown,,India,India,,,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,19.3025,71.3535,region,,,,,https://rig-tours.com/
+shelf-drilling-achiever,Shelf Drilling Achiever,shelf,jackup,GustoMSC CJ46-X100-D,,350,unknown,Undisclosed,Nigeria,Nigeria,Oct 2024,Oct 2027,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,4.0998,5.5967,region,,,,,https://rig-tours.com/
+shelf-drilling-mentor,Shelf Drilling Mentor,shelf,jackup,LT Super 116-E,,350,unknown,Undisclosed,Nigeria,Nigeria,Sep 2024,Aug 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,3.9269,5.5582,region,,,,,https://rig-tours.com/
+shelf-drilling-scepter,Shelf Drilling Scepter,shelf,jackup,KFELS Super B,,350,unknown,Chevron,Nigeria,Nigeria,Jun 2023,Jul 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,3.861,6.2253,region,,,,,https://rig-tours.com/
+shelf-drilling-tenacious,Shelf Drilling Tenacious,shelf,jackup,BMC Pacific 375,,375,unknown,CABGOC (Chevron),Angola,Angola,Jan 2022,Feb 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,-5.8359,12.1292,region,,,,,https://rig-tours.com/
+shelf-drilling-victory,Shelf Drilling Victory,shelf,jackup,BMC Pacific 375,,375,unknown,,West Africa,Undisclosed,,,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,,,,,,,,https://rig-tours.com/
+adriatic-i,Adriatic I,shelf,jackup,MLT 116-C,,350,unknown,Undisclosed,Nigeria,Nigeria,Oct 2023,Feb 2027,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,4.2206,5.7888,region,,,,,https://rig-tours.com/
+high-island-ii,High Island II,shelf,jackup,MLT 82-SD-C,,270,unknown,,West Africa,Undisclosed,,,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,,,,,,,,https://rig-tours.com/
+main-pass-iv,Main Pass IV,shelf,jackup,F&G L-780 Mod II,,300,unknown,Undisclosed,Nigeria,Nigeria,Dec 2024,Dec 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,4.4841,5.679,region,,,,,https://rig-tours.com/
+shelf-drilling-barsk,Shelf Drilling Barsk,shelf,jackup,GustoMSC CJ70-X150-ST,,492,unknown,Equinor,Norway,Norway,Nov 2024,Dec 2026,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,59.212,2.6594,region,,,,,https://rig-tours.com/
+shelf-drilling-fortress,Shelf Drilling Fortress,shelf,jackup,F&G JU-3000N,,400,unknown,Undisclosed,UK,United Kingdom,Sep 2025,Dec 2025,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,57.1806,1.2202,region,,,,,https://rig-tours.com/
+shelf-drilling-winner,Shelf Drilling Winner,shelf,jackup,F&G JU-3000N,,400,unknown,,Denmark,Denmark,,,,From Aug 2025 Shelf Drilling FSR (company since acquired by ADES) — may be out of date,55.9018,4.7833,region,,,,,https://rig-tours.com/
+deepsea-atlantic,Deepsea Atlantic,odfjell,semi,GVA 7500 (harsh),2009,,operating,Equinor,Norway (Johan Sverdrup),Norway,2009,mid 2027,,Equinor priced options,58.6125,2.8402,region,,,,,
+deepsea-aberdeen,Deepsea Aberdeen,odfjell,semi,Enhanced GVA 7500 (harsh),2014,,operating,Equinor,Norway,Norway,Q4 2026,Q1 2029,,Contract ~$373M; Fram Sør project,59.2229,2.3684,region,,,,,
+deepsea-stavanger,Deepsea Stavanger,odfjell,semi,GVA 7500 (harsh),2010,,unknown,,Norway,Norway,,,,Owned fleet contracted through at least end-2027 (Q3 2026),59.0939,2.5194,region,,,,,
+deepsea-nordkapp,Deepsea Nordkapp,odfjell,semi,Moss CS60 ECO MW (harsh),2019,,operating,Aker BP,Norway,Norway,,2028,,,59.3382,2.6704,region,,,,,
+deepsea-bergen,Deepsea Bergen,odfjell,semi,Harsh environment,,,operating,Vår Energi,Norway,Norway,,early 2031,,Four priced one-year options to 2035,59.2614,2.1653,region,,,,,
+deepsea-yantai,Deepsea Yantai,odfjell,semi,Frigstad D90 (harsh),2019,,unknown,,,Undisclosed,,,,Managed by Odfjell (external fleet),,,,,,,,
+deepsea-mira,Deepsea Mira,odfjell,semi,Moss CS60E (harsh),2019,,unknown,,,Undisclosed,,,,Managed by Odfjell (external fleet),,,,,,,,
+hercules,Hercules,odfjell,semi,Harsh environment,2008,,unknown,,,Undisclosed,,,,Managed by Odfjell (external fleet),,,,,,,,
+stena-icemax,Stena IceMAX,stena,drillship,Samsung (ice class),2012,,operating,Undisclosed,Egypt,Egypt,Feb 2026,,,Egypt campaign with further options,31.8739,30.8637,region,,,,,
+stena-drillmax,Stena DrillMAX,stena,drillship,Samsung,2007,,unknown,,,Undisclosed,,,,Previously Suriname (Shell / TotalEnergies),,,,,,,,
+stena-carron,Stena Carron,stena,drillship,Samsung,2008,,operating,Undisclosed,,Undisclosed,,2026,,Committed throughout 2026,,,,,,,,
+stena-forth,Stena Forth,stena,drillship,Samsung,2009,,unknown,,,Undisclosed,,,,,,,,,,,,
+stena-evolution,Stena Evolution,stena,drillship,Samsung (7th gen),2024,12000,operating,Shell,US Gulf (Sparta),United States,2025,,,Five-year Shell commitment; 20K upgrade,27.6508,-90.1284,region,,,,,
+stena-don,Stena Don,stena,semi,Harsh environment,2001,,operating,Undisclosed,UK,United Kingdom,Feb 2026,,,Four-well programme,57.1476,1.1708,region,,,,,
+stena-spey,Stena Spey,stena,semi,Harsh environment,1983,,unknown,,UK,United Kingdom,,,,,57.3673,1.1406,region,,,,,
+alpha-star,Alpha Star,constellation,semi,,,,operating,Petrobras,Brazil,Brazil,Feb 2025,Dec 2030,,Extended Apr 2026,-22.1159,-39.8625,region,,,,,
+gold-star,Gold Star,constellation,semi,,,,operating,Petrobras,Brazil,Brazil,Aug 2022,,,Extended Apr 2026,-22.6567,-40.288,region,,,,,
+lone-star,Lone Star,constellation,semi,,,,operating,Brava Energia,Brazil,Brazil,,,,,-22.7143,-40.4473,region,,,,,
+atlantic-star,Atlantic Star,constellation,semi,,,,operating,Petrobras,Brazil,Brazil,,,,,-22.7116,-40.2331,region,,,,,
+brava-star,Brava Star,constellation,drillship,,,,operating,Petrobras,Brazil (Búzios),Brazil,,Dec 2030,,MPD upgrade from 2027,-25.0276,-42.8629,region,,,,,
+laguna-star,Laguna Star,constellation,drillship,,,,operating,Petrobras,Brazil (Roncador),Brazil,Oct 2025,,,,-22.4975,-40.1041,region,,,,,
+amaralina-star,Amaralina Star,constellation,drillship,,2012,,operating,Petrobras,Brazil,Brazil,,,,Three-year frontier exploration contract,-24.7175,-42.8273,region,,,,,

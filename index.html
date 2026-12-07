@@ -30,6 +30,7 @@
 
 <aside id="panel" class="panel">
   <section class="stats" id="stats"></section>
+  <button id="reset" class="reset">Reset all filters</button>
   <section>
     <h3>Rig type</h3>
     <div class="chips" id="f-type"></div>
@@ -39,7 +40,11 @@
     <div class="chips" id="f-status"></div>
   </section>
   <section>
-    <h3>Contractor</h3>
+    <h3>Country</h3>
+    <select id="f-country" class="country" aria-label="Filter by country"></select>
+  </section>
+  <section>
+    <h3>Company <span class="hint">tap to toggle · double-tap for only that one</span></h3>
     <div class="ops" id="f-op"></div>
   </section>
   <section class="list-wrap">

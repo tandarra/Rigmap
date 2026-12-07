@@ -44,12 +44,13 @@
 
   // ---------- state ----------
   let RIGS = [], OPS = {}, ENR = { rigs: {}, operators: {} }, AIS = {}, AIS_META = {};
-  const F = { types: new Set(Object.keys(TYPES)), status: new Set(Object.keys(STATUS)), ops: new Set(), q: "", sort: "name" };
+  const F = { types: new Set(Object.keys(TYPES)), status: new Set(Object.keys(STATUS)), ops: new Set(), country: "", q: "", sort: "name" };
+  const EMBED = window.RIGMAP_EMBED || null;
   const markers = {};
   let current = null;
 
   // ---------- map ----------
-  const map = L.map("map", { worldCopyJump: true, zoomControl: false, minZoom: 2 }).setView([15, 10], 3);
+  const map = L.map("map", { worldCopyJump: true, zoomControl: false, minZoom: 2, maxZoom: 18 }).setView([15, 10], 3);
   L.control.zoom({ position: "topright" }).addTo(map);
   const base = {
     "Dark": L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>' }),
@@ -57,8 +58,13 @@
     "Satellite": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Esri, Maxar, Earthstar" }),
   };
   const seamarks = L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "OpenSeaMap" });
-  base.Dark.addTo(map);
-  L.control.layers(base, { "Sea marks": seamarks }, { position: "topright" }).addTo(map);
+  if (EMBED && EMBED.land) {
+    L.geoJSON(EMBED.land, { interactive: false, style: { stroke: false, fillColor: "#1a2742", fillOpacity: 1 } }).addTo(map);
+    map.attributionControl.addAttribution("Land: Natural Earth");
+  } else {
+    base.Dark.addTo(map);
+    L.control.layers(base, { "Sea marks": seamarks }, { position: "topright" }).addTo(map);
+  }
   const cluster = L.markerClusterGroup({ maxClusterRadius: 38, showCoverageOnHover: false, spiderfyOnMaxZoom: true });
   map.addLayer(cluster);
 
@@ -67,8 +73,10 @@
     return new Promise((res, rej) => Papa.parse(url, { download: true, header: true, skipEmptyLines: true, complete: (r) => res(r.data), error: rej }));
   }
 
-  Promise.all([loadCSV("data/rigs.csv?" + Date.now()), getJSON("data/operators.json"), getJSON("data/enrich.json"),
-               getJSON("data/ais.json"), getJSON("api/positions")]).then(([rigs, ops, enr, ais, api]) => {
+  const sources = EMBED ? Promise.resolve([EMBED.rigs, EMBED.operators, EMBED.enrich, EMBED.ais, {}])
+    : Promise.all([loadCSV("data/rigs.csv?" + Date.now()), getJSON("data/operators.json"), getJSON("data/enrich.json"),
+               getJSON("data/ais.json"), getJSON("api/positions")]);
+  sources.then(([rigs, ops, enr, ais, api]) => {
     OPS = ops; ENR = { rigs: {}, operators: {}, ...enr };
     AIS_META = { updated: ais.updated, provider: api.provider };
     const merge = (src) => Object.entries(src.positions || {}).forEach(([id, p]) => {
@@ -83,7 +91,7 @@
         lat: isFinite(lat) ? lat : null, lon: isFinite(lon) ? lon : null,
         image: r.image || e.image || "", image_credit: r.image ? "" : e.image_credit || "", image_license: e.image_license || "", image_page: e.image_page || "",
         spec: r.spec_url || e.spec_url || "",
-        search: [r.name, r.client, r.location, r.design, OPS[r.operator]?.name, r.type, r.notes].join(" ").toLowerCase() };
+        search: [r.name, r.client, r.location, r.country, r.design, OPS[r.operator]?.name, r.type, r.notes].join(" ").toLowerCase() };
     });
     Object.keys(OPS).forEach((k) => F.ops.add(k));
     buildFilters(); buildLegend(); buildSources(); render();
@@ -97,7 +105,7 @@
     return `<img class="${cls}" src="${esc(l)}" alt="${esc(o.name)} logo" loading="lazy" referrerpolicy="no-referrer"
       onerror="this.outerHTML='<span class=&quot;logo-fallback ${cls}&quot; style=&quot;background:${o.color}&quot;>${esc(ini)}</span>'">`;
   }
-  const visible = (r) => F.types.has(r.type) && F.status.has(r.status) && F.ops.has(r.operator) && (!F.q || F.q.split(/\s+/).every((t) => r.search.includes(t)));
+  const visible = (r) => F.types.has(r.type) && F.status.has(r.status) && F.ops.has(r.operator) && (!F.country || r.country === F.country) && (!F.q || F.q.split(/\s+/).every((t) => r.search.includes(t)));
 
   // ---------- filters ----------
   function chip(label, pressed, html, onClick, count) {
@@ -121,6 +129,17 @@
       };
       fo.append(b);
     });
+    const counts = {};
+    RIGS.forEach((r) => { const c = r.country || "Undisclosed"; counts[c] = (counts[c] || 0) + 1; });
+    const fc = $("#f-country");
+    fc.innerHTML = `<option value="">All countries (${RIGS.length})</option>` + Object.keys(counts).sort((a, b) => (a === "Undisclosed") - (b === "Undisclosed") || a.localeCompare(b))
+      .map((c) => `<option value="${esc(c)}">${esc(c)} (${counts[c]})</option>`).join("");
+    fc.addEventListener("change", () => { F.country = fc.value; render(); fitVisible(); });
+    $("#reset").onclick = () => {
+      F.types = new Set(Object.keys(TYPES)); F.status = new Set(Object.keys(STATUS)); F.ops = new Set(Object.keys(OPS)); F.country = ""; F.q = "";
+      fc.value = ""; $("#q").value = ""; document.querySelectorAll(".chip,.op").forEach((b) => b.setAttribute("aria-pressed", "true"));
+      render(); map.setView([15, 10], 3);
+    };
     $("#q").addEventListener("input", (e) => { F.q = e.target.value.trim().toLowerCase(); render(); });
     $("#sort").addEventListener("change", (e) => { F.sort = e.target.value; renderList(RIGS.filter(visible)); });
     $("#toggle-panel").onclick = () => $("#panel").classList.toggle("open");
@@ -160,6 +179,12 @@
     cluster.addLayers(layers);
     renderStats(vis); renderList(vis);
     $("#count-badge").textContent = vis.length;
+  }
+
+  function fitVisible() {
+    const pts = RIGS.filter(visible).filter((r) => r.lat != null).map((r) => [r.lat, r.lon]);
+    if (F.country && pts.length) map.fitBounds(pts, { padding: [60, 60], maxZoom: 7 });
+    else if (!F.country) map.setView([15, 10], 3);
   }
 
   function renderStats(vis) {
@@ -214,7 +239,7 @@
         <div class="tags"><span class="tag status" style="background:${st.hex}">${esc(st.label)}</span><span class="tag">${esc(TYPES[r.type] || r.type)}</span>${r.design ? `<span class="tag">${esc(r.design)}</span>` : ""}</div>
         <div class="facts">
           <div class="fact"><span>Client</span><b>${esc(r.client || "—")}</b></div>
-          <div class="fact"><span>Location</span><b>${esc(r.location || "—")}</b></div>
+          <div class="fact"><span>Location</span><b>${esc(r.location || "—")}</b>${r.country && r.country !== "Undisclosed" && !(r.location || "").includes(r.country) ? `<br><span style="text-transform:none;letter-spacing:0;font-size:12px">${esc(r.country)}</span>` : ""}</div>
           <div class="fact full"><span>Contract</span><b>${contract}</b></div>
           <div class="fact"><span>Dayrate</span><b class="mono">${r.dayrate ? "$" + r.dayrate.toLocaleString() : "Not disclosed"}</b></div>
           <div class="fact"><span>Built</span><b>${esc(r.year || "—")}</b></div>
