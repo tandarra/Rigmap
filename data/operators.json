@@ -60,7 +60,7 @@
     "fleet_url": "https://www.shelfdrilling.com/",
     "fsr_url": "https://www.shelfdrilling.com/wp-content/uploads/2025/08/Shelf-Drilling-Fleet-Status-Report-Updated-Aug-2025.pdf",
     "fsr_date": "2025-08-07",
-    "note": "Acquired by ADES; last standalone FSR Aug 2025 \u2014 statuses may be stale"
+    "note": "Acquired by ADES; last standalone FSR Aug 2025 — statuses may be stale"
   },
   "odfjell": {
     "name": "Odfjell Drilling",
@@ -88,5 +88,140 @@
     "fsr_url": "",
     "fsr_date": "2026-05-28",
     "note": "From company releases (1Q26)"
+  },
+  "cosl": {
+    "name": "COSL",
+    "domain": "cosl.com.cn",
+    "color": "#e60012",
+    "fleet_url": "https://www.cosl.com.cn/",
+    "fsr_url": "",
+    "fsr_date": "2026",
+    "note": "China Oilfield Services — manages ~66 units; partial list. Additional fleet — limited public data; names/status from company news and public sources, not a rig-by-rig fleet status report"
+  },
+  "adnoc": {
+    "name": "ADNOC Drilling",
+    "domain": "adnocdrilling.ae",
+    "color": "#0047ba",
+    "fleet_url": "https://www.adnocdrilling.ae/",
+    "fsr_url": "",
+    "fsr_date": "2026",
+    "note": "47+ offshore rigs; partial list of jackups. Additional fleet — limited public data; names/status from company news and public sources, not a rig-by-rig fleet status report"
+  },
+  "ades": {
+    "name": "ADES",
+    "domain": "adesgroup.com",
+    "color": "#5b2c83",
+    "fleet_url": "https://www.adesgroup.com/",
+    "fsr_url": "",
+    "fsr_date": "2026",
+    "note": "Own Admarine fleet (Shelf Drilling rigs listed separately); partial list. Additional fleet — limited public data; names/status from company news and public sources, not a rig-by-rig fleet status report"
+  },
+  "velesto": {
+    "name": "Velesto Energy",
+    "domain": "velesto.com",
+    "color": "#00a19a",
+    "fleet_url": "https://www.velesto.com/",
+    "fsr_url": "",
+    "fsr_date": "2026-11",
+    "note": "Six NAGA jackups. Additional fleet — limited public data; names/status from company news and public sources, not a rig-by-rig fleet status report"
+  },
+  "pvd": {
+    "name": "PV Drilling",
+    "domain": "pvdrilling.com.vn",
+    "color": "#d71920",
+    "fleet_url": "https://www.pvdrilling.com.vn/",
+    "fsr_url": "",
+    "fsr_date": "2026-10",
+    "note": "PetroVietnam Drilling; partial list. Additional fleet — limited public data; names/status from company news and public sources, not a rig-by-rig fleet status report"
+  },
+  "eneos": {
+    "name": "ENEOS Drilling",
+    "domain": "eneos.co.jp",
+    "color": "#e8380d",
+    "fleet_url": "https://www.eneos.co.jp/",
+    "fsr_url": "",
+    "fsr_date": "2026-10",
+    "note": "Formerly Japan Drilling Co. (Hakuryu rigs); partial list. Additional fleet — limited public data; names/status from company news and public sources, not a rig-by-rig fleet status report"
+  },
+  "jamstec": {
+    "name": "JAMSTEC",
+    "domain": "jamstec.go.jp",
+    "color": "#004ea2",
+    "fleet_url": "https://www.jamstec.go.jp/chikyu/e/",
+    "fsr_url": "",
+    "fsr_date": "",
+    "note": "Japan's scientific drilling agency. Additional fleet — limited public data; names/status from company news and public sources, not a rig-by-rig fleet status report"
+  },
+  "cnooc": {
+    "name": "CNOOC / China (other)",
+    "domain": "cnooc.com.cn",
+    "color": "#b5121b",
+    "fleet_url": "https://www.cnoocltd.com/",
+    "fsr_url": "",
+    "fsr_date": "",
+    "note": "Chinese state-owned deepwater rigs. Additional fleet — limited public data; names/status from company news and public sources, not a rig-by-rig fleet status report"
+  },
+  "gazprom": {
+    "name": "Gazprom (Russia)",
+    "domain": "gazprom.com",
+    "color": "#0079c2",
+    "fleet_url": "https://www.gazprom.com/",
+    "fsr_url": "",
+    "fsr_date": "",
+    "note": "Russian Arctic/Far East rigs; sanctions limit data and some may not broadcast AIS. Additional fleet — limited public data; names/status from company news and public sources, not a rig-by-rig fleet status report"
+  },
+  "ongc": {
+    "name": "ONGC",
+    "domain": "ongcindia.com",
+    "color": "#8b1a1a",
+    "fleet_url": "https://ongcindia.com/",
+    "fsr_url": "",
+    "fsr_date": "",
+    "note": "India's national oil company — own jackups; partial list. Additional fleet — limited public data; names/status from company news and public sources, not a rig-by-rig fleet status report"
+  },
+  "vantage": {
+    "name": "Vantage Drilling",
+    "domain": "vantagedrilling.com",
+    "color": "#1f4e79",
+    "fleet_url": "https://www.vantagedrilling.com/",
+    "fsr_url": "",
+    "fsr_date": "2026",
+    "note": "Agreed $258M takeover by Eldorado Drilling (2026). Additional fleet — limited public data; names/status from company news and public sources, not a rig-by-rig fleet status report"
+  },
+  "dolphin": {
+    "name": "Dolphin Drilling",
+    "domain": "dolphindrilling.com",
+    "color": "#00558c",
+    "fleet_url": "https://www.dolphindrilling.com/",
+    "fsr_url": "",
+    "fsr_date": "2026",
+    "note": "Additional fleet — limited public data; names/status from company news and public sources, not a rig-by-rig fleet status report"
+  },
+  "saipem": {
+    "name": "Saipem",
+    "domain": "saipem.com",
+    "color": "#0a2240",
+    "fleet_url": "https://www.saipem.com/",
+    "fsr_url": "",
+    "fsr_date": "",
+    "note": "Partial list of offshore drilling units. Additional fleet — limited public data; names/status from company news and public sources, not a rig-by-rig fleet status report"
+  },
+  "foresea": {
+    "name": "Foresea",
+    "domain": "",
+    "color": "#00787a",
+    "fleet_url": "",
+    "fsr_url": "",
+    "fsr_date": "",
+    "note": "Brazilian contractor (Petrobras work). Additional fleet — limited public data; names/status from company news and public sources, not a rig-by-rig fleet status report"
+  },
+  "others": {
+    "name": "Other contractors",
+    "domain": "",
+    "color": "#64748b",
+    "fleet_url": "",
+    "fsr_url": "",
+    "fsr_date": "2026",
+    "note": "Smaller contractors (Ventura Offshore, Northern Offshore, CIMC). Additional fleet — limited public data; names/status from company news and public sources, not a rig-by-rig fleet status report"
   }
 }

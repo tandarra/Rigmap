@@ -32,10 +32,13 @@ REGIONS = {
     "thailand": (9.4, 101.4), "vietnam": (9.9, 108.1), "malaysia-sarawak": (4.6, 113.4),
     "malaysia-pen": (6.2, 103.7), "brunei": (5.0, 114.5), "indonesia-tangguh": (-2.4, 133.1),
     "singapore": (1.24, 103.95), "aus-nws": (-19.6, 115.6), "aus-bass": (-38.4, 147.6),
+    "china-bohai": (38.7, 119.8), "china-scs": (19.6, 113.4), "china-pearl": (20.9, 115.4), "japan-shimizu": (34.98, 138.52),
+    "russia-sakhalin": (52.4, 143.7), "russia-pechora": (69.3, 57.0), "oman": (25.9, 56.6), "kuwait": (29.2, 48.6),
+    "malaysia-nmb": (7.0, 103.0),
 }
 
 # Fixed positions for platform rigs (BP-owned, Valaris-managed)
-FIXED = {"Thunder Horse": (28.191, -88.496), "Mad Dog": (27.188, -90.268)}
+FIXED = {"Thunder Horse": (28.191, -88.496), "Mad Dog": (27.188, -90.268), "Prirazlomnaya": (69.252, 57.343)}
 
 OPS = json.loads((ROOT / "data/operators.json").read_text())
 
@@ -283,6 +286,96 @@ add("Laguna Star", C, "drillship", "", None, None, "operating", "Petrobras", "Br
 add("Amaralina Star", C, "drillship", "", 2012, None, "operating", "Petrobras", "Brazil", "brazil-santos", "", "", None, "Three-year frontier exploration contract")
 
 
+
+# =====================================================================
+# ADDITIONAL FLEETS (tier=extended) — limited public data.
+# Sourced items cite company news (2026); others are fleet names from
+# public sources up to 2025 and are left status=unknown.
+# =====================================================================
+EXT_START = len(R)
+LIM = "Limited public data — fleet membership from public sources; not verified against a current fleet status report"
+
+CO = "cosl"
+add("COSLPioneer", CO, "semi", "Harsh environment", 2010, None, "operating", "Vår Energi", "Norway", "norway-ns", "", "", None, "Vår Energi exercised a second option (May 2026)")
+add("COSLInnovator", CO, "semi", "GM4-D (harsh)", 2012, None, "operating", "Equinor", "Norway", "norway-ns", "", "", None, "Equinor wildcat 34/10-56 S permit (May 2026)")
+add("COSLPromoter", CO, "semi", "GM4-D (harsh)", 2012, None, "operating", "Undisclosed", "Norway", "norway-ns", "", "early 2028", None, "Contracted through early 2028")
+add("COSLProspector", CO, "semi", "Semisubmersible", None, None, "unknown", "", "", "", "", "", None, LIM)
+add("HYSY 981", CO, "semi", "6th-gen deepwater (CNOOC-owned)", 2011, 9800, "unknown", "CNOOC", "South China Sea", "china-scs", "", "", None, "Approximate — typical operating area. " + LIM)
+add("HYSY 982", CO, "semi", "6th-gen deepwater (CNOOC-owned)", 2018, 7500, "unknown", "CNOOC", "South China Sea", "china-scs", "", "", None, "Approximate — typical operating area. " + LIM)
+for nm in ["HYSY 941", "HYSY 942", "HYSY 943", "HYSY 944"]:
+    add(nm, CO, "jackup", "", None, None, "unknown", "CNOOC", "Bohai Bay", "china-bohai", "", "", None, "Approximate — typical operating area. " + LIM)
+for nm in ["COSLGift", "COSLHunter", "COSLSeeker", "COSLCraft", "COSLConfidence"]:
+    add(nm, CO, "jackup", "", None, None, "unknown", "", "", "", "", "", None, LIM)
+
+CN = "cnooc"
+add("Blue Whale 1", CN, "semi", "Frigstad D90 (CIMC Raffles)", 2017, 12000, "unknown", "", "South China Sea", "china-pearl", "", "", None, "Approximate — typical operating area. " + LIM)
+add("Blue Whale 2", CN, "semi", "Frigstad D90 (CIMC Raffles)", 2019, 12000, "unknown", "", "South China Sea", "china-pearl", "", "", None, "Approximate — typical operating area. " + LIM)
+
+AD = "adnoc"
+for nm in ["Al Jurf", "Dana"]:
+    add(nm, AD, "jackup", "High-spec jackup", None, None, "operating", "ADNOC Offshore", "UAE", "uae", "", "", None, "Newbuild arrived in UAE waters")
+for nm in ["Salamah", "Al Saadiyat", "Al Sila", "Ramhan", "Yas"]:
+    add(nm, AD, "jackup", "High-spec jackup", None, None, "operating", "ADNOC Offshore", "UAE", "uae", "", "", None, "10-year contract (~$2B for five rigs, 2023)")
+for nm in ["Zirku", "Marawah", "Arzanah", "Dalma", "Sir Bu Nair", "Jarnain", "Qarnain", "Butini", "Ghasha", "Al Ghallan", "Al Hail", "Mubarraz", "Das"]:
+    add(nm, AD, "jackup", "", None, None, "unknown", "ADNOC Offshore", "UAE", "uae", "", "", None, "Approximate — typical operating area. " + LIM)
+
+AE = "ades"
+add("Admarine 511", AE, "jackup", "", None, None, "operating", "Petrobras", "Brazil", "brazil-campos", "", "", None, "Managed by Constellation in Brazil")
+add("Admarine 11", AE, "jackup", "", None, None, "unknown", "", "", "", "", "", None, "Ex-VALARIS 54. " + LIM)
+
+VE = "velesto"
+add("NAGA 2", VE, "jackup", "Independent-leg cantilever", None, 350, "operating", "Petronas Carigali", "Malaysia", "malaysia-pen", "Feb 2026", "2030", None, "Five-year firm contract")
+add("NAGA 3", VE, "jackup", "Independent-leg cantilever", None, None, "operating", "Petronas Carigali", "Malaysia", "malaysia-sarawak", "Nov 2026", "", None, "One firm well plus one option")
+add("NAGA 4", VE, "jackup", "Independent-leg cantilever", None, None, "operating", "", "Malaysia", "malaysia-pen", "", "end 2026", None, "Fleet fully contracted to at least end-2026")
+add("NAGA 5", VE, "jackup", "Independent-leg cantilever", None, None, "operating", "PTTEP", "Thailand", "thailand", "2025", "", None, "15-well 2025–2026 campaign")
+add("NAGA 6", VE, "jackup", "Independent-leg cantilever", None, None, "operating", "Northern Gulf Petroleum", "Gulf of Thailand", "thailand", "Q3 2026", "", None, "Four infill + three exploration wells")
+add("NAGA 8", VE, "jackup", "Premium independent-leg cantilever", None, 400, "operating", "Hess (Chevron) Malaysia", "Malaysia (North Malay Basin)", "malaysia-nmb", "Aug 2026", "2028", None, "~$51M integrated contract")
+
+PV = "pvd"
+add("PV DRILLING IX", PV, "jackup", "Ex-Noble Highlander", None, None, "operating", "", "Vietnam", "vietnam", "Apr 2026", "", None, "Acquired from Noble; arrived Vung Tau Dec 2025")
+add("PV DRILLING X", PV, "jackup", "", None, None, "contracted", "", "Vietnam (from Q2 2027)", "", "Q2 2027", "", None, "Acquisition agreed; recommissioning before service")
+for nm in ["PV DRILLING I", "PV DRILLING II", "PV DRILLING III", "PV DRILLING VI"]:
+    add(nm, PV, "jackup", "", None, None, "unknown", "", "Vietnam", "vietnam", "", "", None, "Approximate — typical operating area. " + LIM)
+
+EN = "eneos"
+add("Hakuryu-14", EN, "jackup", "", None, None, "contracted", "Idemitsu", "Vietnam (Nam Con Son, 2027)", "", "2027", "", None, "Provided with PV Drilling for SV-2X appraisal well")
+add("Chikyu", "jamstec", "drillship", "Scientific riser drillship", 2005, 8200, "unknown", "", "Japan (home port Shimizu)", "japan-shimizu", "", "", None, "Scientific drilling vessel. " + LIM)
+
+GZ = "gazprom"
+add("Polyarnaya Zvezda", GZ, "semi", "Harsh/ice semisubmersible", 2018, None, "unknown", "Gazprom", "Sea of Okhotsk", "russia-sakhalin", "", "", None, "Approximate — typical operating area. " + LIM)
+add("Severnoe Siyanie", GZ, "semi", "Harsh/ice semisubmersible", 2018, None, "unknown", "Gazprom", "Sea of Okhotsk", "russia-sakhalin", "", "", None, "Approximate — typical operating area. " + LIM)
+add("Arcticheskaya", GZ, "jackup", "Ice-class jackup", None, None, "unknown", "Gazprom", "Russian Arctic", "russia-pechora", "", "", None, "Approximate — typical operating area. " + LIM)
+add("Prirazlomnaya", GZ, "platform", "Ice-resistant fixed platform (drilling)", 2011, None, "operating", "Gazprom Neft", "Pechora Sea", "", "", "", None, "Fixed installation")
+
+ON = "ongc"
+for nm in ["Sagar Bhushan", "Sagar Kiran", "Sagar Gaurav", "Sagar Uday", "Sagar Shakti"]:
+    add(nm, ON, "jackup", "", None, None, "unknown", "ONGC", "India (West)", "india-west", "", "", None, "Approximate — typical operating area. " + LIM)
+
+VA = "vantage"
+add("Platinum Explorer", VA, "drillship", "Ultra-deepwater", 2010, None, "contracted", "Undisclosed", "India", "india-east", "2026", "", None, "Heading to India under ~$260M contract (Feb 2026)")
+for nm in ["Topaz Driller", "Emerald Driller", "Sapphire Driller", "Aquamarine Driller"]:
+    add(nm, VA, "jackup", "", None, None, "unknown", "", "", "", "", "", None, LIM)
+
+DO = "dolphin"
+add("Paul B. Loyd Jr", DO, "semi", "Harsh environment", None, None, "operating", "Undisclosed", "UK North Sea", "uk-cns", "", "2030", None, "LOI that could keep the rig working through 2030 (Apr 2026)")
+add("Blackford Dolphin", DO, "semi", "Moored semisubmersible", None, None, "available", "", "", "", "", "", None, "Marketing agreement with Sapura Drilling Asia (Feb 2026)")
+add("Borgland Dolphin", DO, "semi", "Harsh environment", None, None, "unknown", "", "", "", "", "", None, LIM)
+
+SA = "saipem"
+for nm, typ in [("Santorini", "drillship"), ("Saipem 12000", "drillship"), ("Saipem 10000", "drillship"),
+                ("Scarabeo 8", "semi"), ("Scarabeo 9", "semi"), ("Perro Negro 7", "jackup"), ("Perro Negro 8", "jackup")]:
+    add(nm, SA, typ, "", None, None, "unknown", "", "", "", "", "", None, LIM)
+
+FO = "foresea"
+for nm, typ in [("ODN I", "drillship"), ("ODN II", "drillship"), ("Norbe VI", "drillship"), ("Norbe VIII", "drillship"), ("Norbe IX", "drillship")]:
+    add(nm, FO, typ, "", None, None, "unknown", "Petrobras", "Brazil", "brazil-campos", "", "", None, "Approximate — typical operating area. " + LIM)
+
+OT = "others"
+add("SSV Victoria", OT, "semi", "Ventura Offshore", None, None, "operating", "Petrobras", "Brazil", "brazil-campos", "", "", None, "Ventura Offshore; Weatherford MPD contract (2026)")
+add("Energy Emerger", OT, "jackup", "Northern Offshore", None, None, "operating", "Undisclosed", "Oman", "oman", "Jan 2026", "", None, "Northern Offshore rig")
+add("Deepsea Bollsta", "odfjell", "semi", "Moss CS60E (harsh)", None, None, "operating", "Equinor", "Norway", "norway-ns", "", "2028", None, "Northern Ocean-owned, Odfjell-managed; Equinor to 2028")
+add("Tidal Action", "constellation", "drillship", "", None, None, "operating", "", "Brazil", "brazil-santos", "", "", None, "Third-party drillship managed by Constellation")
+
 COUNTRY_BY_REGION = {
     "us-gulf": "United States", "mexico": "Mexico", "brazil": "Brazil", "guyana": "Guyana", "suriname": "Suriname",
     "trinidad": "Trinidad and Tobago", "peru": "Peru", "nigeria": "Nigeria", "ghana": "Ghana", "cote-divoire": "Côte d'Ivoire",
@@ -291,8 +384,9 @@ COUNTRY_BY_REGION = {
     "uk": "United Kingdom", "netherlands": "Netherlands", "denmark": "Denmark", "poland": "Poland", "saudi": "Saudi Arabia",
     "qatar": "Qatar", "uae": "United Arab Emirates", "india": "India", "thailand": "Thailand", "vietnam": "Vietnam",
     "malaysia": "Malaysia", "brunei": "Brunei", "indonesia": "Indonesia", "singapore": "Singapore", "aus": "Australia",
+    "china": "China", "japan": "Japan", "russia": "Russia", "oman": "Oman", "kuwait": "Kuwait",
 }
-COUNTRY_OVERRIDE = {"Thunder Horse": "United States", "Mad Dog": "United States", "VALARIS MS-1": "Malaysia",
+COUNTRY_OVERRIDE = {"Thunder Horse": "United States", "Mad Dog": "United States", "Prirazlomnaya": "Russia", "VALARIS MS-1": "Malaysia",
                     "Noble Claus Bachmann": "United Kingdom", "Deepwater Skyros": "Australia"}
 
 def country_for(name, reg):
@@ -312,10 +406,10 @@ def jitter(name):
 
 FIELDS = ["id", "name", "operator", "type", "design", "year", "water_depth_ft", "status", "client",
           "location", "country", "contract_start", "contract_end", "dayrate_usd", "notes", "lat", "lon",
-          "pos_source", "imo", "mmsi", "spec_url", "image", "tour_url"]
+          "pos_source", "tier", "imo", "mmsi", "spec_url", "image", "tour_url"]
 
 rows, seen = [], set()
-for (name, op, typ, design, yr, wd, st, cl, loc, reg, s, e, rate, notes) in R:
+for idx, (name, op, typ, design, yr, wd, st, cl, loc, reg, s, e, rate, notes) in enumerate(R):
     rid = slug(name)
     assert rid not in seen, rid; seen.add(rid)
     lat = lon = ""; src = ""
@@ -323,14 +417,14 @@ for (name, op, typ, design, yr, wd, st, cl, loc, reg, s, e, rate, notes) in R:
         lat, lon = FIXED[name]; src = "fixed"
     elif reg:
         la, lo = REGIONS[reg]; dj = jitter(name)
-        lat, lon = round(la + dj[0], 4), round(lo + dj[1], 4); src = "region"
+        lat, lon = round(la + dj[0], 4), round(lo + dj[1], 4); src = "typical" if "typical operating area" in notes else "region"
     spec = ""
     if op == "noble":
         spec = f"https://noblecorp.com/rig/{rid}/"
     rows.append(dict(id=rid, name=name, operator=op, type=typ, design=design, year=yr or "",
                      water_depth_ft=wd or "", status=st, client=cl, location=loc, country=country_for(name, reg),
                      contract_start=s, contract_end=e, dayrate_usd=rate or "", notes=notes,
-                     lat=lat, lon=lon, pos_source=src, imo="", mmsi="", spec_url=spec, image="",
+                     lat=lat, lon=lon, pos_source=src, tier="extended" if idx >= EXT_START else "fsr", imo="", mmsi="", spec_url=spec, image="",
                      tour_url="https://rig-tours.com/" if typ == "jackup" else ""))
 
 with open(ROOT / "data/rigs.csv", "w", newline="") as f:

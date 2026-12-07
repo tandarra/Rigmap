@@ -44,7 +44,7 @@
 
   // ---------- state ----------
   let RIGS = [], OPS = {}, ENR = { rigs: {}, operators: {} }, AIS = {}, AIS_META = {};
-  const F = { types: new Set(Object.keys(TYPES)), status: new Set(Object.keys(STATUS)), ops: new Set(), country: "", q: "", sort: "name" };
+  const F = { types: new Set(Object.keys(TYPES)), status: new Set(Object.keys(STATUS)), ops: new Set(), tiers: new Set(["fsr", "extended"]), country: "", q: "", sort: "name" };
   const EMBED = window.RIGMAP_EMBED || null;
   const markers = {};
   let current = null;
@@ -100,12 +100,13 @@
 
   // ---------- helpers ----------
   function logo(opId, cls = "") {
-    const o = OPS[opId] || {}; const l = ENR.operators?.[opId]?.logo || `https://www.google.com/s2/favicons?domain=${o.domain}&sz=128`;
+    const o = OPS[opId] || {}; const l = ENR.operators?.[opId]?.logo || (o.domain ? `https://www.google.com/s2/favicons?domain=${o.domain}&sz=128` : "");
     const ini = (o.name || "?").split(/\s+/).map((w) => w[0]).join("").slice(0, 2);
+    if (!l) return `<span class="logo-fallback ${cls}" style="background:${o.color}">${esc(ini)}</span>`;
     return `<img class="${cls}" src="${esc(l)}" alt="${esc(o.name)} logo" loading="lazy" referrerpolicy="no-referrer"
       onerror="this.outerHTML='<span class=&quot;logo-fallback ${cls}&quot; style=&quot;background:${o.color}&quot;>${esc(ini)}</span>'">`;
   }
-  const visible = (r) => F.types.has(r.type) && F.status.has(r.status) && F.ops.has(r.operator) && (!F.country || r.country === F.country) && (!F.q || F.q.split(/\s+/).every((t) => r.search.includes(t)));
+  const visible = (r) => F.tiers.has(r.tier || "fsr") && F.types.has(r.type) && F.status.has(r.status) && F.ops.has(r.operator) && (!F.country || r.country === F.country) && (!F.q || F.q.split(/\s+/).every((t) => r.search.includes(t)));
 
   // ---------- filters ----------
   function chip(label, pressed, html, onClick, count) {
@@ -115,7 +116,10 @@
     return b;
   }
   function buildFilters() {
-    const ft = $("#f-type"), fs = $("#f-status"), fo = $("#f-op");
+    const ft = $("#f-type"), fs = $("#f-status"), fo = $("#f-op"), ftier = $("#f-tier");
+    [["fsr", "Detailed (fleet status reports)"], ["extended", "Additional fleets (limited data)"]].forEach(([k, label]) =>
+      ftier.append(chip(label, true, `<span class="dot" style="background:${k === "fsr" ? "var(--accent)" : "transparent"};border:2px solid var(--accent)"></span>`,
+        () => toggle(F.tiers, k), RIGS.filter((r) => (r.tier || "fsr") === k).length)));
     Object.entries(TYPES).forEach(([k, v]) => ft.append(chip(v, true, glyph(k, "#cfe3f5", "#0b1220", 16), () => toggle(F.types, k), RIGS.filter((r) => r.type === k).length)));
     Object.entries(STATUS).forEach(([k, v]) => fs.append(chip(v.label, true, `<span class="dot" style="background:${v.color}"></span>`, () => toggle(F.status, k), RIGS.filter((r) => r.status === k).length)));
     Object.entries(OPS).sort((a, b) => a[1].name.localeCompare(b[1].name)).forEach(([k, o]) => {
@@ -136,7 +140,7 @@
       .map((c) => `<option value="${esc(c)}">${esc(c)} (${counts[c]})</option>`).join("");
     fc.addEventListener("change", () => { F.country = fc.value; render(); fitVisible(); });
     $("#reset").onclick = () => {
-      F.types = new Set(Object.keys(TYPES)); F.status = new Set(Object.keys(STATUS)); F.ops = new Set(Object.keys(OPS)); F.country = ""; F.q = "";
+      F.types = new Set(Object.keys(TYPES)); F.status = new Set(Object.keys(STATUS)); F.ops = new Set(Object.keys(OPS)); F.tiers = new Set(["fsr", "extended"]); F.country = ""; F.q = "";
       fc.value = ""; $("#q").value = ""; document.querySelectorAll(".chip,.op").forEach((b) => b.setAttribute("aria-pressed", "true"));
       render(); map.setView([15, 10], 3);
     };
@@ -226,6 +230,7 @@
     const credit = r.image ? `<span class="credit">${r.image_page ? `<a href="${esc(r.image_page)}" target="_blank" rel="noopener">` : ""}Photo: ${esc(r.image_credit || o.name)}${r.image_license ? " · " + esc(r.image_license) : ""}${r.image_page ? "</a>" : ""}</span>` : "";
     const posHtml = r.live
       ? `<span class="badge live">LIVE AIS</span><span>${esc(r.live.source)} · ${ago(r.live.ts)} · ${r.live.lat.toFixed(3)}, ${r.live.lon.toFixed(3)}${r.live.sog != null ? ` · ${r.live.sog} kn` : ""}${r.live.mmsi ? ` · MMSI ${esc(r.live.mmsi)}` : ""}</span>`
+      : r.pos_source === "typical" ? `<span class="badge">TYPICAL AREA</span><span>Shown in this company's typical operating area — not a reported location. Use the AIS links for the real position.</span>`
       : r.pos_source === "fixed" ? `<span class="badge">FIXED</span><span>Fixed installation position.</span>`
       : r.lat != null ? `<span class="badge">APPROX</span><span>Approximate — placed in the region stated in the ${esc(o.name)} fleet status report (${esc(o.fsr_date)}). Use the AIS links for an exact position.</span>`
       : `<span class="badge">NO POS</span><span>No location disclosed in public sources.</span>`;
@@ -246,11 +251,12 @@
           <div class="fact"><span>Water depth</span><b>${r.water_depth_ft ? (+r.water_depth_ft).toLocaleString() + " ft" : "—"}</b></div>
           <div class="fact"><span>Data as of</span><b>${esc(o.fsr_date || "—")}</b></div>
         </div>
-        ${r.notes ? `<p class="note">${esc(r.notes)}</p>` : ""}
+        ${r.tier === "extended" ? `<p class="note warn">Additional fleet: limited public data. Client, contract and status may be incomplete or out of date.</p>` : ""}
+        ${(() => { const n = (r.notes || "").replace(/Approximate — typical operating area\.\s*/, "").replace(/Limited public data — .*$/, "").trim(); return n ? `<p class="note">${esc(n)}</p>` : ""; })()}
         <div class="pos">${posHtml}</div>
         <div class="links">
-          <a href="${esc(r.spec || o.fleet_url)}" target="_blank" rel="noopener">📄<span>${r.spec ? "Rig specs" : "Operator fleet"}<small>${esc(o.domain)}</small></span></a>
-          <a class="${o.fsr_url ? "" : "disabled"}" href="${esc(o.fsr_url || "#")}" target="_blank" rel="noopener">📊<span>Fleet status<small>${esc(o.fsr_date)}</small></span></a>
+          <a class="${r.spec || o.fleet_url ? "" : "disabled"}" href="${esc(r.spec || o.fleet_url || "#")}" target="_blank" rel="noopener">📄<span>${r.spec ? "Rig specs" : "Operator fleet"}<small>${esc(o.domain || "not available")}</small></span></a>
+          <a class="${o.fsr_url ? "" : "disabled"}" href="${esc(o.fsr_url || "#")}" target="_blank" rel="noopener">📊<span>Fleet status<small>${o.fsr_url ? esc(o.fsr_date) : "not published"}</small></span></a>
           <a href="${mt}" target="_blank" rel="noopener">🛰️<span>MarineTraffic<small>live position</small></span></a>
           <a href="${vf}" target="_blank" rel="noopener">🧭<span>VesselFinder<small>live position</small></span></a>
           ${r.tour_url ? `<a href="${esc(r.tour_url)}" target="_blank" rel="noopener">🥽<span>Rig Tours<small>${r.tour_url.replace(/\/$/, "") === "https://rig-tours.com" ? "jackup walkthrough" : "virtual tour"}</small></span></a>` : ""}
