@@ -41,8 +41,8 @@ if shp:
     if abs(first[0]) > 180 and prj:
         from pyproj import CRS, Transformer
         tf = Transformer.from_crs(CRS.from_wkt(prj), "EPSG:4326", always_xy=True)
-    fn, fs, fc = pick(fields, r"^WELL_?NAME$", r"NAME"), pick(fields, r"STATUS"), pick(fields, r"COMPANY|OPERATOR|HOLDER|OWNER")
-    fd = pick(fields, r"SPUD|DATE")
+    fn, fs, fc = pick(fields, r"^BORE_NAME$", r"^WELL_?NAME$", r"NAME$"), pick(fields, r"^STATUS$", r"STATUS"), pick(fields, r"^OPERATOR_N", r"COMPANY|OPERATOR|HOLDER|OWNER")
+    fd = pick(fields, r"^SPUD", r"DATE")
     for sr in sf.iterShapeRecords():
         if not sr.shape.points:
             continue
@@ -67,7 +67,7 @@ else:
             pass
 
 rows = [w for w in rows if -30 < w[0] < -9 and 137 < w[1] < 154]
-out = {"source": "Queensland Government — Coal seam gas well locations (via data.gov.au)", "source_url": LANDING,
+out = {"source": "Queensland Government — Coal seam gas well locations, Feb 2015 snapshot (via data.gov.au)", "source_url": LANDING,
        "download_url": URL, "updated": time.strftime("%Y-%m-%d"), "columns": ["lat", "lon", "name", "status", "company", "date"],
        "wells": rows}
 (ROOT / "data/wells_qld.json").write_text(json.dumps(out, separators=(",", ":")))
