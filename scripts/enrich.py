@@ -155,14 +155,60 @@ for rig in rigs:
     print(rig["id"], "spec" if e.get("spec_url") else "-", "img" if e.get("image") else "-")
     out["rigs"][rig["id"]] = e
 
-# production facilities: Wikimedia Commons photos only
+# production facilities: Wikipedia article image first, then strict Commons search
+FAC_WORD = {"fpso": "FPSO", "fso": "FSO", "flng": "FLNG", "fsru": "FSRU", "cpf": "platform", "semi": "platform", "tlp": "platform",
+            "spar": "platform", "platform": "platform", "lng_plant": "LNG", "gas_plant": "gas plant", "terminal": "terminal"}
+FAC_RE = r"fpso|fso|flng|fsru|platform|rig|lng|spar|tlp|terminal|plant|oilfield|field|offshore|vessel|production"
+
+
+def wiki_image(name, word):
+    r = get("https://en.wikipedia.org/w/api.php", params={"action": "query", "format": "json", "list": "search",
+            "srsearch": f"{name} {word}", "srlimit": 3})
+    if r is None or r.status_code != 200:
+        return None
+    toks = [t for t in re.findall(r"[a-z0-9]+", name.lower()) if len(t) > 2 and t not in ("the", "and", "fpso", "lng", "plant")]
+    for hit in r.json().get("query", {}).get("search", []):
+        title = hit["title"]
+        if not toks or not all(t in norm(title) for t in toks[:2]):
+            continue
+        q = get("https://en.wikipedia.org/w/api.php", params={"action": "query", "format": "json", "titles": title,
+                "prop": "pageimages|pageprops", "piprop": "thumbnail|name", "pithumbsize": 1280})
+        if q is None or q.status_code != 200:
+            continue
+        for pg in q.json().get("query", {}).get("pages", {}).values():
+            th, fname = pg.get("thumbnail", {}).get("source"), pg.get("pageimage")
+            if not th or not fname or re.search(r"map|logo|locator|flag|\.svg", fname, re.I):
+                continue
+            info = {"image": th, "image_page": f"https://commons.wikimedia.org/wiki/File:{quote(fname)}",
+                    "image_credit": "Wikimedia Commons", "image_license": "", "wiki": f"https://en.wikipedia.org/wiki/{quote(title.replace(' ', '_'))}"}
+            m = get("https://commons.wikimedia.org/w/api.php", params={"action": "query", "format": "json", "titles": f"File:{fname}",
+                    "prop": "imageinfo", "iiprop": "extmetadata"})
+            try:
+                md = list(m.json()["query"]["pages"].values())[0]["imageinfo"][0]["extmetadata"]
+                strip = lambda v: re.sub(r"<[^>]+>", "", (md.get(v) or {}).get("value", "")).strip()
+                info["image_credit"] = strip("Artist")[:120] or "Wikimedia Commons"
+                info["image_license"] = strip("LicenseShortName")
+            except Exception:
+                pass
+            return info
+    return None
+
+
+def commons_strict(name, word):
+    c = commons(name, "platform", word)
+    if c and re.search(FAC_RE, (c.get("image_page") or "").lower()):
+        return c
+    return None
+
+
 facs_path = ROOT / "data/facilities.csv"
 if facs_path.exists():
-    out.setdefault("facilities", {})
+    out["facilities"] = {k: v for k, v in out.get("facilities", {}).items() if v.get("wiki") or v.get("manual")}  # re-check weak matches
     for fac in csv.DictReader(open(facs_path)):
         fe = out["facilities"].setdefault(fac["id"], {})
         if not fe.get("image") and fac["type"] not in ("cpp", "hub"):
-            c = commons(fac["name"], "platform", fac["operator"].split()[0] if fac["operator"] else "")
+            word = FAC_WORD.get(fac["type"], "")
+            c = wiki_image(fac["name"], word) or commons_strict(fac["name"], word)
             if c:
                 fe.update(c)
         print("facility", fac["id"], "img" if fe.get("image") else "-")

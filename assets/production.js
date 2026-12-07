@@ -72,7 +72,7 @@
       const lat = live ? live.lat : parseFloat(r.lat), lon = live ? live.lon : parseFloat(r.lon);
       const e = (ENR.facilities || {})[r.id] || {};
       return { ...r, live, lat: isFinite(lat) ? lat : null, lon: isFinite(lon) ? lon : null, image: e.image || "", image_credit: e.image_credit || "",
-        image_license: e.image_license || "", image_page: e.image_page || "", tankers: (OFF[r.id] || {}).current || [],
+        image_license: e.image_license || "", image_page: e.image_page || "", wiki: e.wiki || "", tankers: (OFF[r.id] || {}).current || [],
         search: [r.name, r.operator, r.owner, r.field, r.country, PROJ[r.project]?.name, TYPES[r.type]?.[0], r.notes].join(" ").toLowerCase() };
     });
     buildFilters(); buildLegend(); buildSources(); render(); drawPipes();
@@ -195,13 +195,13 @@
 
   // ---------- detail ----------
   const link = (href, icon, title, sub) => href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${icon}<span>${esc(title)}<small>${esc(sub)}</small></span></a>` : "";
-  function verifyLinks(lat, lon, name, floating, mmsi, imo) {
+  function verifyLinks(lat, lon, name, floating, mmsi, imo, wiki) {
     const q = encodeURIComponent(name);
     return `<div class="links">
       ${floating ? link(mmsi ? `https://www.marinetraffic.com/en/ais/details/ships/mmsi:${mmsi}` : `https://www.marinetraffic.com/en/ais/index/search/all/keyword:${q}`, "🛰️", "MarineTraffic", mmsi ? "MMSI " + mmsi : "AIS search") : ""}
       ${floating ? link(imo ? `https://www.vesselfinder.com/vessels/details/${imo}` : `https://www.vesselfinder.com/vessels?name=${q}`, "🧭", "VesselFinder", imo ? "IMO " + imo : "AIS search") : ""}
       ${lat != null ? link(`https://www.google.com/maps/@${lat},${lon},13z/data=!3m1!1e3`, "🗺️", "Satellite view", "check the position") : ""}
-      ${link(`https://en.wikipedia.org/w/index.php?search=${q}`, "📚", "Wikipedia", "search")}
+      ${link(wiki || `https://en.wikipedia.org/w/index.php?search=${q}`, "📚", "Wikipedia", wiki ? "article" : "search")}
     </div>`;
   }
   function tankerHTML(r) {
@@ -279,7 +279,7 @@
         <h4 class="sec">Weather &amp; sea state now</h4><div id="wx"></div>
         ${tankerHTML(r)}
         <h4 class="sec">Verify &amp; explore</h4>
-        ${verifyLinks(r.lat, r.lon, r.name, floating, r.live?.mmsi || r.mmsi, r.imo)}
+        ${verifyLinks(r.lat, r.lon, r.name, floating, r.live?.mmsi || r.mmsi, r.imo, r.wiki)}
         ${p ? projectCard(p, true) : ""}
       </div>`);
     window.RigWeather && RigWeather.render($("#wx"), r.lat, r.lon, offshore);
