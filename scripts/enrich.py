@@ -179,6 +179,10 @@ def wiki_image(name, word):
             th, fname = pg.get("thumbnail", {}).get("source"), pg.get("pageimage")
             if not th or not fname or re.search(r"map|logo|locator|flag|\.svg", fname, re.I):
                 continue
+            t_ok = re.search(r"oil.?field|gas.?field|\bfield\b|platform|fpso|flng|\blng\b|terminal|gas.?plant|\bspar\b|\bpdq\b", title, re.I)
+            i_ok = re.search(r"fpso|flng|platform|oil.?rig|\blng\b|spar|semisub|terminal", fname, re.I)
+            if not t_ok or re.search(r"map|zoom|chart|schematic|basin|diagram|controversy", fname, re.I) or not (i_ok or re.search(r"oil|gas|lng", title, re.I)):
+                continue   # article isn't about an oil/gas facility, or the image is a map/diagram
             info = {"image": th, "image_page": f"https://commons.wikimedia.org/wiki/File:{quote(fname)}",
                     "image_credit": "Wikimedia Commons", "image_license": "", "wiki": f"https://en.wikipedia.org/wiki/{quote(title.replace(' ', '_'))}"}
             m = get("https://commons.wikimedia.org/w/api.php", params={"action": "query", "format": "json", "titles": f"File:{fname}",

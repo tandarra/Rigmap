@@ -127,7 +127,7 @@
   }
   function buildLegend() {
     $("#legend").innerHTML = Object.values(STATUS).map((s) => `<span><i style="background:${s.hex}"></i>${s.label}</span>`).join("") +
-      Object.entries(PRODUCT).map(([k, c]) => `<span><i style="background:${c};border-radius:2px;height:3px;width:14px"></i>${k} pipeline</span>`).join("");
+      Object.entries(PRODUCT).map(([k, c]) => `<span><i style="background:${c};border:0;border-radius:0;height:3px;width:14px"></i>${k} pipeline</span>`).join("");
   }
   function buildSources() {
     $("#sources").innerHTML = `<b>About this data:</b> facility positions are approximate (field or site location) unless marked LIVE AIS; pipeline routes are schematic.
@@ -152,7 +152,7 @@
     const km = PIPES.features.filter(pipeVisible).reduce((s, p) => s + (+p.properties.length_km || 0), 0);
     $("#stats").innerHTML = `<div class="stat"><b>${vis.length}</b><span>facilities</span></div>
       <div class="stat"><b>${Math.round(km).toLocaleString()}</b><span>km pipeline</span></div>
-      <div class="stat"><b>${FAC.filter((r) => r.tankers.length).length}</b><span>tanker visits now</span></div>`;
+      ${OPEN && F.layers.has("open") ? `<div class="stat"><b>${OPEN.platforms.length.toLocaleString()}</b><span>open-data platforms</span></div>` : `<div class="stat"><b>${FAC.filter((r) => r.tankers.length).length}</b><span>tankers alongside</span></div>`}`;
     $("#count-badge").textContent = vis.length;
     $("#list-count").textContent = `(${vis.length})`;
     $("#list").innerHTML = vis.sort((a, b) => a.name.localeCompare(b.name)).map((r) => {
@@ -202,7 +202,7 @@
     });
     map.addLayer(openLayer);
     map.attributionControl.addAttribution("Open platforms: © OpenStreetMap contributors (ODbL), Sodir (NLOD), BOEM");
-    $("#stats .stat:last-child b").textContent = OPEN.platforms.length.toLocaleString(); $("#stats .stat:last-child span").textContent = "open-data platforms";
+    render();
   }
   function alertBox(msg) { $("#detail").innerHTML = `<div class="dbody"><button class="close" aria-label="Close">×</button><p class="note warn">${esc(msg)}</p></div>`; $("#detail").classList.add("open"); $("#detail .close").onclick = closeDetail; }
 
