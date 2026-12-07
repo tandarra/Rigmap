@@ -10,7 +10,7 @@ working folder in [`data/countries/`](data/countries/), and anyone can add or co
 3. Add a row, or fix one, **with a source link** in the `sources` column.
 4. Choose **Propose changes**, then **Create pull request**. An automatic check confirms the row is valid.
 
-When the pull request is merged, the maps, atlas and [COUNTRIES.md](COUNTRIES.md) rebuild automatically.
+When the pull request is merged, the maps and [COUNTRIES.md](COUNTRIES.md) rebuild automatically.
 
 ## facilities.csv
 
@@ -35,7 +35,7 @@ When the pull request is merged, the maps, atlas and [COUNTRIES.md](COUNTRIES.md
 | `imo`, `mmsi` | | AIS identifiers for floating units (makes live tracking exact) |
 
 An asset counts as **documented** once it has an operator, a start-up date (or is under construction or planned), a capacity, depth
-or description, a source and a known status. The atlas and COUNTRIES.md track the documented share per country.
+or description, a source and a known status. COUNTRIES.md tracks the documented share per country.
 
 ## projects.json
 

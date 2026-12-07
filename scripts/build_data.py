@@ -7,7 +7,7 @@
 
 Writes (generated — do not edit by hand):
   data/facilities.csv, data/projects.json, data/pipelines.geojson   (used by the maps)
-  data/atlas.json                                                   (used by atlas.html)
+  data/atlas.json                                                   (per-country summary)
   COUNTRIES.md                                                      (progress by country)
 and refreshes the stats block in every country README.
 
@@ -134,7 +134,7 @@ md = [f"# Offshore & LNG assets by country", "",
 for r in sorted(rows, key=lambda r: (-r["total"], r["name"])):
     s = r["status"]
     d = f"{r['documented']} / {r['total']} ({100 * r['documented'] / r['total']:.0f}%)" if r["total"] else "— (to do)"
-    md.append(f"| [{r['name']}]({SITE}/atlas.html#{r['slug']}) | {d} | {s['producing']} | {s['construction']} | {s['planned']} | "
+    md.append(f"| [{r['name']}]({SITE}/production.html#country={r['name'].replace(' ', '%20')}) | {d} | {s['producing']} | {s['construction']} | {s['planned']} | "
               f"{s['decommissioning']} | {s['decommissioned']} | {s['unknown']} | [`{r['slug']}/`](data/countries/{r['slug']}/) |")
 (ROOT / "COUNTRIES.md").write_text("\n".join(md) + "\n")
 

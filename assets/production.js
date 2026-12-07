@@ -10,11 +10,11 @@
     cpp: ["Compressor / CPP", "onshore"], terminal: ["Terminal", "onshore"], hub: ["Gas hub", "onshore"],
   };
   const STATUS = {
-    producing: { label: "Operating", hex: "#2f6b3a" }, construction: { label: "Under construction", hex: "#2f5f8a" },
-    planned: { label: "Planned / pre-FID", hex: "#a8741a" }, decommissioning: { label: "Decommissioning", hex: "#b3261e" },
-    decommissioned: { label: "Decommissioned", hex: "#8a8478" }, unknown: { label: "Unverified", hex: "#3d4f7a" },
+    producing: { label: "Operating", hex: "#22c55e" }, construction: { label: "Under construction", hex: "#38bdf8" },
+    planned: { label: "Planned / pre-FID", hex: "#f59e0b" }, decommissioning: { label: "Decommissioning", hex: "#f97316" },
+    decommissioned: { label: "Decommissioned", hex: "#94a3b8" }, unknown: { label: "Unverified", hex: "#a78bfa" },
   };
-  const PRODUCT = { gas: "#b8432b", condensate: "#a8741a", oil: "#3a352c" };
+  const PRODUCT = { gas: "#f59e0b", condensate: "#f472b6", oil: "#a3e635" };
 
   const G = {
     ship: (f, s) => `<path d="M3 17h26l-3 7H6z" fill="${f}" stroke="${s}" stroke-width="1.6"/><rect x="8" y="11" width="14" height="6" fill="${f}" stroke="${s}" stroke-width="1.3"/><path d="M24 17V8" stroke="${s}" stroke-width="2"/>`,
@@ -28,7 +28,7 @@
   };
   const SHAPE = { fpso: "ship", fso: "ship", flng: "lngship", fsru: "lngship", cpf: "semi", semi: "semi", tlp: "semi", spar: "spar",
     platform: "platform", lng_plant: "plant", gas_plant: "plant", terminal: "plant", cpp: "cpp", hub: "hub" };
-  const glyph = (type, fill, stroke = "#141414", size = 28) => `<svg viewBox="0 0 32 32" width="${size}" height="${size}" aria-hidden="true">${G[SHAPE[type] || "platform"](fill, stroke)}</svg>`;
+  const glyph = (type, fill, stroke = "#0b1220", size = 28) => `<svg viewBox="0 0 32 32" width="${size}" height="${size}" aria-hidden="true">${G[SHAPE[type] || "platform"](fill, stroke)}</svg>`;
 
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -45,15 +45,15 @@
   const map = L.map("map", { worldCopyJump: true, zoomControl: false, minZoom: 2, maxZoom: 18, preferCanvas: true }).setView([0, 125], 3);
   L.control.zoom({ position: "topright" }).addTo(map);
   if (EMBED && EMBED.land) {
-    L.geoJSON(EMBED.land, { interactive: false, style: { color: "#3a352c", weight: 0.5, fillColor: "#e2dac7", fillOpacity: 1 } }).addTo(map);
+    L.geoJSON(EMBED.land, { interactive: false, style: { stroke: false, fillColor: "#1a2742", fillOpacity: 1 } }).addTo(map);
     map.attributionControl.addAttribution("Land: Natural Earth");
   } else {
     const base = {
-      "Paper": L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 19, className: "paper-tiles", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>' }),
+      "Dark": L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>' }),
       "Satellite": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Esri, Maxar, Earthstar" }),
       "Ocean": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 13, attribution: "Esri, GEBCO, NOAA" }),
     };
-    base.Paper.addTo(map);
+    base.Dark.addTo(map);
     L.control.layers(base, { "Sea marks": L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "OpenSeaMap" }) }, { position: "topright" }).addTo(map);
   }
   const cluster = L.markerClusterGroup({ maxClusterRadius: 30, showCoverageOnHover: false, disableClusteringAtZoom: 8 });
@@ -97,13 +97,13 @@
   function buildFilters() {
     const fl = $("#f-layer");
     [["facilities", "Catalogued assets", FAC.length], ["pipelines", "Pipelines", PIPES.features.length], ["open", "All platforms (open data)", null], ["wells", "QLD CSG wells", null]].forEach(([k, l, n]) => {
-      const b = chip(l, F.layers.has(k), `<span class="dot" style="background:${k === "pipelines" ? PRODUCT.gas : k === "wells" ? "#a8741a" : k === "open" ? "#6b665c" : "var(--ink)"}"></span>`,
+      const b = chip(l, F.layers.has(k), `<span class="dot" style="background:${k === "pipelines" ? PRODUCT.gas : k === "wells" ? "#fde68a" : k === "open" ? "#94a3b8" : "var(--accent)"}"></span>`,
         () => { toggle(F.layers, k); if (k === "pipelines") drawPipes(); if (k === "wells") toggleWells(); if (k === "open") toggleOpen(); }, n);
       fl.append(b);
     });
     Object.entries(TYPES).forEach(([k, [label]]) => {
       const n = FAC.filter((r) => r.type === k).length;
-      if (n) $("#f-type").append(chip(label, true, glyph(k, "#e2dac7", "#141414", 16), () => toggle(F.types, k), n));
+      if (n) $("#f-type").append(chip(label, true, glyph(k, "#cfe3f5", "#0b1220", 16), () => toggle(F.types, k), n));
     });
     Object.entries(STATUS).forEach(([k, s]) => {
       const n = FAC.filter((r) => (r.status || "unknown") === k).length;
@@ -141,7 +141,7 @@
     cluster.clearLayers();
     cluster.addLayers(vis.filter((r) => r.lat != null).map((r) => {
       if (!markers[r.id]) {
-        const st = STATUS[r.status] || STATUS.unknown, col = "#141414";
+        const st = STATUS[r.status] || STATUS.unknown, col = PROJ[r.project]?.color || "#0b1220";
         markers[r.id] = L.marker([r.lat, r.lon], { title: r.name, riseOnHover: true, icon: L.divIcon({ className: "", iconSize: [28, 28], iconAnchor: [14, 14],
           html: `<div class="rig-marker${r.live ? " live" : ""}${r.tankers.length ? " busy" : ""}">${glyph(r.type, st.hex, col, 28)}</div>` }) })
           .bindTooltip(`<b>${esc(r.name)}</b><br><span style="color:#8a9ab5">${esc(TYPES[r.type]?.[0])} · ${esc(r.operator)}${r.tankers.length ? " · 🚢 tanker alongside" : ""}</span>`, { className: "rig-tip", direction: "top", offset: [0, -10] })
@@ -157,7 +157,7 @@
     $("#list-count").textContent = `(${vis.length})`;
     $("#list").innerHTML = vis.sort((a, b) => a.name.localeCompare(b.name)).map((r) => {
       const st = STATUS[r.status] || STATUS.unknown;
-      return `<li data-id="${r.id}"><span class="glyph">${glyph(r.type, st.hex, "#141414", 24)}</span>
+      return `<li data-id="${r.id}"><span class="glyph">${glyph(r.type, st.hex, PROJ[r.project]?.color, 24)}</span>
         <span class="ln"><b>${esc(r.name)}</b><span>${esc(TYPES[r.type]?.[0])} · ${esc(r.operator)} · ${esc(r.country)}</span></span>
         ${r.tankers.length ? '<span class="rate">🚢</span>' : ""}</li>`;
     }).join("");
@@ -181,7 +181,7 @@
     if (!WELLS) WELLS = EMBED ? EMBED.wells : await getJSON("data/wells_qld.json");
     if (!WELLS || !WELLS.wells) { alertBox("Queensland CSG well data hasn't been downloaded yet — it is fetched by the repo's “Queensland CSG wells” GitHub Action."); return; }
     const r = L.canvas({ padding: 0.5 });
-    WELLS.wells.forEach(([lat, lon, name, status, company, date]) => L.circleMarker([lat, lon], { renderer: r, radius: 2, weight: 0, fillColor: "#a8741a", fillOpacity: 0.7 })
+    WELLS.wells.forEach(([lat, lon, name, status, company, date]) => L.circleMarker([lat, lon], { renderer: r, radius: 2, weight: 0, fillColor: "#fde68a", fillOpacity: 0.75 })
       .bindPopup(`<b>${esc(name)}</b><br>${esc(status)}${company ? " · " + esc(company) : ""}${date ? "<br>" + esc(date) : ""}<br><a href="${WELLS.source_url}" target="_blank" rel="noopener">Source: ${esc(WELLS.source)}</a>`).addTo(wellLayer));
     map.addLayer(wellLayer);
     if (map.getZoom() < 6) map.flyTo([-26.3, 149.6], 7);
@@ -192,10 +192,10 @@
     if (!F.layers.has("open")) { map.removeLayer(openLayer); return; }
     if (!OPEN) OPEN = EMBED ? EMBED.open : await getJSON("data/platforms_open.json");
     if (!OPEN || !OPEN.platforms) { alertBox("The worldwide open-data platform layer hasn't been built yet — it is created by the repo's “Worldwide platforms (open data)” GitHub Action."); return; }
-    const r = L.canvas({ padding: 0.5 }), cols = ["#2f5f8a", "#2f6b3a", "#6b665c"];
+    const r = L.canvas({ padding: 0.5 }), cols = ["#7dd3fc", "#86efac", "#cbd5e1"];
     OPEN.platforms.forEach(([lat, lon, name, op, status, si, ref]) => {
       const s = OPEN.sources[si], href = /^[nwr]\d+$/.test(ref) ? OSM_URL(ref) : ref;
-      L.circleMarker([lat, lon], { renderer: r, radius: 2.4, weight: 0.6, color: "#141414", fillColor: cols[si] || "#6b665c", fillOpacity: 0.8 })
+      L.circleMarker([lat, lon], { renderer: r, radius: 2.4, weight: 0.6, color: "#0b1220", fillColor: cols[si] || "#6b665c", fillOpacity: 0.8 })
         .bindPopup(`<b>${esc(name || "Unnamed platform")}</b>${op ? "<br>" + esc(op) : ""}${status ? "<br><i>" + esc(status) + "</i>" : ""}
           <br><a href="${esc(href)}" target="_blank" rel="noopener">Source: ${esc(s.name)}</a><br><span style="font:11px monospace">${esc(s.license)}</span>
           <br><span style="font:11px monospace">Not yet catalogued — add it to its country folder on GitHub</span>`).addTo(openLayer);
@@ -280,7 +280,7 @@
     const pos = r.live ? `<span class="badge live">LIVE AIS</span><span>${esc(r.live.source)} · ${ago(r.live.ts)} · ${r.live.lat.toFixed(3)}, ${r.live.lon.toFixed(3)}</span>`
       : `<span class="badge">APPROX</span><span>Approximate ${offshore ? "field" : "site"} location (${r.lat?.toFixed(2)}, ${r.lon?.toFixed(2)}). Verify with the satellite / AIS links.</span>`;
     showDetail(`
-      <div class="hero">${r.image ? `<img class="photo" src="${esc(r.image)}" alt="${esc(r.name)}" referrerpolicy="no-referrer" onerror="this.remove()">` : `<span class="ph">${glyph(r.type, st.hex, "#141414", 110)}</span>`}
+      <div class="hero">${r.image ? `<img class="photo" src="${esc(r.image)}" alt="${esc(r.name)}" referrerpolicy="no-referrer" onerror="this.remove()">` : `<span class="ph">${glyph(r.type, st.hex, p?.color, 110)}</span>`}
         ${r.image ? `<span class="credit"><a href="${esc(r.image_page)}" target="_blank" rel="noopener">Photo: ${esc(r.image_credit)}${r.image_license ? " · " + esc(r.image_license) : ""}</a></span>` : ""}
         <button class="close" aria-label="Close">×</button></div>
       <div class="dbody">
@@ -309,7 +309,7 @@
     const p = PROJ[pr.project];
     showDetail(`<div class="dbody"><button class="close" aria-label="Close" style="position:static;float:right">×</button>
       <div class="dop"><span>${esc(pr.operator || "")}</span></div><div class="dname">${esc(pr.name)}</div>
-      <div class="tags"><span class="tag" style="background:${PRODUCT[pr.product]};color:#efebe1;border:0">${esc(pr.product)} pipeline</span><span class="tag">schematic route</span></div>
+      <div class="tags"><span class="tag" style="background:${PRODUCT[pr.product]};color:#04121f;border:0">${esc(pr.product)} pipeline</span><span class="tag">schematic route</span></div>
       <div class="facts"><div class="fact"><span>Length</span><b>${pr.length_km ? pr.length_km + " km" : "—"}</b></div><div class="fact"><span>Diameter</span><b>${esc(pr.diameter || "—")}</b></div>
         <div class="fact full"><span>Built by</span><b>${esc(pr.builder || "—")}</b></div></div>
       ${pr.note ? `<p class="note">${esc(pr.note)}</p>` : ""}
