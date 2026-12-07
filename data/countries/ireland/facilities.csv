@@ -1,0 +1,4 @@
+id,name,type,status,project,operator,owner,field,country,lat,lon,pos_source,start_year,water_depth_m,capacity,notes,sources,url,imo,mmsi
+corrib-gas-terminal-bellanaboy,Corrib Gas Terminal (Bellanaboy),gas_plant,producing,,Vermilion Energy,,Corrib,Ireland,54.25,-9.67,approx,2015,,,Processes gas from the subsea Corrib field,,,,
+kinsale-head-alpha,Kinsale Head Alpha,platform,decommissioned,,Kinsale Energy,,Kinsale Head,Ireland,51.37,-7.95,approx,1978,,,Field ceased 2020; platforms removed,,,,
+kinsale-head-bravo,Kinsale Head Bravo,platform,decommissioned,,Kinsale Energy,,Kinsale Head,Ireland,51.4,-7.9,approx,1978,,,,,,,

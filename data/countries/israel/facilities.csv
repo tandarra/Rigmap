@@ -1,0 +1,4 @@
+id,name,type,status,project,operator,owner,field,country,lat,lon,pos_source,start_year,water_depth_m,capacity,notes,sources,url,imo,mmsi
+energean-power,Energean Power,fpso,producing,,Energean,,Karish,Israel,33.05,33.95,approx,2022,,,,,,,
+leviathan-platform,Leviathan platform,platform,producing,,Chevron,,Leviathan,Israel,32.6,34.75,approx,2019,,,~10 km off Dor,,,,
+tamar-platform,Tamar platform,platform,producing,,Chevron,,Tamar,Israel,31.65,34.27,approx,2013,,,Off Ashkelon,,,,

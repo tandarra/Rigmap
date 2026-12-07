@@ -1,0 +1,7 @@
+id,name,type,status,project,operator,owner,field,country,lat,lon,pos_source,start_year,water_depth_m,capacity,notes,sources,url,imo,mmsi
+errea-wittu,Errea Wittu,fpso,producing,,ExxonMobil,MODEC,Uaru,Guyana,8.25,-57.35,approx,2026,,,Arrived offshore Guyana preparing for first oil,,,,
+liza-destiny,Liza Destiny,fpso,producing,,ExxonMobil,SBM Offshore,Liza,Guyana,7.95,-57.1,approx,2019,,,,,,,
+liza-unity,Liza Unity,fpso,producing,,ExxonMobil,SBM Offshore,Liza,Guyana,8.05,-57.0,approx,2022,,,,,,,
+one-guyana,ONE GUYANA,fpso,producing,,ExxonMobil,SBM Offshore,Yellowtail,Guyana,8.2,-57.2,approx,2025,,,First oil 8–9 Aug 2025; 2 MMbbl storage,,,,
+prosperity,Prosperity,fpso,producing,,ExxonMobil,SBM Offshore,Payara,Guyana,8.1,-56.85,approx,2023,,,,,,,
+jaguar,Jaguar,fpso,construction,,ExxonMobil,,Hammerhead,Guyana,8.3,-57.4,approx,,,,FPSO for ExxonMobil's seventh Guyana project; first oil expected 2029,,,,

@@ -1,0 +1,4 @@
+id,name,type,status,project,operator,owner,field,country,lat,lon,pos_source,start_year,water_depth_m,capacity,notes,sources,url,imo,mmsi
+john-agyekum-kufuor,John Agyekum Kufuor,fpso,producing,,Tullow,,TEN,Ghana,4.55,-3.1,approx,2016,,,,,,,
+john-evans-atta-mills,John Evans Atta Mills,fpso,producing,,Eni,,OCTP / Sankofa,Ghana,4.62,-2.6,approx,2017,,,,,,,
+kwame-nkrumah,Kwame Nkrumah,fpso,producing,,Tullow,,Jubilee,Ghana,4.6,-2.9,approx,2010,,,,,,,

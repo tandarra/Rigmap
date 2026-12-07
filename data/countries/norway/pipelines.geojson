@@ -1,0 +1,37 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sn-hvit-pipeline",
+    "name": "Snøhvit pipeline",
+    "project": "",
+    "product": "gas",
+    "length_km": 143,
+    "diameter": "",
+    "operator": "Equinor",
+    "builder": "",
+    "note": "Subsea Snøhvit field to Melkøya",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      21.0,
+      71.6
+     ],
+     [
+      22.4,
+      71.2
+     ],
+     [
+      23.6,
+      70.69
+     ]
+    ]
+   }
+  }
+ ]
+}

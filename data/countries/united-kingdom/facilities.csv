@@ -1,0 +1,10 @@
+id,name,type,status,project,operator,owner,field,country,lat,lon,pos_source,start_year,water_depth_m,capacity,notes,sources,url,imo,mmsi
+buzzard,Buzzard,platform,producing,,CNOOC,,Buzzard,United Kingdom,57.8,-0.9,approx,2007,,,,,,,
+clair-ridge,Clair Ridge,platform,producing,,bp,,Clair,United Kingdom,60.75,-2.5,approx,2018,,,West of Shetland,,,,
+culzean,Culzean,platform,producing,,TotalEnergies,,Culzean,United Kingdom,57.2,1.9,approx,2019,,,,,,,
+forties-alpha,Forties Alpha,platform,producing,,Apache,,Forties,United Kingdom,57.73,0.97,approx,1975,,,,,,,
+glen-lyon,Glen Lyon,fpso,producing,,bp,,Schiehallion,United Kingdom,60.36,-4.07,approx,2017,,,,,,,
+mariner-a,Mariner A,platform,producing,,Equinor,,Mariner,United Kingdom,59.6,1.07,approx,2019,,,,,,,
+penguins-fpso,Penguins FPSO,fpso,producing,,Shell,,Penguins,United Kingdom,61.6,1.5,approx,2025,,,Sevan-design circular FPSO,,,,
+st-fergus-gas-terminal,St Fergus Gas Terminal,gas_plant,producing,,Various,,,United Kingdom,57.57,-1.83,approx,1977,,,,,,,
+sullom-voe-terminal,Sullom Voe Terminal,terminal,producing,,EnQuest,,,United Kingdom,60.46,-1.29,approx,1978,,,,,,,

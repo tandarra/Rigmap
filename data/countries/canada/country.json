@@ -1,0 +1,11 @@
+{
+ "name": "Canada",
+ "map_name": "Canada",
+ "iso2": "CA",
+ "open_data": [
+  {
+   "label": "Canada–Newfoundland and Labrador offshore regulator",
+   "url": "https://www.cnlopb.ca/"
+  }
+ ]
+}

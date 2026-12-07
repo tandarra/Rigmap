@@ -1,0 +1,11 @@
+{
+ "name": "United States",
+ "map_name": "United States of America",
+ "iso2": "US",
+ "open_data": [
+  {
+   "label": "BOEM / BSEE platform structures",
+   "url": "https://www.data.boem.gov/Main/Platform.aspx"
+  }
+ ]
+}

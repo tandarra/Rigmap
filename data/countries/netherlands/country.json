@@ -1,0 +1,11 @@
+{
+ "name": "Netherlands",
+ "map_name": "Netherlands",
+ "iso2": "NL",
+ "open_data": [
+  {
+   "label": "NLOG — Dutch oil and gas portal",
+   "url": "https://www.nlog.nl/en"
+  }
+ ]
+}

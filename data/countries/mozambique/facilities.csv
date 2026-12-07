@@ -1,0 +1,4 @@
+id,name,type,status,project,operator,owner,field,country,lat,lon,pos_source,start_year,water_depth_m,capacity,notes,sources,url,imo,mmsi
+coral-sul-flng,Coral Sul FLNG,flng,producing,,Eni,,Coral (Area 4),Mozambique,-10.7,40.9,approx,2022,,,First ultra-deepwater FLNG in Africa,,,,
+coral-norte-flng,Coral Norte FLNG,flng,construction,,Eni,,Coral (Area 4),Mozambique,-10.6,40.95,approx,,,,Second FLNG at Coral; start-up targeted 2028,,,,
+mozambique-lng-afungi,Mozambique LNG (Afungi),lng_plant,construction,,TotalEnergies,,Golfinho-Atum,Mozambique,-10.82,40.53,approx,,,,Onshore LNG on the Afungi peninsula,,,,

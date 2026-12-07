@@ -1,0 +1,7 @@
+id,name,type,status,project,operator,owner,field,country,lat,lon,pos_source,start_year,water_depth_m,capacity,notes,sources,url,imo,mmsi
+arctic-lng-2,Arctic LNG 2,lng_plant,producing,,Novatek,,Utrenneye,Russia,71.2,74.6,approx,2023,,,Gravity-based LNG trains; under sanctions,,,,
+lunskoye-a,Lunskoye-A,platform,producing,,Sakhalin Energy,,Lunskoye,Russia,51.42,143.62,approx,2009,,,,,,,
+molikpaq-pa-a,Molikpaq (PA-A),platform,producing,,Sakhalin Energy,,Piltun-Astokhskoye,Russia,52.85,143.55,approx,1999,,,,,,,
+prigorodnoye-lng-sakhalin-2,Prigorodnoye LNG (Sakhalin-2),lng_plant,producing,,Sakhalin Energy,,,Russia,46.62,142.92,approx,2009,,,,,,,
+prirazlomnaya,Prirazlomnaya,platform,producing,,Gazprom Neft,,Prirazlomnoye,Russia,69.252,57.343,approx,2013,,,"Ice-resistant platform, Pechora Sea",,,,
+yamal-lng,Yamal LNG,lng_plant,producing,,Novatek,,South Tambey,Russia,71.27,72.07,approx,2017,,,Sabetta,,,,

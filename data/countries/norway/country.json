@@ -1,0 +1,15 @@
+{
+ "name": "Norway",
+ "map_name": "Norway",
+ "iso2": "NO",
+ "open_data": [
+  {
+   "label": "Norwegian Offshore Directorate (Sodir) FactPages",
+   "url": "https://factpages.sodir.no/"
+  },
+  {
+   "label": "BarentsWatch AIS",
+   "url": "https://www.barentswatch.no/"
+  }
+ ]
+}

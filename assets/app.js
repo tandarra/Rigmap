@@ -3,12 +3,12 @@
   "use strict";
 
   const STATUS = {
-    operating:  { label: "On contract", color: "var(--op)",    hex: "#22c55e" },
-    contracted: { label: "Contract starting", color: "var(--con)", hex: "#38bdf8" },
-    available:  { label: "Available",   color: "var(--avail)", hex: "#f59e0b" },
-    stacked:    { label: "Stacked / idle", color: "var(--stack)", hex: "#94a3b8" },
-    sold:       { label: "Sold / retired", color: "var(--sold)", hex: "#ef4444" },
-    unknown:    { label: "Unverified",  color: "var(--unk)",   hex: "#a78bfa" },
+    operating:  { label: "On contract", color: "var(--ok)", hex: "#2f6b3a" },
+    contracted: { label: "Contract starting", color: "var(--con)", hex: "#2f5f8a" },
+    available:  { label: "Available", color: "var(--part)", hex: "#a8741a" },
+    stacked:    { label: "Stacked / idle", color: "var(--stack)", hex: "#8a8478" },
+    sold:       { label: "Sold / retired", color: "var(--miss)", hex: "#b3261e" },
+    unknown:    { label: "Unverified", color: "var(--unk)", hex: "#3d4f7a" },
   };
   const TYPES = { drillship: "Drillship", semi: "Semisubmersible", jackup: "Jackup", platform: "Platform rig" };
 
@@ -19,7 +19,7 @@
     jackup: (f, s) => `<path d="M7 4v24M16 4v24M25 4v24" stroke="${s}" stroke-width="2"/><path d="M5 13h22l-3 5H8z" fill="${f}" stroke="${s}" stroke-width="1.6"/><path d="M14 7h4l1 6h-6z" fill="${f}" stroke="${s}" stroke-width="1.2"/>`,
     platform: (f, s) => `<rect x="6" y="9" width="20" height="7" fill="${f}" stroke="${s}" stroke-width="1.6"/><path d="M9 16l-2 11M23 16l2 11M14 16v11M18 16v11" stroke="${s}" stroke-width="1.8"/><path d="M15 3h2l1 6h-4z" fill="${f}" stroke="${s}" stroke-width="1.2"/>`,
   };
-  const glyph = (type, fill, stroke = "#0b1220", size = 32) =>
+  const glyph = (type, fill, stroke = "#141414", size = 32) =>
     `<svg viewBox="0 0 32 32" width="${size}" height="${size}" aria-hidden="true">${(GLYPH[type] || GLYPH.jackup)(fill, stroke)}</svg>`;
 
   const $ = (s) => document.querySelector(s);
@@ -53,16 +53,16 @@
   const map = L.map("map", { worldCopyJump: true, zoomControl: false, minZoom: 2, maxZoom: 18 }).setView([15, 10], 3);
   L.control.zoom({ position: "topright" }).addTo(map);
   const base = {
-    "Dark": L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>' }),
+    "Paper": L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 19, className: "paper-tiles", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>' }),
     "Ocean": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 13, attribution: "Esri, GEBCO, NOAA" }),
     "Satellite": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Esri, Maxar, Earthstar" }),
   };
   const seamarks = L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "OpenSeaMap" });
   if (EMBED && EMBED.land) {
-    L.geoJSON(EMBED.land, { interactive: false, style: { stroke: false, fillColor: "#1a2742", fillOpacity: 1 } }).addTo(map);
+    L.geoJSON(EMBED.land, { interactive: false, style: { color: "#3a352c", weight: 0.5, fillColor: "#e2dac7", fillOpacity: 1 } }).addTo(map);
     map.attributionControl.addAttribution("Land: Natural Earth");
   } else {
-    base.Dark.addTo(map);
+    base.Paper.addTo(map);
     L.control.layers(base, { "Sea marks": seamarks }, { position: "topright" }).addTo(map);
   }
   const cluster = L.markerClusterGroup({ maxClusterRadius: 38, showCoverageOnHover: false, spiderfyOnMaxZoom: true });
@@ -118,9 +118,9 @@
   function buildFilters() {
     const ft = $("#f-type"), fs = $("#f-status"), fo = $("#f-op"), ftier = $("#f-tier");
     [["fsr", "Detailed (fleet status reports)"], ["extended", "Additional fleets (limited data)"]].forEach(([k, label]) =>
-      ftier.append(chip(label, true, `<span class="dot" style="background:${k === "fsr" ? "var(--accent)" : "transparent"};border:2px solid var(--accent)"></span>`,
+      ftier.append(chip(label, true, `<span class="dot" style="background:${k === "fsr" ? "var(--ink)" : "transparent"}"></span>`,
         () => toggle(F.tiers, k), RIGS.filter((r) => (r.tier || "fsr") === k).length)));
-    Object.entries(TYPES).forEach(([k, v]) => ft.append(chip(v, true, glyph(k, "#cfe3f5", "#0b1220", 16), () => toggle(F.types, k), RIGS.filter((r) => r.type === k).length)));
+    Object.entries(TYPES).forEach(([k, v]) => ft.append(chip(v, true, glyph(k, "#e2dac7", "#141414", 16), () => toggle(F.types, k), RIGS.filter((r) => r.type === k).length)));
     Object.entries(STATUS).forEach(([k, v]) => fs.append(chip(v.label, true, `<span class="dot" style="background:${v.color}"></span>`, () => toggle(F.status, k), RIGS.filter((r) => r.status === k).length)));
     Object.entries(OPS).sort((a, b) => a[1].name.localeCompare(b[1].name)).forEach(([k, o]) => {
       const b = document.createElement("button");
@@ -152,7 +152,7 @@
 
   function buildLegend() {
     $("#legend").innerHTML = Object.values(STATUS).map((s) => `<span><i style="background:${s.color}"></i>${s.label}</span>`).join("") +
-      `<span><i style="background:transparent;border:2px solid var(--accent2)"></i>Live AIS</span>`;
+      `<span><i style="background:transparent;border:2px solid var(--verm)"></i>Live AIS</span>`;
   }
   function buildSources() {
     const rows = Object.entries(OPS).map(([, o]) => o.fsr_url ? `<a href="${esc(o.fsr_url)}" target="_blank" rel="noopener">${esc(o.name)}</a> ${esc(o.fsr_date)}` : `${esc(o.name)} ${esc(o.fsr_date)}`);
@@ -173,7 +173,7 @@
       if (!m) {
         const st = STATUS[r.status] || STATUS.unknown;
         const icon = L.divIcon({ className: "", iconSize: [30, 30], iconAnchor: [15, 15],
-          html: `<div class="rig-marker${r.live ? " live" : ""}">${glyph(r.type, st.hex, OPS[r.operator]?.color || "#0b1220", 30)}</div>` });
+          html: `<div class="rig-marker${r.live ? " live" : ""}">${glyph(r.type, st.hex, "#141414", 30)}</div>` });
         m = markers[r.id] = L.marker([r.lat, r.lon], { icon, title: r.name, riseOnHover: true })
           .bindTooltip(`<b>${esc(r.name)}</b><br><span style="color:#8a9ab5">${esc(OPS[r.operator]?.name)} · ${esc(r.client || st.label)}</span>`, { className: "rig-tip", direction: "top", offset: [0, -12] })
           .on("click", () => openRig(r.id));
@@ -210,7 +210,7 @@
     $("#list-count").textContent = `(${s.length})`;
     $("#list").innerHTML = s.map((r) => {
       const st = STATUS[r.status] || STATUS.unknown;
-      return `<li data-id="${r.id}" class="${current === r.id ? "active" : ""}"><span class="glyph">${glyph(r.type, st.hex, OPS[r.operator]?.color, 24)}</span>
+      return `<li data-id="${r.id}" class="${current === r.id ? "active" : ""}"><span class="glyph">${glyph(r.type, st.hex, "#141414", 24)}</span>
         <span class="ln"><b>${esc(r.name)}</b><span>${esc(OPS[r.operator]?.name)} · ${esc(r.client || st.label)}${r.location ? " · " + esc(r.location) : ""}</span></span>
         ${r.lat == null ? '<span class="nopos">no pos</span>' : ""}${r.dayrate ? `<span class="rate">${money(r.dayrate)}</span>` : ""}</li>`;
     }).join("");
@@ -236,7 +236,7 @@
       : `<span class="badge">NO POS</span><span>No location disclosed in public sources.</span>`;
 
     $("#detail").innerHTML = `
-      <div class="hero">${r.image ? `<img class="photo" src="${esc(r.image)}" alt="${esc(r.name)}" referrerpolicy="no-referrer" onerror="this.remove()">` : `<span class="ph">${glyph(r.type, st.hex, o.color, 110)}</span>`}${credit}
+      <div class="hero">${r.image ? `<img class="photo" src="${esc(r.image)}" alt="${esc(r.name)}" referrerpolicy="no-referrer" onerror="this.remove()">` : `<span class="ph">${glyph(r.type, st.hex, "#141414", 110)}</span>`}${credit}
         <button class="close" aria-label="Close">×</button></div>
       <div class="dbody">
         <div class="dop">${logo(r.operator)}<span>${esc(o.name)}</span></div>

@@ -1,0 +1,3 @@
+id,name,type,status,project,operator,owner,field,country,lat,lon,pos_source,start_year,water_depth_m,capacity,notes,sources,url,imo,mmsi
+serpentina-zafiro,Serpentina (Zafiro),fpso,producing,,Trident / ExxonMobil,,Zafiro,Equatorial Guinea,3.8,8.1,approx,2003,,,,,,,
+eg-lng-bioko,EG LNG (Bioko),lng_plant,producing,,EG LNG,,Alba / Aseng,Equatorial Guinea,3.73,8.73,approx,2007,,,,,,,

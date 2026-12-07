@@ -1,0 +1,4 @@
+id,name,type,status,project,operator,owner,field,country,lat,lon,pos_source,start_year,water_depth_m,capacity,notes,sources,url,imo,mmsi
+deep-sea-no-1,Deep Sea No. 1,semi,producing,,CNOOC,,Lingshui 17-2,China,17.4,110.6,approx,2021,,,Shenhai Yihao — China's first ultra-deepwater production semi,,,,
+liuhua-11-1-fpso,Liuhua 11-1 FPSO,fpso,producing,,CNOOC,,Liuhua,China,20.85,115.7,approx,1996,,,,,,,
+penglai-19-3,Penglai 19-3,platform,producing,,CNOOC,,Penglai 19-3,China,38.3,120.2,approx,2002,,,Bohai Bay,,,,

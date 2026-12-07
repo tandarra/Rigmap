@@ -1,0 +1,7 @@
+id,name,type,status,project,operator,owner,field,country,lat,lon,pos_source,start_year,water_depth_m,capacity,notes,sources,url,imo,mmsi
+malaysia-lng-bintulu,Malaysia LNG (Bintulu),lng_plant,producing,,Petronas,,,Malaysia,3.25,113.07,approx,1983,,,,,,,
+pflng-dua,PFLNG Dua,flng,producing,,Petronas,,Rotan,Malaysia,5.85,115.15,approx,2021,,,,,,,
+pflng-satu,PFLNG Satu,flng,producing,,Petronas,,,Malaysia,6.2,115.4,approx,2016,,,World's first FLNG,,,,
+kikeh-fpso,Kikeh FPSO,fpso,producing,,Petronas,,Kikeh,Malaysia,6.7,115.4,approx,2007,,,,,,,
+gumusut-kakap,Gumusut-Kakap,semi,producing,,Shell,,Gumusut-Kakap,Malaysia,6.2,115.6,approx,2014,,,Semi-submersible FPS,,,,
+malikai-tlp,Malikai TLP,tlp,producing,,Shell,,Malikai,Malaysia,6.0,115.4,approx,2017,,,,,,,

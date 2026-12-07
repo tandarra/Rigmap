@@ -1,0 +1,11 @@
+{
+ "name": "New Zealand",
+ "map_name": "New Zealand",
+ "iso2": "NZ",
+ "open_data": [
+  {
+   "label": "NZ Petroleum & Minerals",
+   "url": "https://www.nzpam.govt.nz/"
+  }
+ ]
+}

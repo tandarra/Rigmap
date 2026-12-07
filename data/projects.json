@@ -153,59 +153,6 @@
   ]
  },
  {
-  "id": "maui",
-  "name": "Māui gas field",
-  "country": "New Zealand",
-  "kind": "Offshore gas-condensate",
-  "operator": "OMV New Zealand",
-  "partners": "OMV (100%) — OMV's NZ assets offered for sale",
-  "capex": "",
-  "epc": [],
-  "fid": "",
-  "construction_start": "1970s",
-  "first_production": "1979 (Māui A full production)",
-  "first_export": "",
-  "capacity": "",
-  "description": "NZ's largest gas field, ~35 km off South Taranaki. Gas is gathered via the Māui A and Māui B platforms and processed at the Māui Production Station, Oaonui. OMV has told government production is expected to end at the end of 2026.",
-  "links": [
-   {
-    "label": "OMV in New Zealand",
-    "url": "https://www.omv.com/en/omv-in-new-zealand"
-   }
-  ],
-  "color": "#c084fc",
-  "sources": [
-   "https://www.omv.com/en/omv-in-new-zealand",
-   "https://newswire.co.nz/2026/04/maui-gas-field-to-wind-up-production-at-the-end-of-2026-a-year-earlier-than-the-government-had-forecast/"
-  ]
- },
- {
-  "id": "maari",
-  "name": "Maari oil field",
-  "country": "New Zealand",
-  "kind": "Offshore oil",
-  "operator": "OMV New Zealand",
-  "partners": "OMV (69%) and partners",
-  "capex": "",
-  "epc": [],
-  "fid": "",
-  "construction_start": "",
-  "first_production": "2009",
-  "first_export": "",
-  "capacity": "",
-  "description": "NZ's largest producing oil field, 80 km off South Taranaki: Tiro Tiro Moana wellhead platform with the Raroa FPSO.",
-  "links": [
-   {
-    "label": "OMV in New Zealand",
-    "url": "https://www.omv.com/en/omv-in-new-zealand"
-   }
-  ],
-  "color": "#c084fc",
-  "sources": [
-   "https://www.omv.com/en/omv-in-new-zealand"
-  ]
- },
- {
   "id": "nws",
   "name": "North West Shelf",
   "country": "Australia",
@@ -276,5 +223,58 @@
   ],
   "color": "#22c55e",
   "sources": []
+ },
+ {
+  "id": "maui",
+  "name": "Māui gas field",
+  "country": "New Zealand",
+  "kind": "Offshore gas-condensate",
+  "operator": "OMV New Zealand",
+  "partners": "OMV (100%) — OMV's NZ assets offered for sale",
+  "capex": "",
+  "epc": [],
+  "fid": "",
+  "construction_start": "1970s",
+  "first_production": "1979 (Māui A full production)",
+  "first_export": "",
+  "capacity": "",
+  "description": "NZ's largest gas field, ~35 km off South Taranaki. Gas is gathered via the Māui A and Māui B platforms and processed at the Māui Production Station, Oaonui. OMV has told government production is expected to end at the end of 2026.",
+  "links": [
+   {
+    "label": "OMV in New Zealand",
+    "url": "https://www.omv.com/en/omv-in-new-zealand"
+   }
+  ],
+  "color": "#c084fc",
+  "sources": [
+   "https://www.omv.com/en/omv-in-new-zealand",
+   "https://newswire.co.nz/2026/04/maui-gas-field-to-wind-up-production-at-the-end-of-2026-a-year-earlier-than-the-government-had-forecast/"
+  ]
+ },
+ {
+  "id": "maari",
+  "name": "Maari oil field",
+  "country": "New Zealand",
+  "kind": "Offshore oil",
+  "operator": "OMV New Zealand",
+  "partners": "OMV (69%) and partners",
+  "capex": "",
+  "epc": [],
+  "fid": "",
+  "construction_start": "",
+  "first_production": "2009",
+  "first_export": "",
+  "capacity": "",
+  "description": "NZ's largest producing oil field, 80 km off South Taranaki: Tiro Tiro Moana wellhead platform with the Raroa FPSO.",
+  "links": [
+   {
+    "label": "OMV in New Zealand",
+    "url": "https://www.omv.com/en/omv-in-new-zealand"
+   }
+  ],
+  "color": "#c084fc",
+  "sources": [
+   "https://www.omv.com/en/omv-in-new-zealand"
+  ]
  }
 ]

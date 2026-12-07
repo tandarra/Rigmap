@@ -1,0 +1,11 @@
+{
+ "name": "Denmark",
+ "map_name": "Denmark",
+ "iso2": "DK",
+ "open_data": [
+  {
+   "label": "Danish Energy Agency",
+   "url": "https://ens.dk/en"
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+id,name,type,status,project,operator,owner,field,country,lat,lon,pos_source,start_year,water_depth_m,capacity,notes,sources,url,imo,mmsi
+ptsc-lam-son,PTSC Lam Son,fpso,producing,,PetroVietnam,PTSC,Thang Long / Dong Do,Vietnam,10.2,108.6,approx,2014,,,Charter extended to 30 Jun 2026,,,,
+bach-ho,Bach Ho,platform,producing,,Vietsovpetro,,Bach Ho,Vietnam,10.0,108.0,approx,1986,,,,,,,

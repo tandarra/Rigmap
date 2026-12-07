@@ -1,0 +1,3 @@
+id,name,type,status,project,operator,owner,field,country,lat,lon,pos_source,start_year,water_depth_m,capacity,notes,sources,url,imo,mmsi
+upper-zakum-islands,Upper Zakum (islands),platform,producing,,ADNOC Offshore,,Upper Zakum,United Arab Emirates,24.9,53.6,approx,1982,,,Artificial islands,,,,
+umm-shaif,Umm Shaif,platform,producing,,ADNOC Offshore,,Umm Shaif,United Arab Emirates,25.2,53.3,approx,1962,,,,,,,

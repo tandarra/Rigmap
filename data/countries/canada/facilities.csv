@@ -1,0 +1,8 @@
+id,name,type,status,project,operator,owner,field,country,lat,lon,pos_source,start_year,water_depth_m,capacity,notes,sources,url,imo,mmsi
+hebron,Hebron,platform,producing,,ExxonMobil,,Hebron,Canada,46.54,-48.5,approx,2017,,,Gravity-based structure,,,,
+hibernia,Hibernia,platform,producing,,ExxonMobil,,Hibernia,Canada,46.75,-48.78,approx,1997,,,Gravity-based structure,,,,
+searose,SeaRose,fpso,producing,,Cenovus,,White Rose,Canada,46.79,-48.02,approx,2005,,,,,,,
+terra-nova,Terra Nova,fpso,producing,,Suncor,,Terra Nova,Canada,46.48,-48.48,approx,2002,,,,,,,
+west-white-rose,West White Rose,platform,producing,,Cenovus,,West White Rose,Canada,46.85,-48.1,approx,2026,,,Concrete gravity structure; first oil targeted 2026,,,,
+bay-du-nord-fpso,Bay du Nord FPSO,fpso,planned,,Equinor,,Bay du Nord,Canada,48.2,-46.0,approx,,,,Flemish Pass Basin,,,,
+deep-panuke,Deep Panuke,platform,decommissioned,,Encana,,Deep Panuke,Canada,43.8,-60.7,approx,2013,,,Production ended 2018,,,,

@@ -1,0 +1,11 @@
+{
+ "name": "Brazil",
+ "map_name": "Brazil",
+ "iso2": "BR",
+ "open_data": [
+  {
+   "label": "ANP — Brazil's petroleum regulator",
+   "url": "https://www.gov.br/anp/en"
+  }
+ ]
+}

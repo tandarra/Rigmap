@@ -1,0 +1,19 @@
+{
+ "name": "Australia",
+ "map_name": "Australia",
+ "iso2": "AU",
+ "open_data": [
+  {
+   "label": "NOPTA — National Offshore Petroleum Titles Administrator",
+   "url": "https://www.nopta.gov.au/"
+  },
+  {
+   "label": "NOPSEMA — environment plans & facilities",
+   "url": "https://www.nopsema.gov.au/"
+  },
+  {
+   "label": "Queensland GSQ open data",
+   "url": "https://geoscience.data.qld.gov.au/"
+  }
+ ]
+}

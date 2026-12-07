@@ -13,7 +13,8 @@
     "operator": "INPEX",
     "builder": "Saipem (EPCI)",
     "note": "Ichthys Explorer to Bladin Point, Darwin — one of the world's longest subsea gas pipelines",
-    "schematic": true
+    "schematic": true,
+    "country": "Australia"
    },
    "geometry": {
     "type": "LineString",
@@ -65,7 +66,8 @@
     "operator": "INPEX",
     "builder": "",
     "note": "Liquids transfer from CPF to FPSO",
-    "schematic": true
+    "schematic": true,
+    "country": "Australia"
    },
    "geometry": {
     "type": "LineString",
@@ -93,7 +95,8 @@
     "operator": "Shell (QGC)",
     "builder": "McConnell Dowell / CCC JV",
     "note": "Gathers Surat Basin gas to the export line",
-    "schematic": true
+    "schematic": true,
+    "country": "Australia"
    },
    "geometry": {
     "type": "LineString",
@@ -137,7 +140,8 @@
     "operator": "APA Group (owner since 2014)",
     "builder": "McConnell Dowell / CCC JV",
     "note": "Includes the 13 km Narrows Crossing to Curtis Island",
-    "schematic": true
+    "schematic": true,
+    "country": "Australia"
    },
    "geometry": {
     "type": "LineString",
@@ -181,7 +185,8 @@
     "operator": "APLNG",
     "builder": "McConnell Dowell / CCC JV (export section 357 km)",
     "note": "From the Bowen–Surat CSG fields near Wandoan to Laird Point, Curtis Island",
-    "schematic": true
+    "schematic": true,
+    "country": "Australia"
    },
    "geometry": {
     "type": "LineString",
@@ -229,7 +234,8 @@
     "operator": "APLNG",
     "builder": "McConnell Dowell / CCC JV",
     "note": "",
-    "schematic": true
+    "schematic": true,
+    "country": "Australia"
    },
    "geometry": {
     "type": "LineString",
@@ -265,7 +271,8 @@
     "operator": "APLNG",
     "builder": "",
     "note": "Connects Fairview–Reedy Creek pipeline with the APLNG Mainline",
-    "schematic": true
+    "schematic": true,
+    "country": "Australia"
    },
    "geometry": {
     "type": "LineString",
@@ -297,7 +304,8 @@
     "operator": "Santos (GLNG)",
     "builder": "",
     "note": "Fairview to Curtis Island",
-    "schematic": true
+    "schematic": true,
+    "country": "Australia"
    },
    "geometry": {
     "type": "LineString",
@@ -341,7 +349,8 @@
     "operator": "Santos (GLNG)",
     "builder": "",
     "note": "",
-    "schematic": true
+    "schematic": true,
+    "country": "Australia"
    },
    "geometry": {
     "type": "LineString",
@@ -364,62 +373,6 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "m-ui-a-oaonui-pipelines",
-    "name": "Māui A → Oaonui pipelines",
-    "project": "maui",
-    "product": "gas",
-    "length_km": 35,
-    "diameter": "",
-    "operator": "OMV New Zealand",
-    "builder": "",
-    "note": "Separate gas and condensate lines to the Māui Production Station",
-    "schematic": true
-   },
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      173.43,
-      -39.555
-     ],
-     [
-      173.8,
-      -39.4
-     ]
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "m-ui-b-m-ui-a",
-    "name": "Māui B → Māui A",
-    "project": "maui",
-    "product": "gas",
-    "length_km": "",
-    "diameter": "",
-    "operator": "OMV New Zealand",
-    "builder": "",
-    "note": "",
-    "schematic": true
-   },
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      173.34,
-      -39.66
-     ],
-     [
-      173.43,
-      -39.555
-     ]
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
     "id": "north-west-shelf-trunklines",
     "name": "North West Shelf trunklines",
     "project": "nws",
@@ -429,7 +382,8 @@
     "operator": "Woodside",
     "builder": "",
     "note": "North Rankin to Karratha Gas Plant",
-    "schematic": true
+    "schematic": true,
+    "country": "Australia"
    },
    "geometry": {
     "type": "LineString",
@@ -461,7 +415,8 @@
     "operator": "Woodside",
     "builder": "",
     "note": "Pluto A to Pluto LNG",
-    "schematic": true
+    "schematic": true,
+    "country": "Australia"
    },
    "geometry": {
     "type": "LineString",
@@ -493,7 +448,8 @@
     "operator": "Woodside",
     "builder": "",
     "note": "Scarborough FPU to Pluto LNG",
-    "schematic": true
+    "schematic": true,
+    "country": "Australia"
    },
    "geometry": {
     "type": "LineString",
@@ -529,7 +485,8 @@
     "operator": "Santos",
     "builder": "",
     "note": "BW Opal to the Bayu-Undan–Darwin pipeline",
-    "schematic": true
+    "schematic": true,
+    "country": "Australia"
    },
    "geometry": {
     "type": "LineString",
@@ -561,7 +518,8 @@
     "operator": "Santos",
     "builder": "",
     "note": "",
-    "schematic": true
+    "schematic": true,
+    "country": "Australia"
    },
    "geometry": {
     "type": "LineString",
@@ -592,6 +550,64 @@
   {
    "type": "Feature",
    "properties": {
+    "id": "m-ui-a-oaonui-pipelines",
+    "name": "Māui A → Oaonui pipelines",
+    "project": "maui",
+    "product": "gas",
+    "length_km": 35,
+    "diameter": "",
+    "operator": "OMV New Zealand",
+    "builder": "",
+    "note": "Separate gas and condensate lines to the Māui Production Station",
+    "schematic": true,
+    "country": "New Zealand"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      173.43,
+      -39.555
+     ],
+     [
+      173.8,
+      -39.4
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "m-ui-b-m-ui-a",
+    "name": "Māui B → Māui A",
+    "project": "maui",
+    "product": "gas",
+    "length_km": "",
+    "diameter": "",
+    "operator": "OMV New Zealand",
+    "builder": "",
+    "note": "",
+    "schematic": true,
+    "country": "New Zealand"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      173.34,
+      -39.66
+     ],
+     [
+      173.43,
+      -39.555
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
     "id": "sn-hvit-pipeline",
     "name": "Snøhvit pipeline",
     "project": "",
@@ -601,7 +617,8 @@
     "operator": "Equinor",
     "builder": "",
     "note": "Subsea Snøhvit field to Melkøya",
-    "schematic": true
+    "schematic": true,
+    "country": "Norway"
    },
    "geometry": {
     "type": "LineString",

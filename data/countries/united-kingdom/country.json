@@ -1,0 +1,11 @@
+{
+ "name": "United Kingdom",
+ "map_name": "United Kingdom",
+ "iso2": "GB",
+ "open_data": [
+  {
+   "label": "North Sea Transition Authority open data",
+   "url": "https://opendata-nstauthority.hub.arcgis.com/"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+id,name,type,status,project,operator,owner,field,country,lat,lon,pos_source,start_year,water_depth_m,capacity,notes,sources,url,imo,mmsi
+tyra,Tyra,platform,producing,,TotalEnergies,,Tyra,Denmark,55.72,4.8,approx,1984,,,"Redeveloped hub, restarted 2024",,,,
+dan,Dan,platform,producing,,TotalEnergies,,Dan,Denmark,55.47,5.13,approx,1972,,,,,,,
+halfdan,Halfdan,platform,producing,,TotalEnergies,,Halfdan,Denmark,55.53,5.0,approx,1999,,,,,,,
+gorm,Gorm,platform,producing,,TotalEnergies,,Gorm,Denmark,55.58,4.76,approx,1981,,,,,,,
+harald,Harald,platform,producing,,TotalEnergies,,Harald,Denmark,56.35,4.27,approx,1997,,,,,,,
+south-arne,South Arne,platform,producing,,INEOS,,South Arne,Denmark,55.85,4.23,approx,1999,,,,,,,
+nini,Nini,platform,producing,,INEOS,,Nini,Denmark,56.68,4.9,approx,2003,,,,,,,
+siri,Siri,platform,decommissioning,,INEOS,,Siri,Denmark,56.48,4.88,approx,1999,,,Verify status,,,,

@@ -1,0 +1,6 @@
+id,name,type,status,project,operator,owner,field,country,lat,lon,pos_source,start_year,water_depth_m,capacity,notes,sources,url,imo,mmsi
+central-azeri,Central Azeri,platform,producing,,bp,,Azeri-Chirag-Gunashli,Azerbaijan,40.15,51.0,approx,2005,,,,,,,
+chirag,Chirag,platform,producing,,bp,,Azeri-Chirag-Gunashli,Azerbaijan,40.22,50.95,approx,1997,,,,,,,
+shah-deniz-alpha,Shah Deniz Alpha,platform,producing,,bp,,Shah Deniz,Azerbaijan,39.95,50.3,approx,2006,,,,,,,
+shah-deniz-bravo,Shah Deniz Bravo,platform,producing,,bp,,Shah Deniz,Azerbaijan,39.97,50.35,approx,2018,,,,,,,
+sangachal-terminal,Sangachal Terminal,terminal,producing,,bp,,,Azerbaijan,40.18,49.47,approx,1997,,,Receives ACG and Shah Deniz oil and gas,,,,

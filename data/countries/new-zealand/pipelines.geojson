@@ -1,0 +1,61 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "m-ui-a-oaonui-pipelines",
+    "name": "Māui A → Oaonui pipelines",
+    "project": "maui",
+    "product": "gas",
+    "length_km": 35,
+    "diameter": "",
+    "operator": "OMV New Zealand",
+    "builder": "",
+    "note": "Separate gas and condensate lines to the Māui Production Station",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      173.43,
+      -39.555
+     ],
+     [
+      173.8,
+      -39.4
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "m-ui-b-m-ui-a",
+    "name": "Māui B → Māui A",
+    "project": "maui",
+    "product": "gas",
+    "length_km": "",
+    "diameter": "",
+    "operator": "OMV New Zealand",
+    "builder": "",
+    "note": "",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      173.34,
+      -39.66
+     ],
+     [
+      173.43,
+      -39.555
+     ]
+    ]
+   }
+  }
+ ]
+}

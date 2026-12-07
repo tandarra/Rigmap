@@ -1,0 +1,41 @@
+# Merges and validates the per-country folders (data/countries/<country>/).
+# Pull requests: validation only — a failing check shows exactly which row is wrong.
+# Pushes to main: rebuilds data/facilities.csv, projects.json, pipelines.geojson, atlas.json and COUNTRIES.md.
+name: Build country data
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/countries/**", "scripts/build_data.py"]
+  pull_request:
+    paths: ["data/countries/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate
+        run: python scripts/build_data.py --check
+      - name: Build and commit
+        if: github.event_name != 'pull_request'
+        run: |
+          python scripts/build_data.py
+          git config user.name "rigmap-bot"
+          git config user.email "rigmap-bot@users.noreply.github.com"
+          git add data/facilities.csv data/projects.json data/pipelines.geojson data/atlas.json COUNTRIES.md data/countries
+          git diff --cached --quiet && exit 0
+          git commit -m "Rebuild country data $(date -u +%Y-%m-%d)"
+          git pull --rebase && git push

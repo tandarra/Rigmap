@@ -1,0 +1,10 @@
+id,name,type,status,project,operator,owner,field,country,lat,lon,pos_source,start_year,water_depth_m,capacity,notes,sources,url,imo,mmsi
+kupe-production-station,Kupe Production Station,gas_plant,producing,,Beach Energy,,,New Zealand,-39.6,174.27,approx,2009,,,,,,,
+kupe-platform,Kupe platform,platform,producing,,Beach Energy,,Kupe,New Zealand,-39.85,174.13,approx,2009,,,,,,,
+m-ui-a,Māui A,platform,producing,maui,OMV New Zealand,,Māui,New Zealand,-39.555,173.43,approx,1979,110,,Gas and condensate first separated on Māui A; production expected to end late 2026,,,,
+m-ui-b,Māui B,platform,producing,maui,OMV New Zealand,,Māui,New Zealand,-39.66,173.34,approx,1993,110,,,,,,
+m-ui-production-station,Māui Production Station,gas_plant,producing,maui,OMV New Zealand,,,New Zealand,-39.4,173.8,approx,1979,,,"Oaonui, Taranaki; two 35 km pipelines from Māui A",,,,
+pohokura-platform,Pohokura platform,platform,producing,,OMV New Zealand,,Pohokura,New Zealand,-38.9,174.07,approx,2006,,,Gas field meeting a large share of NZ demand; OMV 74%,,,,
+raroa,Raroa,fpso,producing,maari,OMV New Zealand,,Maari,New Zealand,-39.975,173.3,approx,2009,100,,,,,,
+tiro-tiro-moana,Tiro Tiro Moana,platform,producing,maari,OMV New Zealand,,Maari,New Zealand,-39.97,173.29,approx,2009,100,,Wellhead platform,,,,
+umuroa-tui-field,Umuroa (Tui field),fpso,decommissioned,,Crown (MBIE),,Tui,New Zealand,-39.6,173.33,approx,2007,,,Tui field decommissioning completed 30 June 2025,https://www.mbie.govt.nz/building-and-energy/energy-and-natural-resources/tui-project/,,,
