@@ -1,16 +1,226 @@
 {
+ "facilities": {
+  "aasta-hansteen": {},
+  "agbami": {},
+  "agogo-fpso": {},
+  "akpo": {},
+  "alexandre-de-gusm-o": {},
+  "almirante-barroso": {},
+  "almirante-tamandar": {},
+  "anchor": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Liebherr_drilling_LB_36_rig_ANCHOR.jpg/1280px-Liebherr_drilling_LB_36_rig_ANCHOR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "PvOberstein",
+   "image_license": "CC0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Liebherr_drilling_LB_36_rig_ANCHOR.jpg"
+  },
+  "angel": {},
+  "angola-lng": {},
+  "aplng-plant": {},
+  "appomattox": {},
+  "arcadia-gpf": {},
+  "arctic-lng-2": {},
+  "argos": {},
+  "atlantis-pq": {},
+  "bacalhau": {},
+  "baleine-fpso": {},
+  "bayu-undan": {},
+  "big-foot": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Chevron%27s_Big_Foot.jpg/1280px-Chevron%27s_Big_Foot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Kailua1313",
+   "image_license": "CC BY-SA 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Chevron%27s_Big_Foot.jpg"
+  },
+  "bonga": {},
+  "buzzard": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/The_Buzzard_Oilrig%2C_NE_of_St_Fergus_-_geograph.org.uk_-_5837144.jpg/1280px-The_Buzzard_Oilrig%2C_NE_of_St_Fergus_-_geograph.org.uk_-_5837144.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Mike Pennington",
+   "image_license": "CC BY-SA 2.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:The_Buzzard_Oilrig,_NE_of_St_Fergus_-_geograph.org.uk_-_5837144.jpg"
+  },
+  "bw-opal": {},
+  "cidade-de-angra-dos-reis": {},
+  "clair-ridge": {},
+  "clov": {},
+  "combabula-gpf": {},
+  "condabri-gpf": {},
+  "coral-sul-flng": {},
+  "culzean": {},
+  "dalia": {},
+  "darwin-lng": {},
+  "deep-sea-no-1": {},
+  "edvard-grieg": {},
+  "egina": {},
+  "ekofisk-complex": {},
+  "energean-power": {},
+  "errea-wittu": {},
+  "eurombah-creek-gpf": {},
+  "fairview-gpf": {},
+  "forties-alpha": {},
+  "gimi-flng": {},
+  "glen-lyon": {},
+  "glng-plant": {},
+  "goliat": {},
+  "goodwyn-a": {},
+  "gorgon-lng-barrow-island": {},
+  "guanabara": {},
+  "gullfaks-a": {},
+  "h-egh-esperanza-wilhelmshaven": {},
+  "hammerfest-lng-melk-ya": {},
+  "hebron": {},
+  "heidrun": {},
+  "hibernia": {},
+  "hilli-episeyo": {},
+  "ichthys-explorer": {},
+  "ichthys-lng-plant": {},
+  "ichthys-venturer": {},
+  "italia-fsru-piombino": {},
+  "jack-st-malo": {},
+  "jangkrik-fpu": {},
+  "johan-castberg": {},
+  "johan-sverdrup-field-centre": {},
+  "john-agyekum-kufuor": {},
+  "john-evans-atta-mills": {},
+  "jordan-cpp": {},
+  "k-rst-gas-plant": {},
+  "kaombo-norte": {},
+  "kaombo-sul": {},
+  "karratha-gas-plant": {},
+  "kenya-cpp": {},
+  "kollsnes-gas-plant": {},
+  "kristin": {},
+  "kupe-platform": {},
+  "kupe-production-station": {},
+  "kwame-nkrumah": {},
+  "l-opold-s-dar-senghor": {},
+  "leviathan-platform": {},
+  "liuhua-11-1-fpso": {},
+  "liza-destiny": {},
+  "liza-unity": {},
+  "longford-gas-plants": {},
+  "lunskoye-a": {},
+  "m-ui-a": {},
+  "m-ui-b": {},
+  "m-ui-production-station": {},
+  "mad-dog-spar": {},
+  "malaysia-lng-bintulu": {},
+  "marechal-duque-de-caxias": {},
+  "mariner-a": {},
+  "mars-tlp": {},
+  "molikpaq-pa-a": {},
+  "montara-venture": {},
+  "mumbai-high": {},
+  "na-kika": {},
+  "ngujima-yin": {},
+  "nigeria-lng-bonny": {},
+  "norne": {},
+  "north-rankin-complex": {},
+  "nyhamna-gas-plant": {},
+  "okha": {},
+  "olympus-tlp": {},
+  "one-guyana": {},
+  "orana-gpf": {},
+  "oseberg-a": {},
+  "p-66": {},
+  "p-67": {},
+  "p-74": {},
+  "p-75": {},
+  "p-76": {},
+  "p-77": {},
+  "p-78": {},
+  "pazflor": {},
+  "penguins-fpso": {},
+  "perdido": {},
+  "peregrino-a": {},
+  "pflng-dua": {},
+  "pflng-satu": {},
+  "pluto-a": {},
+  "pluto-lng": {},
+  "pohokura-platform": {},
+  "port-kembla-fsru-h-egh-galleon": {},
+  "prelude-flng": {},
+  "prigorodnoye-lng-sakhalin-2": {},
+  "prirazlomnaya": {},
+  "prosperity": {},
+  "ptsc-lam-son": {},
+  "pyrenees-venture": {},
+  "qclng-plant": {},
+  "raroa": {},
+  "ras-laffan-lng": {},
+  "reedy-creek-gpf": {},
+  "roma-gpf": {},
+  "rubyjo-cpp": {},
+  "scarborough-fpu": {},
+  "scotia-gpf": {},
+  "searose": {},
+  "sepetiba": {},
+  "sgard-a": {},
+  "skarv": {},
+  "snorre-a": {},
+  "spring-gully-gpf": {},
+  "st-fergus-gas-terminal": {},
+  "stampede": {},
+  "statfjord-a": {},
+  "sullom-voe-terminal": {},
+  "tahiti": {},
+  "talinga-gpf": {},
+  "tangguh-lng": {},
+  "tango-flng": {},
+  "terra-nova": {},
+  "thunder-horse-pdq": {},
+  "tiro-tiro-moana": {},
+  "troll-a": {},
+  "upper-zakum-islands": {},
+  "ursa-tlp": {},
+  "valhall": {},
+  "vito": {},
+  "wallumbilla-gas-hub": {},
+  "west-white-rose": {},
+  "whale": {},
+  "wheatstone-lng": {},
+  "wheatstone-platform": {},
+  "windibri-cpp": {},
+  "woleebee-creek-cpp": {},
+  "yamal-lng": {}
+ },
  "operators": {
+  "ades": {
+   "logo": "https://adesgroup.com/wp-content/uploads/2023/08/cropped-ades-favicon-180x180.png"
+  },
+  "adnoc": {
+   "logo": "https://www.adnocdrilling.ae/favicon.ico"
+  },
   "aro": {
    "logo": "https://www.arodrilling.com/apple-touch-icon.png"
   },
   "borr": {
    "logo": "https://www.borrdrilling.com/favicon.ico"
   },
+  "constellation": {
+   "logo": "https://s3.amazonaws.com/constellation.prod/wp-content/uploads/2025/08/cropped-const-favicon-180x180.png"
+  },
+  "cosl": {
+   "logo": "https://www.cosl.com.cn/favicon.ico"
+  },
+  "dolphin": {
+   "logo": "https://www.dolphindrilling.com/assets/favicon/apple-icon-57x57.png"
+  },
+  "eneos": {
+   "logo": "https://www.eneos.co.jp/app-files/img/symbol/apple-touch-icon.webp"
+  },
+  "jamstec": {
+   "logo": "https://www.jamstec.go.jp/assets/images/apple-touch-icon.png"
+  },
   "noble": {
    "logo": "https://noblecorp.com/wp-content/uploads/2026/04/cropped-site-icon-180x180.png"
   },
   "odfjell": {
    "logo": "https://www.odfjelldrilling.com/wp-content/themes/odfjelldrilling/assets/images/favicons/apple-touch-icon.png"
+  },
+  "pvd": {
+   "logo": "https://www.pvdrilling.com.vn/Data/Sites/1/skins/default/favicon/apple-icon-57x57.png"
+  },
+  "saipem": {
+   "logo": "https://www.saipem.com/themes/custom/saipem_theme/favicon.ico"
   },
   "seadrill": {
    "logo": "https://www.seadrill.com/wp-content/uploads/2024/01/cropped-favico-180x180.png"
@@ -26,27 +236,76 @@
   },
   "valaris": {
    "logo": "https://www.valaris.com/content/prebuilt/img/icons/apple-touch-icon.png"
+  },
+  "vantage": {
+   "logo": "https://eldoradodrilling.com/wp-content/themes/eldorado-drilling/assets/img/apple-touch-icon.png"
+  },
+  "velesto": {
+   "logo": "https://velesto.com/clients/asset_06BCF24A-3658-437A-AC25-8E9DF29B0D49/contentMS/img/favicon.ico"
   }
  },
  "rigs": {
+  "admarine-11": {},
+  "admarine-511": {},
   "adriatic-i": {
    "spec_url": "https://www.shelfdrilling.com/rig/adriatic-i/"
   },
+  "al-ghallan": {},
+  "al-hail": {},
+  "al-jurf": {},
+  "al-saadiyat": {},
+  "al-sila": {},
   "alpha-star": {},
   "amaralina-star": {},
+  "aquamarine-driller": {},
   "arabia-i": {},
   "arabia-ii": {},
   "arabia-iii": {},
+  "arcticheskaya": {},
+  "arzanah": {},
   "atlantic-star": {},
   "bestla": {},
+  "blackford-dolphin": {
+   "image": "https://upload.wikimedia.org/wikipedia/commons/1/1e/The_%27Blackford_Dolphin%27%2C_Belfast_-_Geograph-3799792-by-Rossographer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "image_credit": "Rossographer",
+   "image_license": "CC BY-SA 2.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:The_%27Blackford_Dolphin%27,_Belfast_-_Geograph-3799792-by-Rossographer.jpg"
+  },
+  "blue-whale-1": {},
+  "blue-whale-2": {},
   "bob-keller": {},
+  "borgland-dolphin": {
+   "image": "https://d3ef3ba97x8frz.cloudfront.net/Images/Borgland/_1200x630_crop_center-center_none/borgland-Rig-pic_gmz-39_2025-01-22-141033_irjb.jpg",
+   "image_credit": "Dolphin Drilling",
+   "image_page": "https://www.dolphindrilling.com/our-fleet/borgland-dolphin",
+   "spec_url": "https://www.dolphindrilling.com/our-fleet/borgland-dolphin"
+  },
   "brava-star": {},
+  "butini": {},
   "c-e-thornton": {
    "spec_url": "https://www.shelfdrilling.com/rig/c-e-thornton/"
   },
+  "chikyu": {},
   "compact-driller": {
    "spec_url": "https://www.shelfdrilling.com/rig/compact-driller/"
   },
+  "coslconfidence": {},
+  "coslcraft": {},
+  "coslgift": {},
+  "coslhunter": {},
+  "coslinnovator": {},
+  "coslpioneer": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Drilling_rig_COSLPioneer_in_Las_Palmas.jpg/1280px-Drilling_rig_COSLPioneer_in_Las_Palmas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "JUAN RAMON RODRIGUEZ SOSA",
+   "image_license": "CC BY-SA 2.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Drilling_rig_COSLPioneer_in_Las_Palmas.jpg"
+  },
+  "coslpromoter": {},
+  "coslprospector": {},
+  "coslseeker": {},
+  "dalma": {},
+  "dana": {},
+  "das": {},
   "deepsea-aberdeen": {
    "image": "https://www.odfjelldrilling.com/wp-content/uploads/2022/03/deepsea-aberdeen-3-scaled.jpg",
    "image_credit": "Odfjell Drilling",
@@ -60,9 +319,9 @@
    "spec_url": "https://www.odfjelldrilling.com/rig/deepsea-atlantic/"
   },
   "deepsea-bergen": {
-   "image": "https://www.odfjelldrilling.com/wp-content/uploads/2022/03/bollstaklokken-22-1024x767.jpg",
-   "image_credit": "Odfjell Drilling",
-   "image_page": "https://www.odfjelldrilling.com/rig/deepsea-bollsta/",
+   "spec_url": "https://www.odfjelldrilling.com/rig/deepsea-bollsta/"
+  },
+  "deepsea-bollsta": {
    "spec_url": "https://www.odfjelldrilling.com/rig/deepsea-bollsta/"
   },
   "deepsea-mira": {
@@ -105,6 +364,8 @@
   "deepwater-titan": {},
   "dhirubhai-deepwater-kg1": {},
   "dhirubhai-deepwater-kg2": {},
+  "emerald-driller": {},
+  "energy-emerger": {},
   "f-g-mcclintock": {
    "spec_url": "https://www.shelfdrilling.com/rig/f-g-mcclintock/"
   },
@@ -113,11 +374,13 @@
   "galar": {},
   "gerd": {},
   "gersemi": {},
+  "ghasha": {},
   "gilbert-rowe": {},
   "gold-star": {},
   "grid": {},
   "groa": {},
   "gunnlod": {},
+  "hakuryu-14": {},
   "hank-boswell": {},
   "harvey-h-ward": {
    "spec_url": "https://www.shelfdrilling.com/rig/harvey-h-ward/"
@@ -141,11 +404,18 @@
    "spec_url": "https://www.shelfdrilling.com/rig/high-island-v/"
   },
   "hild": {},
+  "hysy-941": {},
+  "hysy-942": {},
+  "hysy-943": {},
+  "hysy-944": {},
+  "hysy-981": {},
+  "hysy-982": {},
   "idun": {},
   "j-p-bussell": {},
   "j-t-angel": {
    "spec_url": "https://www.shelfdrilling.com/rig/j-t-angel/"
   },
+  "jarnain": {},
   "joro": {},
   "key-manhattan": {
    "spec_url": "https://www.shelfdrilling.com/rig/key-manhattan/"
@@ -161,7 +431,15 @@
   "main-pass-iv": {
    "spec_url": "https://www.shelfdrilling.com/rig/main-pass-iv/"
   },
+  "marawah": {},
   "mist": {},
+  "mubarraz": {},
+  "naga-2": {},
+  "naga-3": {},
+  "naga-4": {},
+  "naga-5": {},
+  "naga-6": {},
+  "naga-8": {},
   "natt": {},
   "njord": {},
   "noble-blackhawk": {
@@ -304,11 +582,16 @@
    "image_credit": "Noble Corporation",
    "image_page": "https://noblecorp.com/rig/noble-voyager/"
   },
+  "norbe-ix": {},
+  "norbe-vi": {},
+  "norbe-viii": {},
   "norve": {},
   "ocean-rig-apollo": {},
   "ocean-rig-athena": {},
   "ocean-rig-mylos": {},
   "odin": {},
+  "odn-i": {},
+  "odn-ii": {},
   "parameswara": {
    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Rig_Parameswara_-_panoramio.jpg/1280px-Rig_Parameswara_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "image_credit": "---=XEON=---",
@@ -316,8 +599,32 @@
    "image_page": "https://commons.wikimedia.org/wiki/File:Rig_Parameswara_-_panoramio.jpg",
    "spec_url": "https://www.shelfdrilling.com/rig/parameswara/"
   },
+  "paul-b-loyd-jr": {
+   "image": "https://d3ef3ba97x8frz.cloudfront.net/Images/PBLJ/_1200x630_crop_center-center_none/963.jpg",
+   "image_credit": "Dolphin Drilling",
+   "image_page": "https://www.dolphindrilling.com/our-fleet/paul-b-loyd-jr",
+   "spec_url": "https://www.dolphindrilling.com/our-fleet/paul-b-loyd-jr"
+  },
+  "perro-negro-7": {},
+  "perro-negro-8": {},
   "petrobras-10000": {},
+  "platinum-explorer": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Drillship_Platinum_Explorer_in_Brunei_Bay%2C_April_2025_05.jpg/1280px-Drillship_Platinum_Explorer_in_Brunei_Bay%2C_April_2025_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Calistemon",
+   "image_license": "CC BY-SA 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Drillship_Platinum_Explorer_in_Brunei_Bay,_April_2025_05.jpg"
+  },
+  "polyarnaya-zvezda": {},
+  "prirazlomnaya": {},
   "prospector-1": {},
+  "pv-drilling-i": {},
+  "pv-drilling-ii": {},
+  "pv-drilling-iii": {},
+  "pv-drilling-ix": {},
+  "pv-drilling-vi": {},
+  "pv-drilling-x": {},
+  "qarnain": {},
+  "ramhan": {},
   "ran": {},
   "rig-141": {
    "spec_url": "https://www.shelfdrilling.com/rig/rig-141/"
@@ -326,10 +633,33 @@
    "spec_url": "https://www.shelfdrilling.com/rig/ron-tappmeyer/"
   },
   "saga": {},
+  "sagar-bhushan": {},
+  "sagar-gaurav": {},
+  "sagar-kiran": {},
+  "sagar-shakti": {},
+  "sagar-uday": {},
+  "saipem-10000": {},
+  "saipem-12000": {
+   "image": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Saipem12000.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "image_credit": "John A. Konrad V",
+   "image_license": "CC BY-SA 3.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Saipem12000.jpg"
+  },
+  "salamah": {},
+  "santorini": {},
+  "sapphire-driller": {},
   "sar-201": {},
   "sar-202": {},
+  "scarabeo-8": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/8768737_Scarabeo_8_oil_rig_%282%29.jpg/1280px-8768737_Scarabeo_8_oil_rig_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Marius Vassnes",
+   "image_license": "CC BY-SA 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:8768737_Scarabeo_8_oil_rig_(2).jpg"
+  },
+  "scarabeo-9": {},
   "scooter-yeargain": {},
   "sevan-louisiana": {},
+  "severnoe-siyanie": {},
   "shelf-drilling-achiever": {
    "spec_url": "https://www.shelfdrilling.com/rig/shelf-drilling-achiever/"
   },
@@ -365,9 +695,11 @@
    "spec_url": "https://www.shelfdrilling.com/rig/shelf-drilling-winner/"
   },
   "sif": {},
+  "sir-bu-nair": {},
   "skald": {},
   "sonangol-libongos": {},
   "sonangol-quenguela": {},
+  "ssv-victoria": {},
   "stena-carron": {
    "spec_url": "https://www.stena-drilling.com/fleet/stena-carron/"
   },
@@ -389,6 +721,8 @@
   "stena-spey": {},
   "thor": {},
   "thunder-horse": {},
+  "tidal-action": {},
+  "topaz-driller": {},
   "transocean-barents": {
    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Transocean_Barents.jpg/1280px-Transocean_Barents.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "image_credit": "Fiver, der Hellseher",
@@ -470,7 +804,9 @@
   "west-polaris": {},
   "west-saturn": {},
   "west-tellus": {},
-  "west-vela": {}
+  "west-vela": {},
+  "yas": {},
+  "zirku": {}
  },
- "updated": "2026-12-06T23:44:25Z"
+ "updated": "2026-12-07T01:18:07Z"
 }
