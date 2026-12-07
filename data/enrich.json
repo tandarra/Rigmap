@@ -15,7 +15,12 @@
   "alexandre-de-gusm-o": {},
   "almirante-barroso": {},
   "almirante-tamandar": {},
-  "anchor": {},
+  "anchor": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Liebherr_drilling_LB_36_rig_ANCHOR.jpg/1280px-Liebherr_drilling_LB_36_rig_ANCHOR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "PvOberstein",
+   "image_license": "CC0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Liebherr_drilling_LB_36_rig_ANCHOR.jpg"
+  },
   "angel": {},
   "angola-lng": {},
   "aplng-plant": {},
@@ -288,7 +293,13 @@
   "siri": {},
   "skarv": {},
   "snapper": {},
-  "snorre-a": {},
+  "snorre-a": {
+   "image": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Norsk_oljeproduksjon_pr_aar_pr_felt.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "image_credit": "Roarjo at Norwegian Nynorsk Wikipedia",
+   "image_license": "CC BY-SA 3.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Norsk_oljeproduksjon_pr_aar_pr_felt.png",
+   "wiki": "https://en.wikipedia.org/wiki/Snorre_oil_field"
+  },
   "south-arne": {},
   "spring-gully-gpf": {},
   "st-fergus-gas-terminal": {},
@@ -994,5 +1005,5 @@
   "yas": {},
   "zirku": {}
  },
- "updated": "2026-12-07T01:49:39Z"
+ "updated": "2026-12-07T14:25:05Z"
 }
