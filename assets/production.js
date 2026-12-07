@@ -1,0 +1,306 @@
+/* RigMap — production, LNG & pipeline map */
+(() => {
+  "use strict";
+  const EMBED = window.RIGMAP_EMBED || null;
+
+  const TYPES = {
+    fpso: ["FPSO", "floating"], fso: ["FSO", "floating"], flng: ["FLNG", "floating"], fsru: ["FSRU", "floating"],
+    cpf: ["Production semi / CPF", "floating"], semi: ["Production semi", "floating"], tlp: ["TLP", "floating"], spar: ["Spar", "floating"],
+    platform: ["Fixed platform", "fixed"], lng_plant: ["LNG plant", "onshore"], gas_plant: ["Gas plant", "onshore"],
+    cpp: ["Compressor / CPP", "onshore"], terminal: ["Terminal", "onshore"], hub: ["Gas hub", "onshore"],
+  };
+  const STATUS = {
+    producing: { label: "Producing / operating", hex: "#22c55e" }, construction: { label: "Construction / start-up", hex: "#38bdf8" },
+    unknown: { label: "Unverified", hex: "#a78bfa" }, decommissioned: { label: "Decommissioned", hex: "#94a3b8" },
+  };
+  const PRODUCT = { gas: "#f59e0b", condensate: "#f472b6", oil: "#a3e635" };
+
+  const G = {
+    ship: (f, s) => `<path d="M3 17h26l-3 7H6z" fill="${f}" stroke="${s}" stroke-width="1.6"/><rect x="8" y="11" width="14" height="6" fill="${f}" stroke="${s}" stroke-width="1.3"/><path d="M24 17V8" stroke="${s}" stroke-width="2"/>`,
+    lngship: (f, s) => `<path d="M3 18h26l-3 6H6z" fill="${f}" stroke="${s}" stroke-width="1.6"/><circle cx="10" cy="15" r="3.4" fill="${f}" stroke="${s}" stroke-width="1.3"/><circle cx="17" cy="15" r="3.4" fill="${f}" stroke="${s}" stroke-width="1.3"/><circle cx="24" cy="15" r="3.4" fill="${f}" stroke="${s}" stroke-width="1.3"/>`,
+    semi: (f, s) => `<rect x="5" y="8" width="22" height="7" rx="1" fill="${f}" stroke="${s}" stroke-width="1.6"/><path d="M8 15v7M24 15v7" stroke="${s}" stroke-width="2.4"/><rect x="4" y="21" width="24" height="4" rx="2" fill="${f}" stroke="${s}" stroke-width="1.6"/>`,
+    spar: (f, s) => `<rect x="8" y="6" width="16" height="7" fill="${f}" stroke="${s}" stroke-width="1.6"/><rect x="12" y="13" width="8" height="14" rx="3" fill="${f}" stroke="${s}" stroke-width="1.6"/>`,
+    platform: (f, s) => `<rect x="5" y="7" width="22" height="8" fill="${f}" stroke="${s}" stroke-width="1.6"/><path d="M8 15l-2 12M24 15l2 12M14 15v12M18 15v12" stroke="${s}" stroke-width="1.8"/>`,
+    plant: (f, s) => `<rect x="3" y="14" width="26" height="12" rx="1" fill="${f}" stroke="${s}" stroke-width="1.6"/><circle cx="10" cy="11" r="5" fill="${f}" stroke="${s}" stroke-width="1.5"/><circle cx="22" cy="11" r="5" fill="${f}" stroke="${s}" stroke-width="1.5"/>`,
+    cpp: (f, s) => `<rect x="5" y="9" width="22" height="16" rx="2" fill="${f}" stroke="${s}" stroke-width="1.6"/><circle cx="16" cy="17" r="4.5" fill="none" stroke="${s}" stroke-width="1.8"/><path d="M16 12.5v9M11.5 17h9" stroke="${s}" stroke-width="1.2"/>`,
+    hub: (f, s) => `<path d="M16 4l12 12-12 12L4 16z" fill="${f}" stroke="${s}" stroke-width="1.8"/>`,
+  };
+  const SHAPE = { fpso: "ship", fso: "ship", flng: "lngship", fsru: "lngship", cpf: "semi", semi: "semi", tlp: "semi", spar: "spar",
+    platform: "platform", lng_plant: "plant", gas_plant: "plant", terminal: "plant", cpp: "cpp", hub: "hub" };
+  const glyph = (type, fill, stroke = "#0b1220", size = 28) => `<svg viewBox="0 0 32 32" width="${size}" height="${size}" aria-hidden="true">${G[SHAPE[type] || "platform"](fill, stroke)}</svg>`;
+
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const getJSON = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const ago = (ts) => { const d = (Date.now() - Date.parse(ts)) / 36e5; return !isFinite(d) ? "" : d < 1 ? `${Math.max(1, Math.round(d * 60))} min ago` : d < 48 ? `${Math.round(d)} h ago` : `${Math.round(d / 24)} days ago`; };
+  const loadCSV = (url) => new Promise((res, rej) => Papa.parse(url, { download: true, header: true, skipEmptyLines: true, complete: (r) => res(r.data), error: rej }));
+
+  let FAC = [], PROJ = {}, PIPES = null, AIS = {}, OFF = {}, ENR = { facilities: {} }, WELLS = null;
+  const F = { types: new Set(Object.keys(TYPES)), status: new Set(Object.keys(STATUS)), country: "", project: "", q: "",
+    layers: new Set(["facilities", "pipelines"]) };
+  const markers = {};
+
+  // ---------- map ----------
+  const map = L.map("map", { worldCopyJump: true, zoomControl: false, minZoom: 2, maxZoom: 18, preferCanvas: true }).setView([0, 125], 3);
+  L.control.zoom({ position: "topright" }).addTo(map);
+  if (EMBED && EMBED.land) {
+    L.geoJSON(EMBED.land, { interactive: false, style: { stroke: false, fillColor: "#1a2742", fillOpacity: 1 } }).addTo(map);
+    map.attributionControl.addAttribution("Land: Natural Earth");
+  } else {
+    const base = {
+      "Dark": L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>' }),
+      "Satellite": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Esri, Maxar, Earthstar" }),
+      "Ocean": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 13, attribution: "Esri, GEBCO, NOAA" }),
+    };
+    base.Dark.addTo(map);
+    L.control.layers(base, { "Sea marks": L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "OpenSeaMap" }) }, { position: "topright" }).addTo(map);
+  }
+  const cluster = L.markerClusterGroup({ maxClusterRadius: 30, showCoverageOnHover: false, disableClusteringAtZoom: 8 });
+  const pipeLayer = L.layerGroup(), wellLayer = L.layerGroup();
+  map.addLayer(cluster); map.addLayer(pipeLayer);
+
+  // ---------- data ----------
+  const src = EMBED ? Promise.resolve([EMBED.facilities, EMBED.projects, EMBED.pipelines, EMBED.ais, EMBED.offloading, EMBED.enrich])
+    : Promise.all([loadCSV("data/facilities.csv?" + Date.now()), getJSON("data/projects.json"), getJSON("data/pipelines.geojson"),
+                   getJSON("data/ais.json"), getJSON("data/offloading.json"), getJSON("data/enrich.json")]);
+  src.then(([fac, proj, pipes, ais, off, enr]) => {
+    (proj || []).forEach((p) => (PROJ[p.id] = p));
+    PIPES = pipes || { features: [] }; AIS = (ais && ais.positions) || {}; OFF = off || {};
+    ENR = { facilities: {}, ...(enr || {}) };
+    FAC = fac.map((r) => {
+      const live = AIS[r.id];
+      const lat = live ? live.lat : parseFloat(r.lat), lon = live ? live.lon : parseFloat(r.lon);
+      const e = (ENR.facilities || {})[r.id] || {};
+      return { ...r, live, lat: isFinite(lat) ? lat : null, lon: isFinite(lon) ? lon : null, image: e.image || "", image_credit: e.image_credit || "",
+        image_license: e.image_license || "", image_page: e.image_page || "", tankers: (OFF[r.id] || {}).current || [],
+        search: [r.name, r.operator, r.owner, r.field, r.country, PROJ[r.project]?.name, TYPES[r.type]?.[0], r.notes].join(" ").toLowerCase() };
+    });
+    buildFilters(); buildLegend(); buildSources(); render(); drawPipes();
+    const m = location.hash.match(/(fac|project)=([\w-]+)/);
+    if (m) m[1] === "fac" ? openFac(m[2], true) : selectProject(m[2]);
+  });
+
+  const visible = (r) => F.layers.has("facilities") && F.types.has(r.type) && F.status.has(r.status || "unknown") &&
+    (!F.country || r.country === F.country) && (!F.project || r.project === F.project) && (!F.q || F.q.split(/\s+/).every((t) => r.search.includes(t)));
+
+  // ---------- filters ----------
+  function chip(label, pressed, html, onClick, count) {
+    const b = document.createElement("button");
+    b.className = "chip"; b.setAttribute("aria-pressed", pressed);
+    b.innerHTML = `${html}${esc(label)}${count != null ? ` <small>${count}</small>` : ""}`;
+    b.onclick = () => { onClick(); b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); render(); };
+    return b;
+  }
+  const toggle = (set, k) => (set.has(k) ? set.delete(k) : set.add(k));
+  function buildFilters() {
+    const fl = $("#f-layer");
+    [["facilities", "Facilities", FAC.length], ["pipelines", "Pipelines", PIPES.features.length], ["wells", "QLD CSG wells", null]].forEach(([k, l, n]) => {
+      const b = chip(l, F.layers.has(k), `<span class="dot" style="background:${k === "pipelines" ? PRODUCT.gas : k === "wells" ? "#fde68a" : "var(--accent)"}"></span>`,
+        () => { toggle(F.layers, k); if (k === "pipelines") drawPipes(); if (k === "wells") toggleWells(); }, n);
+      fl.append(b);
+    });
+    Object.entries(TYPES).forEach(([k, [label]]) => {
+      const n = FAC.filter((r) => r.type === k).length;
+      if (n) $("#f-type").append(chip(label, true, glyph(k, "#cfe3f5", "#0b1220", 16), () => toggle(F.types, k), n));
+    });
+    Object.entries(STATUS).forEach(([k, s]) => {
+      const n = FAC.filter((r) => (r.status || "unknown") === k).length;
+      if (n) $("#f-status").append(chip(s.label, true, `<span class="dot" style="background:${s.hex}"></span>`, () => toggle(F.status, k), n));
+    });
+    const counts = {}; FAC.forEach((r) => (counts[r.country] = (counts[r.country] || 0) + 1));
+    const fc = $("#f-country");
+    fc.innerHTML = `<option value="">All countries (${FAC.length})</option>` + Object.keys(counts).sort().map((c) => `<option value="${esc(c)}">${esc(c)} (${counts[c]})</option>`).join("");
+    fc.onchange = () => { F.country = fc.value; render(); fit(); };
+    const fp = $("#f-project");
+    fp.innerHTML = `<option value="">All projects</option>` + Object.values(PROJ).map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("");
+    fp.onchange = () => selectProject(fp.value);
+    $("#q").addEventListener("input", (e) => { F.q = e.target.value.trim().toLowerCase(); render(); });
+    $("#toggle-panel").onclick = () => $("#panel").classList.toggle("open");
+    $("#reset").onclick = () => {
+      F.types = new Set(Object.keys(TYPES)); F.status = new Set(Object.keys(STATUS)); F.country = ""; F.project = ""; F.q = "";
+      fc.value = ""; fp.value = ""; $("#q").value = "";
+      document.querySelectorAll("#f-type .chip,#f-status .chip").forEach((b) => b.setAttribute("aria-pressed", "true"));
+      render(); drawPipes(); map.setView([0, 125], 3); closeDetail();
+    };
+  }
+  function buildLegend() {
+    $("#legend").innerHTML = Object.values(STATUS).map((s) => `<span><i style="background:${s.hex}"></i>${s.label}</span>`).join("") +
+      Object.entries(PRODUCT).map(([k, c]) => `<span><i style="background:${c};border-radius:2px;height:3px;width:14px"></i>${k} pipeline</span>`).join("");
+  }
+  function buildSources() {
+    $("#sources").innerHTML = `<b>About this data:</b> facility positions are approximate (field or site location) unless marked LIVE AIS; pipeline routes are schematic.
+      Project figures cite their sources on each project card. Tanker activity is inferred from AIS (see each facility). Weather: Open-Meteo.
+      Not affiliated with any operator. <a href="https://github.com/tandarra/rigmap" target="_blank" rel="noopener">Source &amp; data</a>`;
+  }
+
+  // ---------- render ----------
+  function render() {
+    const vis = FAC.filter(visible);
+    cluster.clearLayers();
+    cluster.addLayers(vis.filter((r) => r.lat != null).map((r) => {
+      if (!markers[r.id]) {
+        const st = STATUS[r.status] || STATUS.unknown, col = PROJ[r.project]?.color || "#0b1220";
+        markers[r.id] = L.marker([r.lat, r.lon], { title: r.name, riseOnHover: true, icon: L.divIcon({ className: "", iconSize: [28, 28], iconAnchor: [14, 14],
+          html: `<div class="rig-marker${r.live ? " live" : ""}${r.tankers.length ? " busy" : ""}">${glyph(r.type, st.hex, col, 28)}</div>` }) })
+          .bindTooltip(`<b>${esc(r.name)}</b><br><span style="color:#8a9ab5">${esc(TYPES[r.type]?.[0])} · ${esc(r.operator)}${r.tankers.length ? " · 🚢 tanker alongside" : ""}</span>`, { className: "rig-tip", direction: "top", offset: [0, -10] })
+          .on("click", () => openFac(r.id));
+      }
+      return markers[r.id];
+    }));
+    const km = PIPES.features.filter(pipeVisible).reduce((s, p) => s + (+p.properties.length_km || 0), 0);
+    $("#stats").innerHTML = `<div class="stat"><b>${vis.length}</b><span>facilities</span></div>
+      <div class="stat"><b>${Math.round(km).toLocaleString()}</b><span>km pipeline</span></div>
+      <div class="stat"><b>${FAC.filter((r) => r.tankers.length).length}</b><span>tanker visits now</span></div>`;
+    $("#count-badge").textContent = vis.length;
+    $("#list-count").textContent = `(${vis.length})`;
+    $("#list").innerHTML = vis.sort((a, b) => a.name.localeCompare(b.name)).map((r) => {
+      const st = STATUS[r.status] || STATUS.unknown;
+      return `<li data-id="${r.id}"><span class="glyph">${glyph(r.type, st.hex, PROJ[r.project]?.color, 24)}</span>
+        <span class="ln"><b>${esc(r.name)}</b><span>${esc(TYPES[r.type]?.[0])} · ${esc(r.operator)} · ${esc(r.country)}</span></span>
+        ${r.tankers.length ? '<span class="rate">🚢</span>' : ""}</li>`;
+    }).join("");
+  }
+  $("#list").addEventListener("click", (e) => { const li = e.target.closest("li"); if (li) { openFac(li.dataset.id, true); $("#panel").classList.remove("open"); } });
+
+  const pipeVisible = (p) => F.layers.has("pipelines") && (!F.project || p.properties.project === F.project);
+  function drawPipes() {
+    pipeLayer.clearLayers();
+    PIPES.features.filter(pipeVisible).forEach((p) => {
+      const pr = p.properties;
+      L.geoJSON(p, { style: { color: PRODUCT[pr.product] || "#f59e0b", weight: F.project ? 4 : 2.5, opacity: 0.9, dashArray: pr.schematic ? "6 5" : null } })
+        .bindTooltip(`<b>${esc(pr.name)}</b><br><span style="color:#8a9ab5">${pr.length_km ? pr.length_km + " km" : ""}${pr.diameter ? " · " + esc(pr.diameter) : ""} · ${esc(pr.product)} · schematic route</span>`, { className: "rig-tip", sticky: true })
+        .on("click", () => openPipe(pr)).addTo(pipeLayer);
+    });
+  }
+
+  async function toggleWells() {
+    wellLayer.clearLayers();
+    if (!F.layers.has("wells")) { map.removeLayer(wellLayer); return; }
+    if (!WELLS) WELLS = EMBED ? EMBED.wells : await getJSON("data/wells_qld.json");
+    if (!WELLS || !WELLS.wells) { alertBox("Queensland CSG well data hasn't been downloaded yet — it is fetched by the repo's “Queensland CSG wells” GitHub Action."); return; }
+    const r = L.canvas({ padding: 0.5 });
+    WELLS.wells.forEach(([lat, lon, name, status, company, date]) => L.circleMarker([lat, lon], { renderer: r, radius: 2, weight: 0, fillColor: "#fde68a", fillOpacity: 0.75 })
+      .bindPopup(`<b>${esc(name)}</b><br>${esc(status)}${company ? " · " + esc(company) : ""}${date ? "<br>" + esc(date) : ""}<br><a href="${WELLS.source_url}" target="_blank" rel="noopener">Source: ${esc(WELLS.source)}</a>`).addTo(wellLayer));
+    map.addLayer(wellLayer);
+    if (map.getZoom() < 6) map.flyTo([-26.3, 149.6], 7);
+  }
+  function alertBox(msg) { $("#detail").innerHTML = `<div class="dbody"><button class="close" aria-label="Close">×</button><p class="note warn">${esc(msg)}</p></div>`; $("#detail").classList.add("open"); $("#detail .close").onclick = closeDetail; }
+
+  function fit() {
+    const pts = FAC.filter(visible).filter((r) => r.lat != null).map((r) => [r.lat, r.lon]);
+    if (F.project) PIPES.features.filter(pipeVisible).forEach((p) => p.geometry.coordinates.forEach(([lo, la]) => pts.push([la, lo])));
+    const wide = innerWidth > 820;
+    if ((F.country || F.project) && pts.length) map.fitBounds(pts, { paddingTopLeft: [40, 40], paddingBottomRight: [wide && F.project ? 470 : 40, wide ? 40 : Math.round(innerHeight * 0.5)], maxZoom: 9 });
+  }
+
+  // ---------- detail ----------
+  const link = (href, icon, title, sub) => href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${icon}<span>${esc(title)}<small>${esc(sub)}</small></span></a>` : "";
+  function verifyLinks(lat, lon, name, floating, mmsi, imo) {
+    const q = encodeURIComponent(name);
+    return `<div class="links">
+      ${floating ? link(mmsi ? `https://www.marinetraffic.com/en/ais/details/ships/mmsi:${mmsi}` : `https://www.marinetraffic.com/en/ais/index/search/all/keyword:${q}`, "🛰️", "MarineTraffic", mmsi ? "MMSI " + mmsi : "AIS search") : ""}
+      ${floating ? link(imo ? `https://www.vesselfinder.com/vessels/details/${imo}` : `https://www.vesselfinder.com/vessels?name=${q}`, "🧭", "VesselFinder", imo ? "IMO " + imo : "AIS search") : ""}
+      ${lat != null ? link(`https://www.google.com/maps/@${lat},${lon},13z/data=!3m1!1e3`, "🗺️", "Satellite view", "check the position") : ""}
+      ${link(`https://en.wikipedia.org/w/index.php?search=${q}`, "📚", "Wikipedia", "search")}
+    </div>`;
+  }
+  function tankerHTML(r) {
+    const o = OFF[r.id];
+    if (!["fpso", "fso", "flng", "fsru", "lng_plant", "terminal"].includes(r.type)) return "";
+    if (!o) return `<h4 class="sec">Tanker activity</h4><p class="muted small">No AIS observations yet. Tanker detection runs where the map has AIS coverage (Norwegian waters via BarentsWatch, plus any provider you add). Check live traffic on MarineTraffic or VesselFinder below.</p>`;
+    const row = (c, past) => {
+      const mt = `https://www.marinetraffic.com/en/ais/details/ships/mmsi:${c.mmsi}`, vf = c.imo ? `https://www.vesselfinder.com/vessels/details/${c.imo}` : `https://www.vesselfinder.com/vessels?name=${encodeURIComponent(c.name || "")}`;
+      return `<div class="tanker"><b>${esc(c.name || "MMSI " + c.mmsi)}</b> <span class="tag">${esc(past ? "departed " + ago(c.ended) : c.status)}</span>
+        <div class="small muted">MMSI ${esc(c.mmsi)}${c.imo ? " · IMO " + esc(c.imo) : ""} · ${c.distance_km} km away · draught ${c.first_draught ?? "?"} → ${c.last_draught ?? "?"} m${c.draught_change_m != null ? ` (${c.draught_change_m > 0 ? "+" : ""}${c.draught_change_m})` : ""}${c.destination ? " · dest " + esc(c.destination) : ""}
+        · first seen ${ago(c.first_seen)} · facility position ${esc(c.facility_position)}</div>
+        <div class="small">Verify: <a href="${mt}" target="_blank" rel="noopener">MarineTraffic</a> · <a href="${vf}" target="_blank" rel="noopener">VesselFinder</a> · source ${esc(c.source)}</div></div>`;
+    };
+    return `<h4 class="sec">Tanker activity <span class="muted small">checked ${ago(o.checked)}</span></h4>
+      ${o.current.length ? o.current.map((c) => row(c, false)).join("") : `<p class="muted small">No tanker alongside at the last check.</p>`}
+      ${o.history.length ? `<details><summary class="small">Recent visits (${o.history.length})</summary>${o.history.map((c) => row(c, true)).join("")}</details>` : ""}
+      <p class="muted small">Inferred from AIS: a tanker/LNG carrier stopped within 2 km (8 km if our facility position is approximate). Loading vs discharging is from reported draught change — crew-entered, so treat as a hint.</p>`;
+  }
+  function projectCard(p, compact) {
+    if (!p) return "";
+    const comps = FAC.filter((r) => r.project === p.id), pipes = PIPES.features.filter((x) => x.properties.project === p.id);
+    return `<div class="proj">
+      <h4 class="sec" style="border-left:4px solid ${p.color};padding-left:8px">${esc(p.name)}</h4>
+      <div class="facts">
+        <div class="fact full"><span>Partners</span><b>${esc(p.partners || "—")}</b></div>
+        <div class="fact full"><span>Capex</span><b class="mono">${esc(p.capex || "—")}</b></div>
+        <div class="fact"><span>FID</span><b>${esc(p.fid || "—")}</b></div>
+        <div class="fact"><span>Construction start</span><b>${esc(p.construction_start || "—")}</b></div>
+        <div class="fact"><span>First production</span><b>${esc(p.first_production || "—")}</b></div>
+        <div class="fact"><span>First export</span><b>${esc(p.first_export || "—")}</b></div>
+        ${p.capacity ? `<div class="fact full"><span>Capacity</span><b>${esc(p.capacity)}</b></div>` : ""}
+      </div>
+      ${p.epc && p.epc.length ? `<h4 class="sec">Who built it</h4><ul class="epc">${p.epc.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
+      ${compact ? "" : `<p class="small">${esc(p.description)}</p>`}
+      <h4 class="sec">How it connects</h4>
+      <ul class="comp">${comps.map((r) => `<li data-fac="${r.id}">${glyph(r.type, (STATUS[r.status] || STATUS.unknown).hex, p.color, 18)} ${esc(r.name)} <span class="muted">· ${esc(TYPES[r.type]?.[0])}</span></li>`).join("")}
+        ${pipes.map((x) => `<li>${`<i class="pipe" style="background:${PRODUCT[x.properties.product]}"></i>`} ${esc(x.properties.name)} <span class="muted">· ${x.properties.length_km ? x.properties.length_km + " km" : "pipeline"}</span></li>`).join("")}</ul>
+      <div class="links">${(p.links || []).map((l) => link(l.url, "🔗", l.label, new URL(l.url).hostname.replace("www.", ""))).join("")}</div>
+      ${p.sources && p.sources.length ? `<details><summary class="small">Sources for these figures (${p.sources.length})</summary><ul class="srcs">${p.sources.map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace("www.", ""))}${esc(new URL(u).pathname.slice(0, 50))}</a></li>`).join("")}</ul></details>` : ""}
+    </div>`;
+  }
+  function showDetail(html) {
+    const d = $("#detail");
+    d.innerHTML = html; d.classList.add("open"); d.setAttribute("aria-hidden", "false");
+    d.querySelectorAll(".close").forEach((b) => (b.onclick = closeDetail));
+    d.querySelectorAll("[data-fac]").forEach((li) => (li.onclick = () => openFac(li.dataset.fac, true)));
+    d.scrollTop = 0;
+  }
+  function closeDetail() { $("#detail").classList.remove("open"); history.replaceState(null, "", location.pathname); }
+
+  function openFac(id, fly) {
+    const r = FAC.find((x) => x.id === id); if (!r) return;
+    history.replaceState(null, "", "#fac=" + id);
+    const st = STATUS[r.status] || STATUS.unknown, p = PROJ[r.project], floating = TYPES[r.type]?.[1] === "floating";
+    const offshore = TYPES[r.type]?.[1] !== "onshore";
+    const pos = r.live ? `<span class="badge live">LIVE AIS</span><span>${esc(r.live.source)} · ${ago(r.live.ts)} · ${r.live.lat.toFixed(3)}, ${r.live.lon.toFixed(3)}</span>`
+      : `<span class="badge">APPROX</span><span>Approximate ${offshore ? "field" : "site"} location (${r.lat?.toFixed(2)}, ${r.lon?.toFixed(2)}). Verify with the satellite / AIS links.</span>`;
+    showDetail(`
+      <div class="hero">${r.image ? `<img class="photo" src="${esc(r.image)}" alt="${esc(r.name)}" referrerpolicy="no-referrer" onerror="this.remove()">` : `<span class="ph">${glyph(r.type, st.hex, p?.color, 110)}</span>`}
+        ${r.image ? `<span class="credit"><a href="${esc(r.image_page)}" target="_blank" rel="noopener">Photo: ${esc(r.image_credit)}${r.image_license ? " · " + esc(r.image_license) : ""}</a></span>` : ""}
+        <button class="close" aria-label="Close">×</button></div>
+      <div class="dbody">
+        <div class="dop"><span>${esc(r.operator)}${r.owner ? " · " + esc(r.owner) : ""}</span></div>
+        <div class="dname">${esc(r.name)}</div>
+        <div class="tags"><span class="tag status" style="background:${st.hex}">${esc(st.label)}</span><span class="tag">${esc(TYPES[r.type]?.[0])}</span>${p ? `<span class="tag" style="border-color:${p.color}">${esc(p.name)}</span>` : ""}</div>
+        <div class="facts">
+          <div class="fact"><span>Field / site</span><b>${esc(r.field || "—")}</b></div>
+          <div class="fact"><span>Country</span><b>${esc(r.country)}</b></div>
+          <div class="fact"><span>Start-up</span><b>${esc(r.start_year || "—")}</b></div>
+          <div class="fact"><span>Water depth</span><b>${r.water_depth_m ? esc(r.water_depth_m) + " m" : "—"}</b></div>
+          ${r.capacity ? `<div class="fact full"><span>Capacity / size</span><b>${esc(r.capacity)}</b></div>` : ""}
+        </div>
+        ${r.notes ? `<p class="note">${esc(r.notes)}</p>` : ""}
+        <div class="pos">${pos}</div>
+        <h4 class="sec">Weather &amp; sea state now</h4><div id="wx"></div>
+        ${tankerHTML(r)}
+        <h4 class="sec">Verify &amp; explore</h4>
+        ${verifyLinks(r.lat, r.lon, r.name, floating, r.live?.mmsi || r.mmsi, r.imo)}
+        ${p ? projectCard(p, true) : ""}
+      </div>`);
+    window.RigWeather && RigWeather.render($("#wx"), r.lat, r.lon, offshore);
+    if (r.lat != null && fly) map.flyTo([r.lat, r.lon], Math.max(map.getZoom(), 8), { duration: 0.8 });
+  }
+  function openPipe(pr) {
+    const p = PROJ[pr.project];
+    showDetail(`<div class="dbody"><button class="close" aria-label="Close" style="position:static;float:right">×</button>
+      <div class="dop"><span>${esc(pr.operator || "")}</span></div><div class="dname">${esc(pr.name)}</div>
+      <div class="tags"><span class="tag" style="background:${PRODUCT[pr.product]};color:#04121f;border:0">${esc(pr.product)} pipeline</span><span class="tag">schematic route</span></div>
+      <div class="facts"><div class="fact"><span>Length</span><b>${pr.length_km ? pr.length_km + " km" : "—"}</b></div><div class="fact"><span>Diameter</span><b>${esc(pr.diameter || "—")}</b></div>
+        <div class="fact full"><span>Built by</span><b>${esc(pr.builder || "—")}</b></div></div>
+      ${pr.note ? `<p class="note">${esc(pr.note)}</p>` : ""}
+      <p class="muted small">The route is drawn through a few waypoints for illustration; it is not the surveyed alignment. Lengths and diameters come from the project sources listed below.</p>
+      ${projectCard(p)}</div>`);
+  }
+  function selectProject(id) {
+    F.project = id || ""; $("#f-project").value = F.project;
+    render(); drawPipes(); fit();
+    if (id && PROJ[id]) { history.replaceState(null, "", "#project=" + id); showDetail(`<div class="dbody"><button class="close" aria-label="Close" style="position:static;float:right">×</button><div class="dop"><span>${esc(PROJ[id].operator)} · ${esc(PROJ[id].country)}</span></div><div class="dname">${esc(PROJ[id].name)}</div><div class="tags"><span class="tag">${esc(PROJ[id].kind)}</span></div>${projectCard(PROJ[id])}</div>`); }
+    else closeDetail();
+  }
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
+})();

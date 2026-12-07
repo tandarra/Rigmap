@@ -5,7 +5,7 @@ on:
     - cron: "41 3 * * 1"   # weekly, Monday 03:41 UTC
   workflow_dispatch:
   push:
-    paths: ["data/rigs.csv", "data/operators.json"]
+    paths: ["data/rigs.csv", "data/operators.json", "data/facilities.csv"]
 
 permissions:
   contents: write

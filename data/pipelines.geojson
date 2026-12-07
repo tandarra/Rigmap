@@ -1,0 +1,625 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "ichthys-gas-export-pipeline",
+    "name": "Ichthys Gas Export Pipeline",
+    "project": "ichthys",
+    "product": "gas",
+    "length_km": 890,
+    "diameter": "42\"",
+    "operator": "INPEX",
+    "builder": "Saipem (EPCI)",
+    "note": "Ichthys Explorer to Bladin Point, Darwin — one of the world's longest subsea gas pipelines",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      123.3,
+      -13.95
+     ],
+     [
+      124.6,
+      -13.45
+     ],
+     [
+      126.2,
+      -12.9
+     ],
+     [
+      127.8,
+      -12.45
+     ],
+     [
+      129.1,
+      -12.15
+     ],
+     [
+      130.1,
+      -12.2
+     ],
+     [
+      130.7,
+      -12.42
+     ],
+     [
+      130.88,
+      -12.53
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "ichthys-cpf-fpso-transfer-lines",
+    "name": "Ichthys CPF–FPSO transfer lines",
+    "project": "ichthys",
+    "product": "condensate",
+    "length_km": 3.5,
+    "diameter": "",
+    "operator": "INPEX",
+    "builder": "",
+    "note": "Liquids transfer from CPF to FPSO",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      123.3,
+      -13.95
+     ],
+     [
+      123.325,
+      -13.975
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "qclng-gas-collection-header",
+    "name": "QCLNG Gas Collection Header",
+    "project": "qclng",
+    "product": "gas",
+    "length_km": 197,
+    "diameter": "42\"",
+    "operator": "Shell (QGC)",
+    "builder": "McConnell Dowell / CCC JV",
+    "note": "Gathers Surat Basin gas to the export line",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      150.5,
+      -27.15
+     ],
+     [
+      150.62,
+      -27.05
+     ],
+     [
+      150.42,
+      -26.95
+     ],
+     [
+      150.38,
+      -26.75
+     ],
+     [
+      150.15,
+      -26.5
+     ],
+     [
+      149.98,
+      -26.33
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "qclng-export-pipeline",
+    "name": "QCLNG Export Pipeline",
+    "project": "qclng",
+    "product": "gas",
+    "length_km": 334,
+    "diameter": "42\"",
+    "operator": "APA Group (owner since 2014)",
+    "builder": "McConnell Dowell / CCC JV",
+    "note": "Includes the 13 km Narrows Crossing to Curtis Island",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      149.98,
+      -26.33
+     ],
+     [
+      150.2,
+      -25.7
+     ],
+     [
+      150.55,
+      -25.0
+     ],
+     [
+      150.95,
+      -24.4
+     ],
+     [
+      151.15,
+      -23.95
+     ],
+     [
+      151.15,
+      -23.795
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "aplng-mainline",
+    "name": "APLNG Mainline",
+    "project": "aplng",
+    "product": "gas",
+    "length_km": 530,
+    "diameter": "42\"",
+    "operator": "APLNG",
+    "builder": "McConnell Dowell / CCC JV (export section 357 km)",
+    "note": "From the Bowen–Surat CSG fields near Wandoan to Laird Point, Curtis Island",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      149.48,
+      -26.28
+     ],
+     [
+      149.95,
+      -26.05
+     ],
+     [
+      150.25,
+      -25.5
+     ],
+     [
+      150.6,
+      -24.85
+     ],
+     [
+      150.95,
+      -24.3
+     ],
+     [
+      151.12,
+      -23.9
+     ],
+     [
+      151.125,
+      -23.765
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "aplng-condabri-lateral",
+    "name": "APLNG Condabri Lateral",
+    "project": "aplng",
+    "product": "gas",
+    "length_km": 56,
+    "diameter": "36\"",
+    "operator": "APLNG",
+    "builder": "McConnell Dowell / CCC JV",
+    "note": "",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      150.0,
+      -26.95
+     ],
+     [
+      150.33,
+      -26.86
+     ],
+     [
+      150.1,
+      -26.6
+     ],
+     [
+      149.48,
+      -26.28
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "aplng-woleebee-lateral",
+    "name": "APLNG Woleebee Lateral",
+    "project": "aplng",
+    "product": "gas",
+    "length_km": 88,
+    "diameter": "30\"",
+    "operator": "APLNG",
+    "builder": "",
+    "note": "Connects Fairview–Reedy Creek pipeline with the APLNG Mainline",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      149.48,
+      -26.28
+     ],
+     [
+      149.75,
+      -26.1
+     ],
+     [
+      149.95,
+      -26.05
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "glng-gas-transmission-pipeline",
+    "name": "GLNG Gas Transmission Pipeline",
+    "project": "glng",
+    "product": "gas",
+    "length_km": 420,
+    "diameter": "42\"",
+    "operator": "Santos (GLNG)",
+    "builder": "",
+    "note": "Fairview to Curtis Island",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      148.78,
+      -25.65
+     ],
+     [
+      149.3,
+      -25.3
+     ],
+     [
+      149.9,
+      -24.85
+     ],
+     [
+      150.5,
+      -24.35
+     ],
+     [
+      151.0,
+      -23.95
+     ],
+     [
+      151.17,
+      -23.81
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "glng-roma-lateral",
+    "name": "GLNG Roma Lateral",
+    "project": "glng",
+    "product": "gas",
+    "length_km": "",
+    "diameter": "",
+    "operator": "Santos (GLNG)",
+    "builder": "",
+    "note": "",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      148.8,
+      -26.55
+     ],
+     [
+      148.75,
+      -26.1
+     ],
+     [
+      148.78,
+      -25.65
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "m-ui-a-oaonui-pipelines",
+    "name": "Māui A → Oaonui pipelines",
+    "project": "maui",
+    "product": "gas",
+    "length_km": 35,
+    "diameter": "",
+    "operator": "OMV New Zealand",
+    "builder": "",
+    "note": "Separate gas and condensate lines to the Māui Production Station",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      173.43,
+      -39.555
+     ],
+     [
+      173.8,
+      -39.4
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "m-ui-b-m-ui-a",
+    "name": "Māui B → Māui A",
+    "project": "maui",
+    "product": "gas",
+    "length_km": "",
+    "diameter": "",
+    "operator": "OMV New Zealand",
+    "builder": "",
+    "note": "",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      173.34,
+      -39.66
+     ],
+     [
+      173.43,
+      -39.555
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "north-west-shelf-trunklines",
+    "name": "North West Shelf trunklines",
+    "project": "nws",
+    "product": "gas",
+    "length_km": "",
+    "diameter": "",
+    "operator": "Woodside",
+    "builder": "",
+    "note": "North Rankin to Karratha Gas Plant",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      116.13,
+      -19.59
+     ],
+     [
+      116.5,
+      -20.1
+     ],
+     [
+      116.78,
+      -20.6
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pluto-trunkline",
+    "name": "Pluto trunkline",
+    "project": "pluto",
+    "product": "gas",
+    "length_km": "",
+    "diameter": "",
+    "operator": "Woodside",
+    "builder": "",
+    "note": "Pluto A to Pluto LNG",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      115.1,
+      -19.94
+     ],
+     [
+      115.9,
+      -20.3
+     ],
+     [
+      116.76,
+      -20.63
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "scarborough-export-pipeline",
+    "name": "Scarborough export pipeline",
+    "project": "pluto",
+    "product": "gas",
+    "length_km": 430,
+    "diameter": "",
+    "operator": "Woodside",
+    "builder": "",
+    "note": "Scarborough FPU to Pluto LNG",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      113.25,
+      -19.9
+     ],
+     [
+      114.4,
+      -20.0
+     ],
+     [
+      115.6,
+      -20.3
+     ],
+     [
+      116.76,
+      -20.63
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "barossa-gas-export-pipeline",
+    "name": "Barossa gas export pipeline",
+    "project": "darwin",
+    "product": "gas",
+    "length_km": "",
+    "diameter": "",
+    "operator": "Santos",
+    "builder": "",
+    "note": "BW Opal to the Bayu-Undan–Darwin pipeline",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      129.7,
+      -10.05
+     ],
+     [
+      129.2,
+      -10.6
+     ],
+     [
+      128.9,
+      -11.1
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "bayu-undan-to-darwin-pipeline",
+    "name": "Bayu-Undan to Darwin pipeline",
+    "project": "darwin",
+    "product": "gas",
+    "length_km": 500,
+    "diameter": "26\"",
+    "operator": "Santos",
+    "builder": "",
+    "note": "",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      124.9,
+      -11.29
+     ],
+     [
+      126.5,
+      -11.4
+     ],
+     [
+      128.9,
+      -11.1
+     ],
+     [
+      130.2,
+      -11.9
+     ],
+     [
+      130.83,
+      -12.51
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sn-hvit-pipeline",
+    "name": "Snøhvit pipeline",
+    "project": "",
+    "product": "gas",
+    "length_km": 143,
+    "diameter": "",
+    "operator": "Equinor",
+    "builder": "",
+    "note": "Subsea Snøhvit field to Melkøya",
+    "schematic": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      21.0,
+      71.6
+     ],
+     [
+      22.4,
+      71.2
+     ],
+     [
+      23.6,
+      70.69
+     ]
+    ]
+   }
+  }
+ ]
+}

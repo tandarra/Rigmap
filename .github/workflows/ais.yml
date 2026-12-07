@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "rigmap-bot"
           git config user.email "rigmap-bot@users.noreply.github.com"
-          git add data/ais.json data/mmsi_cache.json
+          git add data/ais.json data/mmsi_cache.json data/offloading.json
           git diff --cached --quiet && exit 0
           git commit -m "AIS update $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase && git push

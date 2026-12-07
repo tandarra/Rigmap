@@ -254,6 +254,7 @@
         ${r.tier === "extended" ? `<p class="note warn">Additional fleet: limited public data. Client, contract and status may be incomplete or out of date.</p>` : ""}
         ${(() => { const n = (r.notes || "").replace(/Approximate — typical operating area\.\s*/, "").replace(/Limited public data — .*$/, "").trim(); return n ? `<p class="note">${esc(n)}</p>` : ""; })()}
         <div class="pos">${posHtml}</div>
+        ${r.lat != null ? `<h4 class="sec">Weather &amp; sea state now</h4><div id="wx"></div>` : ""}
         <div class="links">
           <a class="${r.spec || o.fleet_url ? "" : "disabled"}" href="${esc(r.spec || o.fleet_url || "#")}" target="_blank" rel="noopener">📄<span>${r.spec ? "Rig specs" : "Operator fleet"}<small>${esc(o.domain || "not available")}</small></span></a>
           <a class="${o.fsr_url ? "" : "disabled"}" href="${esc(o.fsr_url || "#")}" target="_blank" rel="noopener">📊<span>Fleet status<small>${o.fsr_url ? esc(o.fsr_date) : "not published"}</small></span></a>
@@ -264,6 +265,7 @@
         </div>
       </div>`;
     $("#detail").classList.add("open"); $("#detail").setAttribute("aria-hidden", "false");
+    if (r.lat != null && window.RigWeather) RigWeather.render($("#wx"), r.lat, r.lon, true);
     $("#detail .close").onclick = closeRig;
     $("#detail [data-copy]").onclick = (e) => { e.preventDefault(); navigator.clipboard?.writeText(location.href); e.currentTarget.querySelector("small").textContent = "copied ✓"; };
     document.querySelectorAll("#list li").forEach((li) => li.classList.toggle("active", li.dataset.id === id));

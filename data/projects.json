@@ -1,0 +1,280 @@
+[
+ {
+  "id": "ichthys",
+  "name": "Ichthys LNG",
+  "country": "Australia",
+  "kind": "Offshore gas-condensate → onshore LNG",
+  "operator": "INPEX",
+  "partners": "INPEX (operator, ~66%), TotalEnergies (26%), CPC, Tokyo Gas, Osaka Gas, Kansai Electric, JERA, Toho Gas",
+  "capex": "US$34B at FID → US$37B (2017) → ~US$45B total (INPEX, Dec 2018)",
+  "epc": [
+   "JKC joint venture (JGC, KBR, Chiyoda) — onshore LNG plant EPC, ~US$15B (Feb 2012)",
+   "Samsung Heavy Industries — Ichthys Explorer CPF (Geoje)",
+   "DSME — Ichthys Venturer FPSO (Okpo)",
+   "Saipem — 890 km gas export pipeline EPCI, ~US$1.8B",
+   "GE Oil & Gas — onshore turbines and compressors"
+  ],
+  "fid": "13 Jan 2012",
+  "construction_start": "May 2012 (groundbreaking, Bladin Point)",
+  "first_production": "30 Jul 2018 (first gas)",
+  "first_export": "1 Oct 2018 condensate; 22 Oct 2018 first LNG cargo (to Naoetsu, Japan)",
+  "capacity": "8.9–9.3 Mtpa LNG, ~1.6 Mtpa LPG, ~100,000 bbl/d condensate (2 trains)",
+  "description": "Gas from the Browse Basin is processed on the Ichthys Explorer semi-submersible CPF (world's largest semi-sub, ~120,000 t). Liquids go 3.5 km to the Ichthys Venturer FPSO for condensate export by tanker; gas travels 890 km by subsea pipeline to the Ichthys LNG plant at Bladin Point, Darwin.",
+  "links": [
+   {
+    "label": "INPEX — Ichthys LNG",
+    "url": "https://www.inpex.com.au/projects/ichthys-lng/"
+   },
+   {
+    "label": "INPEX — project timeline",
+    "url": "https://www.inpex.com/english/ichthys/schedule.html"
+   },
+   {
+    "label": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ichthys_gas_field"
+   }
+  ],
+  "color": "#e85d75",
+  "sources": [
+   "https://www.inpex.com/english/ichthys/schedule.html",
+   "https://www.offshore-energy.biz/australia-inpex-total-make-ichthys-lng-fid/",
+   "https://www.lngindustry.com/liquefaction/15022012/jkc_jv_sign_ichthys_contract/",
+   "https://www.gem.wiki/Ichthys_FLNG_Terminal",
+   "https://www.nsenergybusiness.com/projects/ichthys-lng-project/",
+   "https://en.wikipedia.org/wiki/Ichthys_gas_field",
+   "https://www.offshore-mag.com/field-development/article/16801401/ichthys-central-processing-facility-arrives-in-australia"
+  ]
+ },
+ {
+  "id": "qclng",
+  "name": "Queensland Curtis LNG (QCLNG)",
+  "country": "Australia",
+  "kind": "Coal seam gas → LNG",
+  "operator": "Shell (QGC)",
+  "partners": "Shell/QGC; at FID BG Group with CNOOC and Tokyo Gas (BG later acquired by Shell, 2016)",
+  "capex": "Phase 1 budgeted ~US$20.4B",
+  "epc": [
+   "Bechtel — LNG plant EPC (awarded Feb 2010)",
+   "McConnell Dowell / CCC JV — Gas Collection Header (197 km, 42\") and Export Pipeline (334 km, 42\")"
+  ],
+  "fid": "31 Oct 2010",
+  "construction_start": "2010–2011",
+  "first_production": "Dec 2014 (Train 1 — world-first LNG from coal seam gas)",
+  "first_export": "Late Dec 2014 (T1); Jul 2015 (T2)",
+  "capacity": "2 trains (~8.5 Mtpa nameplate)",
+  "description": "Surat Basin CSG is gathered via central processing plants (Woleebee Creek, Kenya, RubyJo, Jordan and others) into a ~540 km 42-inch pipeline system to Gladstone and across The Narrows to Curtis Island. The export pipeline was sold to APA Group in 2014.",
+  "links": [
+   {
+    "label": "Bechtel — Curtis Island LNG",
+    "url": "https://www.bechtel.com/projects/curtis-island-lng/"
+   },
+   {
+    "label": "Shell Australia — QGC",
+    "url": "https://www.shell.com.au/about-us/projects-and-locations/qgc.html"
+   }
+  ],
+  "color": "#f4b740",
+  "sources": [
+   "https://www.engineeringnews.co.za/article/queensland-curtis-liquefied-natural-gas-project-australia-2015-07-17",
+   "https://www.bechtel.com/press-releases/bechtel-delivers-largest-greenfield-program-in-its-118-year-history/",
+   "https://connectsci.au/ep/article/54/2/488/184655/Construction-of-major-LNG-pipelines-in-Queensland",
+   "https://www.aer.gov.au/system/files/QCG%20Mud%20Map%20of%20Key%20Pipelines%20-%20EO6.pdf"
+  ]
+ },
+ {
+  "id": "glng",
+  "name": "Gladstone LNG (GLNG)",
+  "country": "Australia",
+  "kind": "Coal seam gas → LNG",
+  "operator": "Santos",
+  "partners": "Santos (30%), Petronas (27.5%), TotalEnergies (27.5%), KOGAS (15%)",
+  "capex": "~US$16B at FID; later reported ~US$18.5B",
+  "epc": [
+   "Bechtel — LNG plant EPC (2 trains, modular)"
+  ],
+  "fid": "Jan 2011",
+  "construction_start": "2011",
+  "first_production": "Sep 2015 (Train 1 LNG)",
+  "first_export": "Oct 2015 (T1 first cargo); May 2016 (T2)",
+  "capacity": "7.8 Mtpa (2 trains)",
+  "description": "CSG from Santos' Fairview, Roma, Arcadia and Scotia fields in the Bowen and Surat basins flows 420 km from Fairview to the LNG plant on Curtis Island.",
+  "links": [
+   {
+    "label": "Santos — GLNG",
+    "url": "https://www.santos.com/"
+   },
+   {
+    "label": "Bechtel — Curtis Island LNG",
+    "url": "https://www.bechtel.com/projects/curtis-island-lng/"
+   }
+  ],
+  "color": "#43c59e",
+  "sources": [
+   "https://connectsci.au/view-large/8771615",
+   "https://www.bechtel.com/press-releases/bechtel-produces-liquefied-natural-gas-from-glng-train-2/",
+   "https://www.aemc.gov.au/sites/default/files/content/ab0b6143-bb8f-4f12-bd92-33842f1680a4/Pipeline-description.doc"
+  ]
+ },
+ {
+  "id": "aplng",
+  "name": "Australia Pacific LNG (APLNG)",
+  "country": "Australia",
+  "kind": "Coal seam gas → LNG",
+  "operator": "ConocoPhillips (LNG plant); Origin Energy (upstream)",
+  "partners": "ConocoPhillips (47.5%), Origin Energy (27.5%), Sinopec (25%) — ConocoPhillips bought 10% from Origin in 2022",
+  "capex": "Phase 1 US$14B; full 2-train project ~US$20B at FID (later higher)",
+  "epc": [
+   "Bechtel — LNG plant EPC (2 trains)",
+   "McConnell Dowell / CCC JV — Condabri Lateral (56 km, 36\") and Export Pipeline (357 km, 42\")"
+  ],
+  "fid": "Jul 2011",
+  "construction_start": "2012",
+  "first_production": "Dec 2015 (first LNG)",
+  "first_export": "Jan 2016 (T1); Oct 2016 (T2 — completed Bechtel's Curtis Island program)",
+  "capacity": "9 Mtpa (2 × 4.5 Mtpa)",
+  "description": "Origin's CSG fields (Condabri, Talinga/Orana, Combabula, Reedy Creek, Spring Gully and others) feed the ~530 km APLNG Mainline to Laird Point on Curtis Island. Bechtel built all six Curtis Island trains; peak workforce ~30,000 people.",
+  "links": [
+   {
+    "label": "APLNG",
+    "url": "https://www.aplng.com.au/"
+   },
+   {
+    "label": "Bechtel — Curtis Island completion",
+    "url": "https://www.bechtel.com/press-releases/bechtel-delivers-largest-greenfield-program-in-its-118-year-history/"
+   }
+  ],
+  "color": "#7aa7ff",
+  "sources": [
+   "https://www.ogj.com/pipelines-transportation/lng/article/17266380/conocophillips-origin-energy-fid-on-csg-lng-project",
+   "https://www.offshore-technology.com/projects/australia-pacific-lng/",
+   "https://www.aemc.gov.au/energy-system/gas/gas-pipeline-register/qld-aplng-mainline",
+   "https://aemc.gov.au/sites/default/files/2024-05/APLNG%20Pipeline%20Network%20Map%20%282024%29.pdf",
+   "https://connectsci.au/ep/article/54/2/488/184655/Construction-of-major-LNG-pipelines-in-Queensland"
+  ]
+ },
+ {
+  "id": "maui",
+  "name": "Māui gas field",
+  "country": "New Zealand",
+  "kind": "Offshore gas-condensate",
+  "operator": "OMV New Zealand",
+  "partners": "OMV (100%) — OMV's NZ assets offered for sale",
+  "capex": "",
+  "epc": [],
+  "fid": "",
+  "construction_start": "1970s",
+  "first_production": "1979 (Māui A full production)",
+  "first_export": "",
+  "capacity": "",
+  "description": "NZ's largest gas field, ~35 km off South Taranaki. Gas is gathered via the Māui A and Māui B platforms and processed at the Māui Production Station, Oaonui. OMV has told government production is expected to end at the end of 2026.",
+  "links": [
+   {
+    "label": "OMV in New Zealand",
+    "url": "https://www.omv.com/en/omv-in-new-zealand"
+   }
+  ],
+  "color": "#c084fc",
+  "sources": [
+   "https://www.omv.com/en/omv-in-new-zealand",
+   "https://newswire.co.nz/2026/04/maui-gas-field-to-wind-up-production-at-the-end-of-2026-a-year-earlier-than-the-government-had-forecast/"
+  ]
+ },
+ {
+  "id": "maari",
+  "name": "Maari oil field",
+  "country": "New Zealand",
+  "kind": "Offshore oil",
+  "operator": "OMV New Zealand",
+  "partners": "OMV (69%) and partners",
+  "capex": "",
+  "epc": [],
+  "fid": "",
+  "construction_start": "",
+  "first_production": "2009",
+  "first_export": "",
+  "capacity": "",
+  "description": "NZ's largest producing oil field, 80 km off South Taranaki: Tiro Tiro Moana wellhead platform with the Raroa FPSO.",
+  "links": [
+   {
+    "label": "OMV in New Zealand",
+    "url": "https://www.omv.com/en/omv-in-new-zealand"
+   }
+  ],
+  "color": "#c084fc",
+  "sources": [
+   "https://www.omv.com/en/omv-in-new-zealand"
+  ]
+ },
+ {
+  "id": "nws",
+  "name": "North West Shelf",
+  "country": "Australia",
+  "kind": "Offshore gas → onshore LNG",
+  "operator": "Woodside",
+  "partners": "Woodside and partners",
+  "capex": "",
+  "epc": [],
+  "fid": "",
+  "construction_start": "",
+  "first_production": "1984 (domestic gas); 1989 (LNG)",
+  "first_export": "1989",
+  "capacity": "Karratha Gas Plant",
+  "description": "Offshore platforms (North Rankin, Goodwyn A, Angel) feed the Karratha Gas Plant on the Burrup Peninsula via subsea trunklines.",
+  "links": [
+   {
+    "label": "Woodside — North West Shelf",
+    "url": "https://www.woodside.com/what-we-do/operations/north-west-shelf"
+   }
+  ],
+  "color": "#38bdf8",
+  "sources": []
+ },
+ {
+  "id": "pluto",
+  "name": "Pluto LNG / Scarborough",
+  "country": "Australia",
+  "kind": "Offshore gas → onshore LNG",
+  "operator": "Woodside",
+  "partners": "Woodside and partners",
+  "capex": "",
+  "epc": [],
+  "fid": "",
+  "construction_start": "",
+  "first_production": "2012 (Pluto LNG)",
+  "first_export": "2012",
+  "capacity": "",
+  "description": "Pluto A platform feeds Pluto LNG on the Burrup. The Scarborough floating production unit and ~430 km export pipeline add gas to Pluto Train 1/2.",
+  "links": [
+   {
+    "label": "Woodside — Pluto LNG",
+    "url": "https://www.woodside.com/what-we-do/operations/pluto-lng"
+   }
+  ],
+  "color": "#0ea5e9",
+  "sources": []
+ },
+ {
+  "id": "darwin",
+  "name": "Darwin LNG / Barossa",
+  "country": "Australia",
+  "kind": "Offshore gas → onshore LNG",
+  "operator": "Santos",
+  "partners": "Santos and partners",
+  "capex": "",
+  "epc": [],
+  "fid": "",
+  "construction_start": "",
+  "first_production": "2006 (Darwin LNG, from Bayu-Undan)",
+  "first_export": "2006",
+  "capacity": "",
+  "description": "Darwin LNG at Wickham Point was fed by Bayu-Undan (Timor-Leste); backfill comes from the Barossa field via the BW Opal FPSO.",
+  "links": [
+   {
+    "label": "Santos",
+    "url": "https://www.santos.com/"
+   }
+  ],
+  "color": "#22c55e",
+  "sources": []
+ }
+]

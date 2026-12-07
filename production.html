@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production & LNG Map | Tandarra RigMap</title>
+<meta name="description" content="FPSOs, FLNGs, FSRUs, platforms, LNG plants, pipelines and CSG fields with project data, AIS tanker activity and live weather.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 9 29h3l1.6-6h4.8l1.6 6h3L16 3Zm-1.6 17L16 11l1.6 9h-3.2Z" fill="currentColor"/><rect x="5" y="26" width="22" height="2" rx="1" fill="currentColor"/></svg>
+    <div><div class="brand-name">RIGMAP</div><div class="brand-sub">Tandarra · production &amp; LNG</div></div>
+  </div>
+  <nav class="tabs"><a href="index.html">Drilling</a><a href="production.html" class="on">Production</a></nav>
+  <div class="search"><input id="q" type="search" placeholder="Search facility, project, operator, field…" autocomplete="off" aria-label="Search facilities"></div>
+  <button id="toggle-panel" class="icon-btn" aria-label="Filters and list">
+    <svg viewBox="0 0 24 24"><path d="M3 5h18M6 12h12M10 19h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    <span id="count-badge">0</span>
+  </button>
+</header>
+
+<aside id="panel" class="panel">
+  <section class="stats" id="stats"></section>
+  <button id="reset" class="reset">Reset all filters</button>
+  <section>
+    <h3>Layers</h3>
+    <div class="chips" id="f-layer"></div>
+  </section>
+  <section>
+    <h3>Project</h3>
+    <select id="f-project" class="country" aria-label="Select project"></select>
+  </section>
+  <section>
+    <h3>Facility type</h3>
+    <div class="chips" id="f-type"></div>
+  </section>
+  <section>
+    <h3>Status</h3>
+    <div class="chips" id="f-status"></div>
+  </section>
+  <section>
+    <h3>Country</h3>
+    <select id="f-country" class="country" aria-label="Filter by country"></select>
+  </section>
+  <section class="list-wrap">
+    <h3>Facilities <span class="muted" id="list-count"></span></h3>
+    <ul id="list" class="list"></ul>
+  </section>
+  <footer class="panel-foot" id="sources"></footer>
+</aside>
+
+<main id="map"></main>
+<article id="detail" class="detail" aria-hidden="true"></article>
+<div class="legend" id="legend"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="assets/weather.js"></script>
+<script src="assets/production.js"></script>
+</body>
+</html>

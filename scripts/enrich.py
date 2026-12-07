@@ -155,6 +155,18 @@ for rig in rigs:
     print(rig["id"], "spec" if e.get("spec_url") else "-", "img" if e.get("image") else "-")
     out["rigs"][rig["id"]] = e
 
+# production facilities: Wikimedia Commons photos only
+facs_path = ROOT / "data/facilities.csv"
+if facs_path.exists():
+    out.setdefault("facilities", {})
+    for fac in csv.DictReader(open(facs_path)):
+        fe = out["facilities"].setdefault(fac["id"], {})
+        if not fe.get("image") and fac["type"] not in ("cpp", "hub"):
+            c = commons(fac["name"], "platform", fac["operator"].split()[0] if fac["operator"] else "")
+            if c:
+                fe.update(c)
+        print("facility", fac["id"], "img" if fe.get("image") else "-")
+
 from collections import Counter
 dupes = Counter(v.get("image") for v in out["rigs"].values() if v.get("image"))
 for v in out["rigs"].values():
