@@ -43,6 +43,8 @@ def read_shp(zbytes):
         x, y = sr.shape.points[0]
         if tf:
             x, y = tf.transform(x, y)
+        if not (math.isfinite(x) and math.isfinite(y)) or abs(y) > 90 or abs(x) > 180:
+            continue
         yield y, x, sr.record.as_dict(), fields
 
 
@@ -66,9 +68,14 @@ try:
     for lat, lon, rec, fields in read_shp(get("https://factpages.sodir.no/downloads/shape/fclPoint.zip").content):
         if n == 0:
             print("sodir fields:", fields)
-        status = pick(rec, "fclPhase", "fclCurrentPhase", "phase")
-        rows.append([round(lat, 5), round(lon, 5), pick(rec, "fclName", "name"), pick(rec, "fclCurrentOperatorName", "fclOperatorName", "cmpLongName"),
-                     status, 0, pick(rec, "fclFactPageUrl") or "https://factpages.sodir.no/en/facility"])
+        if pick(rec, "FixMov").upper().startswith("MOV"):
+            continue   # moveable units (drilling rigs etc.) are tracked on the drilling map
+        status = pick(rec, "phaseName", "statusName", "fclPhase")
+        kind = pick(rec, "facKind")
+        fid = pick(rec, "idFacility")
+        rows.append([round(lat, 5), round(lon, 5), pick(rec, "facName", "fclName", "name"), pick(rec, "curOperNam", "fclCurrentOperatorName"),
+                     f"{status} · {kind}".strip(" ·").lower(), 0,
+                     f"https://factpages.sodir.no/en/facility/PageView/Fixed/All/{fid}" if fid else "https://factpages.sodir.no/en/facility"])
         n += 1
     print("sodir:", n)
 except Exception as e:
@@ -81,10 +88,12 @@ try:
         if n == 0:
             print("boem fields:", fields)
         removed = pick(rec, "REMOVAL_DA", "REMOVAL_DATE", "Removal_Da", "SITE_CLEAR")
-        status = "removed" if removed else pick(rec, "STATUS", "Status") or "installed"
+        status = "removed" if removed else (f"installed {pick(rec, 'INSTALL_DA')[:10]}".strip())
         if status == "removed":
             continue
-        name = pick(rec, "STR_NAME", "STRUC_NAME", "Name", "STRUCTURE_NAME") or f"Complex {pick(rec, 'COMPLEX_ID', 'COMPLEX_ID_NUM')}"
+        name = pick(rec, "STRUCTURE_", "STR_NAME", "STRUC_NAME", "Name", "STRUCTURE_NAME")
+        cid = pick(rec, "COMPLEX_ID", "COMPLEX_ID_NUM")
+        name = f"{name} (complex {cid})" if name and cid else name or f"Complex {cid}"
         rows.append([round(lat, 5), round(lon, 5), name, pick(rec, "BUS_ASC_NA", "OPERATOR", "COMPANY_NA"), status, 1,
                      "https://www.data.boem.gov/Platform/PlatformStructures/Default.aspx"])
         n += 1
