@@ -58,6 +58,7 @@
   let RIGS = [], OPS = {}, ENR = { rigs: {}, operators: {} }, AIS = {}, AIS_META = {};
   const F = { types: new Set(Object.keys(TYPES)), status: new Set(Object.keys(STATUS)), ops: new Set(), tiers: new Set(["fsr", "extended"]), country: "", q: "", sort: "name" };
   const EMBED = window.RIGMAP_EMBED || null;
+  let FIELDS = null;
   const markers = {};
   let current = null;
 
@@ -79,7 +80,7 @@
   } else {
     base.Dark.addTo(map);
     const layersCtl = L.control.layers(base, { "Sea marks": seamarks }, { position: "topright" }).addTo(map);
-    if (window.RigFields) RigFields.attach(map, layersCtl, { esc, wikidataOn: true, outlines: true, outlinesOn: true });
+    if (window.RigFields) FIELDS = RigFields.attach(map, layersCtl, { esc, wikidataOn: true, outlines: true, outlinesOn: true, wells: true });
   }
   const cluster = L.markerClusterGroup({ maxClusterRadius: 38, showCoverageOnHover: false, spiderfyOnMaxZoom: true });
   map.addLayer(cluster);
@@ -131,7 +132,33 @@
     b.onclick = () => { onClick(); b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); render(); };
     return b;
   }
+  function buildMapLayers() {
+    const box = $("#f-maplayers");
+    if (!box || !FIELDS) { box && box.closest("section").remove(); return; }
+    [["wikidata", "Oil & gas fields", "#a3e635"], ["outlines", "Field outlines (Norway)", "#2dd4bf"], ["wells", "Oil & gas wells", "#e2e8f0"]].forEach(([k, label, col]) => {
+      const lay = FIELDS[k], b = document.createElement("button");
+      b.className = "chip"; b.setAttribute("aria-pressed", map.hasLayer(lay));
+      b.innerHTML = `<span class="dot" style="background:${col}"></span>${label}`;
+      b.onclick = async () => {
+        if (map.hasLayer(lay)) map.removeLayer(lay); else {
+          map.addLayer(lay);
+          if (k === "wells" && map.getZoom() < 5) {
+            const ix = await FIELDS.wellsIndex();
+            toast("Zoom in to see wells. Available: " + Object.values((ix && ix.sets) || {}).map((s) => s.name).join(", "));
+          }
+        }
+        b.setAttribute("aria-pressed", map.hasLayer(lay));
+      };
+      box.append(b);
+    });
+    map.on("overlayadd overlayremove", () => box.querySelectorAll(".chip").forEach((b, i) => b.setAttribute("aria-pressed", map.hasLayer(FIELDS[["wikidata", "outlines", "wells"][i]]))));
+  }
+  function toast(msg) {
+    let t = $("#toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; document.body.append(t); }
+    t.textContent = msg; t.className = "show"; clearTimeout(toast.h); toast.h = setTimeout(() => (t.className = ""), 6000);
+  }
   function buildFilters() {
+    buildMapLayers();
     const ft = $("#f-type"), fs = $("#f-status"), fo = $("#f-op"), ftier = $("#f-tier");
     [["fsr", "Detailed (fleet status reports)"], ["extended", "Additional fleets (limited data)"]].forEach(([k, label]) =>
       ftier.append(chip(label, true, `<span class="dot" style="background:${k === "fsr" ? "var(--accent)" : "transparent"};border:2px solid var(--accent)"></span>`,

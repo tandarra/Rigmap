@@ -76,11 +76,37 @@
       olLabels.addTo(map); labelOutlines();
     });
 
+    // ---- wells from national registers (one file per register, loaded when in view) ----
+    const WCOL = { oil: "#a3e635", gas: "#f59e0b", "oil/gas": "#2dd4bf", dry: "#64748b", other: "#a78bfa", "": "#e2e8f0" };
+    const WLBL = { oil: "Oil", gas: "Gas", "oil/gas": "Oil & gas", dry: "Dry / no shows", other: "Water, injection, storage or other", "": "Not stated" };
+    const wl = L.layerGroup(), wlDots = L.layerGroup(), WSETS = {};
+    let WIDX = null;
+    const drawWells = async () => {
+      wlDots.clearLayers();
+      if (!map.hasLayer(wl) || map.getZoom() < 5) return;
+      if (!WIDX) WIDX = (await get(base + "data/wells/index.json")) || { sets: {} };
+      const v = map.getBounds(), want = Object.entries(WIDX.sets || {}).filter(([, m]) => v.intersects([[m.bbox[0], m.bbox[1]], [m.bbox[2], m.bbox[3]]]));
+      await Promise.all(want.filter(([k]) => !WSETS[k]).map(async ([k]) => (WSETS[k] = (await get(`${base}data/wells/${k}.json`)) || { rows: [] })));
+      wlDots.clearLayers();
+      const pad = v.pad(0.2), z = map.getZoom();
+      want.forEach(([k, meta]) => (WSETS[k].rows || []).forEach(([lat, lon, name, status, cont, op, yr]) => {
+        if (!pad.contains([lat, lon])) return;
+        L.circleMarker([lat, lon], { renderer: canvas, pane: "fieldPane", radius: z >= 9 ? 3.2 : 2, weight: 0.5, color: "#0b1220", fillColor: WCOL[cont] || WCOL[""], fillOpacity: 0.9 })
+          .bindPopup(`<b>${esc(name || "Unnamed well")}</b><br><span style="color:${WCOL[cont] || WCOL[""]}">● ${esc(WLBL[cont] ?? cont)}</span>${status ? "<br><i>" + esc(status) + "</i>" : ""}
+            ${op ? "<br>" + esc(op) : ""}${yr ? "<br>Spudded " + esc(yr) : ""}<br><a href="${esc(meta.url)}" target="_blank" rel="noopener">Source: ${esc(meta.name)}</a><br><span style="font:11px monospace">${esc(meta.license)}</span>`)
+          .addTo(wlDots);
+      }));
+    };
+    wl.on("add", () => { wlDots.addTo(map); drawWells(); });
+    wl.on("remove", () => { wlDots.clearLayers(); map.removeLayer(wlDots); });
+    map.on("moveend", drawWells);
+
     if (opts.wikidata !== false) ctl.addOverlay(wdGroup, "Oil & gas fields (Wikidata)");
+    if (opts.wells) ctl.addOverlay(wl, "Oil & gas wells (open data)");
     if (opts.outlines) ctl.addOverlay(ol, "Field outlines (Norway)");
     if (opts.wikidataOn) wdGroup.addTo(map);
     if (opts.outlinesOn) ol.addTo(map);
-    return { wikidata: wdGroup, outlines: ol };
+    return { wikidata: wdGroup, outlines: ol, wells: wl, wellsIndex: () => (WIDX ? Promise.resolve(WIDX) : get(base + "data/wells/index.json").then((x) => (WIDX = x))) };
   }
   window.RigFields = { attach };
 })();
