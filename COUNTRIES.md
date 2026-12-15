@@ -1,10 +1,10 @@
 # Offshore & LNG assets by country
 
-## 🌏 World: 10.3% documented
+## 🌏 World: 17.1% documented
 
-`████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **27 / 262** catalogued assets fully documented
+`███████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **49 / 287** catalogued assets fully documented
 
-**262 assets** in **44 countries** (78 country folders) · Operating 226 · Construction 9 · Planned 3 · Decommissioning 11 · Decommissioned 6 · Idle / mothballed 1 · Unverified 6 · updated 2026-12-16
+**287 assets** in **46 countries** (78 country folders) · Operating 251 · Construction 9 · Planned 3 · Decommissioning 11 · Decommissioned 6 · Idle / mothballed 1 · Unverified 6 · updated 2026-12-16
 
 Production platforms, floating production units (FPSO, FSO, FLNG, FSRU), LNG and gas plants, compressor stations and pipelines, catalogued per country in [`data/countries/`](data/countries/). *Documented* means the asset has an operator, a start-up date (or is under construction or planned), a capacity, depth or description, a verifiable source and a known status. Drilling rigs are tracked separately by contractor on the [drilling map](index.html).
 
@@ -21,12 +21,16 @@ Production platforms, floating production units (FPSO, FSO, FLNG, FSRU), LNG and
 | [United Kingdom](https://tandarra.github.io/Rigmap/production.html#country=United%20Kingdom) | 0 / 9 (0%) | 9 | 0 | 0 | 0 | 0 | 0 | [`united-kingdom/`](data/countries/united-kingdom/) |
 | [Denmark](https://tandarra.github.io/Rigmap/production.html#country=Denmark) | 0 / 8 (0%) | 7 | 0 | 0 | 1 | 0 | 0 | [`denmark/`](data/countries/denmark/) |
 | [Canada](https://tandarra.github.io/Rigmap/production.html#country=Canada) | 0 / 7 (0%) | 5 | 0 | 1 | 0 | 1 | 0 | [`canada/`](data/countries/canada/) |
+| [China](https://tandarra.github.io/Rigmap/production.html#country=China) | 3 / 7 (43%) | 7 | 0 | 0 | 0 | 0 | 0 | [`china/`](data/countries/china/) |
+| [India](https://tandarra.github.io/Rigmap/production.html#country=India) | 5 / 7 (71%) | 7 | 0 | 0 | 0 | 0 | 0 | [`india/`](data/countries/india/) |
+| [Italy](https://tandarra.github.io/Rigmap/production.html#country=Italy) | 5 / 7 (71%) | 7 | 0 | 0 | 0 | 0 | 0 | [`italy/`](data/countries/italy/) |
 | [Guyana](https://tandarra.github.io/Rigmap/production.html#country=Guyana) | 0 / 6 (0%) | 5 | 1 | 0 | 0 | 0 | 0 | [`guyana/`](data/countries/guyana/) |
 | [Malaysia](https://tandarra.github.io/Rigmap/production.html#country=Malaysia) | 0 / 6 (0%) | 6 | 0 | 0 | 0 | 0 | 0 | [`malaysia/`](data/countries/malaysia/) |
 | [Nigeria](https://tandarra.github.io/Rigmap/production.html#country=Nigeria) | 0 / 6 (0%) | 6 | 0 | 0 | 0 | 0 | 0 | [`nigeria/`](data/countries/nigeria/) |
+| [Oman](https://tandarra.github.io/Rigmap/production.html#country=Oman) | 6 / 6 (100%) | 6 | 0 | 0 | 0 | 0 | 0 | [`oman/`](data/countries/oman/) |
 | [Russia](https://tandarra.github.io/Rigmap/production.html#country=Russia) | 0 / 6 (0%) | 6 | 0 | 0 | 0 | 0 | 0 | [`russia/`](data/countries/russia/) |
 | [Azerbaijan](https://tandarra.github.io/Rigmap/production.html#country=Azerbaijan) | 0 / 5 (0%) | 5 | 0 | 0 | 0 | 0 | 0 | [`azerbaijan/`](data/countries/azerbaijan/) |
-| [China](https://tandarra.github.io/Rigmap/production.html#country=China) | 0 / 3 (0%) | 3 | 0 | 0 | 0 | 0 | 0 | [`china/`](data/countries/china/) |
+| [Iran](https://tandarra.github.io/Rigmap/production.html#country=Iran) | 3 / 4 (75%) | 4 | 0 | 0 | 0 | 0 | 0 | [`iran/`](data/countries/iran/) |
 | [Ghana](https://tandarra.github.io/Rigmap/production.html#country=Ghana) | 0 / 3 (0%) | 3 | 0 | 0 | 0 | 0 | 0 | [`ghana/`](data/countries/ghana/) |
 | [Ireland](https://tandarra.github.io/Rigmap/production.html#country=Ireland) | 0 / 3 (0%) | 1 | 0 | 0 | 0 | 2 | 0 | [`ireland/`](data/countries/ireland/) |
 | [Israel](https://tandarra.github.io/Rigmap/production.html#country=Israel) | 0 / 3 (0%) | 3 | 0 | 0 | 0 | 0 | 0 | [`israel/`](data/countries/israel/) |
@@ -34,7 +38,6 @@ Production platforms, floating production units (FPSO, FSO, FLNG, FSRU), LNG and
 | [Mozambique](https://tandarra.github.io/Rigmap/production.html#country=Mozambique) | 0 / 3 (0%) | 1 | 2 | 0 | 0 | 0 | 0 | [`mozambique/`](data/countries/mozambique/) |
 | [Egypt](https://tandarra.github.io/Rigmap/production.html#country=Egypt) | 0 / 2 (0%) | 2 | 0 | 0 | 0 | 0 | 0 | [`egypt/`](data/countries/egypt/) |
 | [Equatorial Guinea](https://tandarra.github.io/Rigmap/production.html#country=Equatorial%20Guinea) | 0 / 2 (0%) | 2 | 0 | 0 | 0 | 0 | 0 | [`equatorial-guinea/`](data/countries/equatorial-guinea/) |
-| [India](https://tandarra.github.io/Rigmap/production.html#country=India) | 0 / 2 (0%) | 2 | 0 | 0 | 0 | 0 | 0 | [`india/`](data/countries/india/) |
 | [Indonesia](https://tandarra.github.io/Rigmap/production.html#country=Indonesia) | 0 / 2 (0%) | 2 | 0 | 0 | 0 | 0 | 0 | [`indonesia/`](data/countries/indonesia/) |
 | [Qatar](https://tandarra.github.io/Rigmap/production.html#country=Qatar) | 0 / 2 (0%) | 2 | 0 | 0 | 0 | 0 | 0 | [`qatar/`](data/countries/qatar/) |
 | [Republic of the Congo](https://tandarra.github.io/Rigmap/production.html#country=Republic%20of%20the%20Congo) | 0 / 2 (0%) | 2 | 0 | 0 | 0 | 0 | 0 | [`republic-of-the-congo/`](data/countries/republic-of-the-congo/) |
@@ -45,7 +48,6 @@ Production platforms, floating production units (FPSO, FSO, FLNG, FSRU), LNG and
 | [Cameroon](https://tandarra.github.io/Rigmap/production.html#country=Cameroon) | 0 / 1 (0%) | 1 | 0 | 0 | 0 | 0 | 0 | [`cameroon/`](data/countries/cameroon/) |
 | [Côte d'Ivoire](https://tandarra.github.io/Rigmap/production.html#country=Côte%20d'Ivoire) | 0 / 1 (0%) | 1 | 0 | 0 | 0 | 0 | 0 | [`c-te-d-ivoire/`](data/countries/c-te-d-ivoire/) |
 | [Germany](https://tandarra.github.io/Rigmap/production.html#country=Germany) | 0 / 1 (0%) | 1 | 0 | 0 | 0 | 0 | 0 | [`germany/`](data/countries/germany/) |
-| [Italy](https://tandarra.github.io/Rigmap/production.html#country=Italy) | 0 / 1 (0%) | 1 | 0 | 0 | 0 | 0 | 0 | [`italy/`](data/countries/italy/) |
 | [Japan](https://tandarra.github.io/Rigmap/production.html#country=Japan) | 1 / 1 (100%) | 1 | 0 | 0 | 0 | 0 | 0 | [`japan/`](data/countries/japan/) |
 | [Kazakhstan](https://tandarra.github.io/Rigmap/production.html#country=Kazakhstan) | 0 / 1 (0%) | 1 | 0 | 0 | 0 | 0 | 0 | [`kazakhstan/`](data/countries/kazakhstan/) |
 | [Mauritania](https://tandarra.github.io/Rigmap/production.html#country=Mauritania) | 0 / 1 (0%) | 1 | 0 | 0 | 0 | 0 | 0 | [`mauritania/`](data/countries/mauritania/) |
@@ -69,13 +71,11 @@ Production platforms, floating production units (FPSO, FSO, FLNG, FSRU), LNG and
 | [Falkland Islands](https://tandarra.github.io/Rigmap/production.html#country=Falkland%20Islands) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`falkland-islands/`](data/countries/falkland-islands/) |
 | [Gabon](https://tandarra.github.io/Rigmap/production.html#country=Gabon) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`gabon/`](data/countries/gabon/) |
 | [Greece](https://tandarra.github.io/Rigmap/production.html#country=Greece) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`greece/`](data/countries/greece/) |
-| [Iran](https://tandarra.github.io/Rigmap/production.html#country=Iran) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`iran/`](data/countries/iran/) |
 | [Iraq](https://tandarra.github.io/Rigmap/production.html#country=Iraq) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`iraq/`](data/countries/iraq/) |
 | [Kuwait](https://tandarra.github.io/Rigmap/production.html#country=Kuwait) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`kuwait/`](data/countries/kuwait/) |
 | [Libya](https://tandarra.github.io/Rigmap/production.html#country=Libya) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`libya/`](data/countries/libya/) |
 | [Myanmar](https://tandarra.github.io/Rigmap/production.html#country=Myanmar) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`myanmar/`](data/countries/myanmar/) |
 | [Netherlands](https://tandarra.github.io/Rigmap/production.html#country=Netherlands) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`netherlands/`](data/countries/netherlands/) |
-| [Oman](https://tandarra.github.io/Rigmap/production.html#country=Oman) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`oman/`](data/countries/oman/) |
 | [Pakistan](https://tandarra.github.io/Rigmap/production.html#country=Pakistan) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`pakistan/`](data/countries/pakistan/) |
 | [Papua New Guinea](https://tandarra.github.io/Rigmap/production.html#country=Papua%20New%20Guinea) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`papua-new-guinea/`](data/countries/papua-new-guinea/) |
 | [Peru](https://tandarra.github.io/Rigmap/production.html#country=Peru) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`peru/`](data/countries/peru/) |

@@ -440,5 +440,58 @@
   "aliases": [
    "JAPEX"
   ]
+ },
+ "nioc": {
+  "name": "NIOC",
+  "domain": "nioc.ir",
+  "aliases": [
+   "NIOC",
+   "Pars Oil and Gas",
+   "Iranian Offshore Oil"
+  ]
+ },
+ "pdo": {
+  "name": "Petroleum Development Oman",
+  "domain": "pdo.co.om",
+  "aliases": [
+   "Petroleum Development Oman",
+   "PDO"
+  ]
+ },
+ "oman-lng": {
+  "name": "Oman LNG",
+  "domain": "omanlng.co.om",
+  "aliases": [
+   "Oman LNG"
+  ]
+ },
+ "vedanta": {
+  "name": "Cairn (Vedanta)",
+  "domain": "cairnindia.com",
+  "aliases": [
+   "Cairn",
+   "Vedanta"
+  ]
+ },
+ "dno": {
+  "name": "DNO",
+  "domain": "dno.no",
+  "aliases": [
+   "DNO"
+  ]
+ },
+ "adriatic-lng": {
+  "name": "Adriatic LNG",
+  "domain": "adriaticlng.it",
+  "aliases": [
+   "Adriatic LNG"
+  ]
+ },
+ "olt": {
+  "name": "OLT Offshore LNG Toscana",
+  "domain": "oltoffshore.it",
+  "aliases": [
+   "OLT"
+  ]
  }
 }
