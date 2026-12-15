@@ -70,7 +70,8 @@
       "Ocean": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 13, attribution: "Esri, GEBCO, NOAA" }),
     };
     base.Dark.addTo(map);
-    L.control.layers(base, { "Sea marks": L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "OpenSeaMap" }) }, { position: "topright" }).addTo(map);
+    const layersCtl = L.control.layers(base, { "Sea marks": L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "OpenSeaMap" }) }, { position: "topright" }).addTo(map);
+    if (window.RigFields) RigFields.attach(map, layersCtl, { esc });
   }
   const cluster = L.markerClusterGroup({ maxClusterRadius: 30, showCoverageOnHover: false, disableClusteringAtZoom: 8 });
   const fieldLayer = L.layerGroup(), pipeLayer = L.layerGroup(), wellLayer = L.layerGroup(), openLayer = L.layerGroup();

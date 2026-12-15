@@ -78,7 +78,8 @@
     map.attributionControl.addAttribution("Land: Natural Earth");
   } else {
     base.Dark.addTo(map);
-    L.control.layers(base, { "Sea marks": seamarks }, { position: "topright" }).addTo(map);
+    const layersCtl = L.control.layers(base, { "Sea marks": seamarks }, { position: "topright" }).addTo(map);
+    if (window.RigFields) RigFields.attach(map, layersCtl, { esc, wikidataOn: true, outlines: true, outlinesOn: true });
   }
   const cluster = L.markerClusterGroup({ maxClusterRadius: 38, showCoverageOnHover: false, spiderfyOnMaxZoom: true });
   map.addLayer(cluster);

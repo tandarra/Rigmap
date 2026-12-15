@@ -169,3 +169,6 @@ details summary{cursor:pointer;color:var(--accent2);margin:6px 0}
 .hero .findphoto a{color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:rgba(11,18,32,.7)}
 .leaflet-tooltip.field-label{background:rgba(11,18,32,.82);border:1px solid rgba(125,211,252,.45);color:#e2e8f0;font:600 11px var(--display,inherit);letter-spacing:.02em;padding:2px 8px;border-radius:999px;box-shadow:none;white-space:nowrap}
 .leaflet-tooltip.field-label::before{display:none}
+.leaflet-tooltip.wd-label{background:transparent;border:0;box-shadow:none;color:#cbd5e1;font:600 10.5px/1 var(--display,inherit);text-shadow:0 0 3px #0b1220,0 0 3px #0b1220;padding:0}
+.leaflet-tooltip.wd-label::before{display:none}
+.leaflet-tooltip.field-name{font-size:11px;color:#f1f5f9;letter-spacing:.02em;text-transform:uppercase}
