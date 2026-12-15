@@ -1,10 +1,10 @@
 # Offshore & LNG assets by country
 
-## 🌏 World: 9.6% documented
+## 🌏 World: 10.0% documented
 
-`████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **25 / 260** catalogued assets fully documented
+`████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **26 / 261** catalogued assets fully documented
 
-**260 assets** in **43 countries** (78 country folders) · Operating 225 · Construction 9 · Planned 3 · Decommissioning 11 · Decommissioned 5 · Idle / mothballed 1 · Unverified 6 · updated 2026-12-15
+**261 assets** in **43 countries** (78 country folders) · Operating 225 · Construction 9 · Planned 3 · Decommissioning 11 · Decommissioned 6 · Idle / mothballed 1 · Unverified 6 · updated 2026-12-16
 
 Production platforms, floating production units (FPSO, FSO, FLNG, FSRU), LNG and gas plants, compressor stations and pipelines, catalogued per country in [`data/countries/`](data/countries/). *Documented* means the asset has an operator, a start-up date (or is under construction or planned), a capacity, depth or description, a verifiable source and a known status. Drilling rigs are tracked separately by contractor on the [drilling map](index.html).
 
@@ -13,7 +13,7 @@ Production platforms, floating production units (FPSO, FSO, FLNG, FSRU), LNG and
 | Country | Documented | Operating | Construction | Planned | Decommissioning | Decommissioned | Unverified | Folder |
 |---|---|---|---|---|---|---|---|---|
 | [Australia](https://tandarra.github.io/Rigmap/production.html#country=Australia) | 6 / 62 (10%) | 45 | 3 | 0 | 10 | 1 | 3 | [`australia/`](data/countries/australia/) |
-| [New Zealand](https://tandarra.github.io/Rigmap/production.html#country=New%20Zealand) | 19 / 28 (68%) | 23 | 0 | 1 | 0 | 1 | 2 | [`new-zealand/`](data/countries/new-zealand/) |
+| [New Zealand](https://tandarra.github.io/Rigmap/production.html#country=New%20Zealand) | 20 / 29 (69%) | 23 | 0 | 1 | 0 | 2 | 2 | [`new-zealand/`](data/countries/new-zealand/) |
 | [Norway](https://tandarra.github.io/Rigmap/production.html#country=Norway) | 0 / 21 (0%) | 21 | 0 | 0 | 0 | 0 | 0 | [`norway/`](data/countries/norway/) |
 | [United States](https://tandarra.github.io/Rigmap/production.html#country=United%20States) | 0 / 17 (0%) | 17 | 0 | 0 | 0 | 0 | 0 | [`united-states/`](data/countries/united-states/) |
 | [Brazil](https://tandarra.github.io/Rigmap/production.html#country=Brazil) | 0 / 16 (0%) | 16 | 0 | 0 | 0 | 0 | 0 | [`brazil/`](data/countries/brazil/) |
