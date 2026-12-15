@@ -24,6 +24,18 @@
 
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // no free photo on file: offer photo searches (links only — those photos belong to their owners)
+  function photoFinder(r) {
+    const q = encodeURIComponent(r.name), kind = { drillship: "drillship", jackup: "jack-up rig", semi: "semi-submersible", fpso: "FPSO", platform: "platform" }[r.type] || "";
+    const ql = encodeURIComponent(`"${r.name}" ${kind}`.trim());
+    return `<div class="findphoto"><span>No free photo yet · find one:</span>
+      <a href="https://www.google.com/search?tbm=isch&q=${ql}" target="_blank" rel="noopener">Google Images</a>
+      <a href="https://www.shipspotting.com/photos/gallery?shipName=${q}" target="_blank" rel="noopener">ShipSpotting</a>
+      <a href="https://commons.wikimedia.org/w/index.php?search=${q}&title=Special:MediaSearch&type=image" target="_blank" rel="noopener">Wikimedia</a></div>`;
+  }
+  // whole photo, centred, over a blurred copy of itself (no cropping)
+  const heroPhoto = (r) => `<img class="bg" src="${esc(r.image)}" alt="" aria-hidden="true" referrerpolicy="no-referrer" onerror="this.remove()"><img class="photo" src="${esc(r.image)}" alt="${esc(r.name)}" referrerpolicy="no-referrer" onerror="this.parentNode.querySelectorAll('img').forEach(i=>i.remove())">`;
+
   const money = (n) => (n ? `$${n >= 1e6 ? (n / 1e6).toFixed(2) + "M" : Math.round(n / 1000) + "k"}` : "");
   const getJSON = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   const ago = (ts) => {
@@ -239,7 +251,7 @@
       : `<span class="badge">NO POS</span><span>No location disclosed in public sources.</span>`;
 
     $("#detail").innerHTML = `
-      <div class="hero">${r.image ? `<img class="photo" src="${esc(r.image)}" alt="${esc(r.name)}" referrerpolicy="no-referrer" onerror="this.remove()">` : `<span class="ph">${glyph(r.type, st.hex, o.color, 110)}</span>`}${credit}
+      <div class="hero">${r.image ? heroPhoto(r) : `<span class="ph">${glyph(r.type, st.hex, o.color, 110)}</span>${photoFinder(r)}`}${credit}
         <button class="close" aria-label="Close">×</button></div>
       <div class="dbody">
         <div class="dop">${logo(r.operator)}<span>${esc(o.name)}</span></div>

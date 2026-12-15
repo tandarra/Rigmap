@@ -33,6 +33,18 @@
 
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // no free photo on file: offer photo searches (links only — those photos belong to their owners)
+  function photoFinder(r) {
+    const q = encodeURIComponent(r.name), kind = { drillship: "drillship", jackup: "jack-up rig", semi: "semi-submersible", fpso: "FPSO", platform: "platform" }[r.type] || "";
+    const ql = encodeURIComponent(`"${r.name}" ${kind}`.trim());
+    return `<div class="findphoto"><span>No free photo yet · find one:</span>
+      <a href="https://www.google.com/search?tbm=isch&q=${ql}" target="_blank" rel="noopener">Google Images</a>
+      <a href="https://www.shipspotting.com/photos/gallery?shipName=${q}" target="_blank" rel="noopener">ShipSpotting</a>
+      <a href="https://commons.wikimedia.org/w/index.php?search=${q}&title=Special:MediaSearch&type=image" target="_blank" rel="noopener">Wikimedia</a></div>`;
+  }
+  // whole photo, centred, over a blurred copy of itself (no cropping)
+  const heroPhoto = (r) => `<img class="bg" src="${esc(r.image)}" alt="" aria-hidden="true" referrerpolicy="no-referrer" onerror="this.remove()"><img class="photo" src="${esc(r.image)}" alt="${esc(r.name)}" referrerpolicy="no-referrer" onerror="this.parentNode.querySelectorAll('img').forEach(i=>i.remove())">`;
+
   const getJSON = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const ago = (ts) => { const d = (Date.now() - Date.parse(ts)) / 36e5; return !isFinite(d) ? "" : d < 1 ? `${Math.max(1, Math.round(d * 60))} min ago` : d < 48 ? `${Math.round(d)} h ago` : `${Math.round(d / 24)} days ago`; };
   const loadCSV = (url) => new Promise((res, rej) => Papa.parse(url, { download: true, header: true, skipEmptyLines: true, complete: (r) => res(r.data), error: rej }));
@@ -343,7 +355,7 @@
     const pos = r.live ? `<span class="badge live">LIVE AIS</span><span>${esc(r.live.source)} · ${ago(r.live.ts)} · ${r.live.lat.toFixed(3)}, ${r.live.lon.toFixed(3)}</span>`
       : `<span class="badge">APPROX</span><span>Approximate ${offshore ? "field" : "site"} location (${r.lat?.toFixed(2)}, ${r.lon?.toFixed(2)}). Verify with the satellite / AIS links.</span>`;
     showDetail(`
-      <div class="hero">${r.image ? `<img class="photo" src="${esc(r.image)}" alt="${esc(r.name)}" referrerpolicy="no-referrer" onerror="this.remove()">` : `<span class="ph">${glyph(r.type, st.hex, p?.color, 110)}</span>`}
+      <div class="hero">${r.image ? heroPhoto(r) : `<span class="ph">${glyph(r.type, st.hex, p?.color, 110)}</span>${photoFinder(r)}`}
         ${r.image ? `<span class="credit"><a href="${esc(r.image_page)}" target="_blank" rel="noopener">Photo: ${esc(r.image_credit)}${r.image_license ? " · " + esc(r.image_license) : ""}</a></span>` : ""}
         <button class="close" aria-label="Close">×</button></div>
       <div class="dbody">

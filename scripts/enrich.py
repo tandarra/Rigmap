@@ -5,7 +5,9 @@ For each rig (unless the CSV already sets spec_url / image):
     rig name, then try common URL patterns; a page counts only if it returns
     200 and mentions the rig name.
   * photo: the spec page's og:image (operator's own photo), else the best
-    Wikimedia Commons match (with author + licence for attribution).
+    free photo: Wikidata image (P18), a Commons category named after the rig, or
+    a strict Commons search (author + licence kept for attribution).
+  * data/photos.csv overrides everything (add your own / licensed photos there).
 Operator logos: apple-touch-icon / icon links from the operator homepage.
 
 Writes data/enrich.json. Runs in GitHub Actions (needs open internet).
@@ -124,6 +126,99 @@ def commons(name, typ, ops_name=""):
     return None
 
 
+# ---------- extra free photo sources: Wikidata (P18) and Commons ship/rig categories ----------
+KIND_RE = re.compile(r"drill|rig\b|jack.?up|semi.?sub|platform|fpso|fso\b|flng|fsru|floating|ship|vessel|tanker|offshore|oil|gas|lng|plant|terminal|refinery|methanol", re.I)
+COMMONS = "https://commons.wikimedia.org/w/api.php"
+
+
+def commons_file_info(fname):
+    r = get(COMMONS, params={"action": "query", "format": "json", "titles": f"File:{fname}", "prop": "imageinfo",
+                             "iiprop": "url|extmetadata|mime", "iiurlwidth": 1280})
+    try:
+        pg = list(r.json()["query"]["pages"].values())[0]
+        ii = pg["imageinfo"][0]
+    except Exception:
+        return None
+    if ii.get("mime") not in ("image/jpeg", "image/png", "image/webp"):
+        return None
+    md = ii.get("extmetadata", {})
+    strip = lambda v: re.sub(r"<[^>]+>", "", (md.get(v) or {}).get("value", "")).strip()
+    return {"image": ii.get("thumburl") or ii.get("url"), "image_page": ii.get("descriptionurl"),
+            "image_credit": strip("Artist")[:120] or "Wikimedia Commons", "image_license": strip("LicenseShortName")}
+
+
+def wikidata_image(name):
+    """Exact-name Wikidata item that is a rig/vessel/facility and has an image (P18)."""
+    r = get("https://www.wikidata.org/w/api.php", params={"action": "wbsearchentities", "format": "json", "language": "en",
+            "type": "item", "limit": 7, "search": name})
+    if r is None or r.status_code != 200:
+        return None
+    for hit in r.json().get("search", []):
+        labels = [hit.get("label", "")] + [hit.get("match", {}).get("text", "")]
+        if not any(norm(l) == norm(name) for l in labels) or not KIND_RE.search(hit.get("description", "")):
+            continue
+        e = get("https://www.wikidata.org/w/api.php", params={"action": "wbgetentities", "format": "json", "ids": hit["id"], "props": "claims"})
+        try:
+            claims = e.json()["entities"][hit["id"]]["claims"]
+            fname = claims["P18"][0]["mainsnak"]["datavalue"]["value"]
+        except Exception:
+            continue
+        info = commons_file_info(fname)
+        if info:
+            info["wikidata"] = f"https://www.wikidata.org/wiki/{hit['id']}"
+            return info
+    return None
+
+
+def commons_category_image(name):
+    """A Commons category named after the rig/vessel, e.g. 'Category:West Hercules (ship, 2008)'."""
+    r = get(COMMONS, params={"action": "query", "format": "json", "list": "search", "srsearch": f'intitle:"{name}"',
+                             "srnamespace": 14, "srlimit": 6})
+    if r is None or r.status_code != 200:
+        return None
+    for hit in r.json().get("query", {}).get("search", []):
+        title = hit["title"].split(":", 1)[1]
+        base = re.sub(r"\s*\(.*\)$", "", title)
+        if norm(base) != norm(name):
+            continue
+        ok = re.search(r"\((ship|rig|platform|fpso|drillship|vessel)", title, re.I)
+        if not ok:   # check the category's own parent categories
+            pc = get(COMMONS, params={"action": "query", "format": "json", "titles": hit["title"], "prop": "categories", "cllimit": 30})
+            try:
+                parents = " ".join(c["title"] for pg in pc.json()["query"]["pages"].values() for c in pg.get("categories", []))
+            except Exception:
+                parents = ""
+            ok = KIND_RE.search(parents)
+        if not ok:
+            continue
+        m = get(COMMONS, params={"action": "query", "format": "json", "list": "categorymembers", "cmtitle": hit["title"],
+                                 "cmtype": "file", "cmlimit": 10})
+        try:
+            files = [x["title"].split(":", 1)[1] for x in m.json()["query"]["categorymembers"]]
+        except Exception:
+            files = []
+        for f in files:
+            if re.search(r"map|logo|diagram|plan|\.svg$|\.pdf$|\.tif", f, re.I):
+                continue
+            info = commons_file_info(f)
+            if info:
+                return info
+    return None
+
+
+def free_photo(name):
+    return wikidata_image(name) or commons_category_image(name)
+
+
+# manual photo overrides: data/photos.csv (id,image,image_credit,image_license,image_page) — always win
+MANUAL = {}
+mp = ROOT / "data/photos.csv"
+if mp.exists():
+    for row in csv.DictReader(open(mp)):
+        if row.get("id") and row.get("image"):
+            MANUAL[row["id"]] = {k: row.get(k, "") for k in ("image", "image_credit", "image_license", "image_page")} | {"manual": True}
+
+
 for op_id, op in ops.items():
     home = f"https://www.{op['domain']}/" if not op["domain"].startswith("www") else f"https://{op['domain']}/"
     t = page(home) or page(f"https://{op['domain']}/")
@@ -149,9 +244,11 @@ for rig in rigs:
         if img:
             e.update({"image": img, "image_credit": ops[rig["operator"]]["name"], "image_page": spec})
         else:
-            c = commons(rig["name"], rig["type"], ops[rig["operator"]]["name"].split()[0])
+            c = free_photo(rig["name"]) or commons(rig["name"], rig["type"], ops[rig["operator"]]["name"].split()[0])
             if c:
                 e.update(c)
+    if rig["id"] in MANUAL:
+        e.update(MANUAL[rig["id"]])
     print(rig["id"], "spec" if e.get("spec_url") else "-", "img" if e.get("image") else "-")
     out["rigs"][rig["id"]] = e
 
@@ -207,20 +304,23 @@ def commons_strict(name, word):
 
 facs_path = ROOT / "data/facilities.csv"
 if facs_path.exists():
-    out["facilities"] = {k: v for k, v in out.get("facilities", {}).items() if v.get("wiki") or v.get("manual")}  # re-check weak matches
+    out["facilities"] = {k: v for k, v in out.get("facilities", {}).items() if v.get("wiki") or v.get("wikidata") or v.get("manual")}  # re-check weak matches
     for fac in csv.DictReader(open(facs_path)):
         fe = out["facilities"].setdefault(fac["id"], {})
         if not fe.get("image") and fac["type"] not in ("cpp", "hub"):
             word = FAC_WORD.get(fac["type"], "")
-            c = wiki_image(fac["name"], word) or commons_strict(fac["name"], word)
+            short = re.sub(r"\s*\(.*?\)", "", fac["name"]).strip()
+            c = free_photo(short) or wiki_image(short, word) or commons_strict(short, word)
             if c:
                 fe.update(c)
+        if fac["id"] in MANUAL:
+            fe.update(MANUAL[fac["id"]])
         print("facility", fac["id"], "img" if fe.get("image") else "-")
 
 from collections import Counter
 dupes = Counter(v.get("image") for v in out["rigs"].values() if v.get("image"))
 for v in out["rigs"].values():
-    if v.get("image") and dupes[v["image"]] > 1:
+    if v.get("image") and dupes[v["image"]] > 1 and not v.get("manual"):
         for k in ("image", "image_credit", "image_page", "image_license"):
             v.pop(k, None)
 
