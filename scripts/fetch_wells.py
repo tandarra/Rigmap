@@ -190,7 +190,7 @@ def au():
         if first:
             print("au fields:", list(p)[:40]); first = False
         purpose = pick(p, "purpose", "boreholePurpose", "borehole_purpose", "BOREHOLE_PURPOSE", "BOREHOLE_TYPE", "type", "BOREHOLE_CLASS")
-        if not purpose or not re.search(r"petrol|oil|gas|hydrocarbon|explor|appraisal|develop|csg|coal seam", purpose, re.I):
+        if not re.match(r"\s*(petroleum|csg|coal seam|oil|gas)", purpose or "", re.I):
             continue   # keep petroleum wells, drop water bores / mineral holes
         try:
             c = (round(float(pick(p, "COLLAR_LAT_GDA94", "LATITUDE")), 5), round(float(pick(p, "COLLAR_LONG_GDA94", "LONGITUDE")), 5))
@@ -199,7 +199,7 @@ def au():
         if not c:
             continue
         rows.append([c[0], c[1], pick(p, "BOREHOLE_NAME", "name", "boreholeName", "WELL_NAME"), " · ".join(v for v in (purpose, pick(p, "BOREHOLE_STATUS", "status")) if v).lower(),
-                     content(purpose, pick(p, "BOREHOLE_STATUS", "result", "status")), pick(p, "OPERATOR", "operator", "BOREHOLE_OPERATOR", "driller"),
+                     ("gas" if re.match(r"\s*csg", purpose, re.I) else content(pick(p, "BOREHOLE_STATUS", "result", "status"))), pick(p, "OPERATOR", "operator", "BOREHOLE_OPERATOR", "driller"),
                      year(pick(p, "DRILLING_START_DATE", "SPUD_DATE", "drillStartDate", "start_date", "COMPLETION_DATE"))])
     save("au", {"name": "Australia — boreholes (Geoscience Australia)", "country": "Australia", "license": "CC BY 4.0 — Geoscience Australia",
                 "url": "https://data.gov.au/data/dataset/663a8538-b8ac-42b3-87b1-2a6146e17bce"}, rows)
