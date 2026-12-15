@@ -8,13 +8,14 @@
     cpf: ["Production semi / CPF", "floating"], semi: ["Production semi", "floating"], tlp: ["TLP", "floating"], spar: ["Spar", "floating"],
     platform: ["Fixed platform", "fixed"], lng_plant: ["LNG plant", "onshore"], gas_plant: ["Gas plant", "onshore"],
     cpp: ["Compressor / CPP", "onshore"], terminal: ["Terminal", "onshore"], hub: ["Gas hub", "onshore"],
+    petrochem: ["Petrochemical / refinery", "onshore"], storage: ["Gas storage", "onshore"],
   };
   const STATUS = {
     producing: { label: "Operating", hex: "#22c55e" }, construction: { label: "Under construction", hex: "#38bdf8" },
     planned: { label: "Planned / pre-FID", hex: "#f59e0b" }, decommissioning: { label: "Decommissioning", hex: "#f97316" },
-    decommissioned: { label: "Decommissioned", hex: "#94a3b8" }, unknown: { label: "Unverified", hex: "#a78bfa" },
+    decommissioned: { label: "Decommissioned", hex: "#94a3b8" }, idle: { label: "Idle / mothballed", hex: "#eab308" }, unknown: { label: "Unverified", hex: "#a78bfa" },
   };
-  const PRODUCT = { gas: "#f59e0b", condensate: "#f472b6", oil: "#a3e635" };
+  const PRODUCT = { gas: "#f59e0b", condensate: "#f472b6", oil: "#a3e635", products: "#60a5fa" };
 
   const G = {
     ship: (f, s) => `<path d="M3 17h26l-3 7H6z" fill="${f}" stroke="${s}" stroke-width="1.6"/><rect x="8" y="11" width="14" height="6" fill="${f}" stroke="${s}" stroke-width="1.3"/><path d="M24 17V8" stroke="${s}" stroke-width="2"/>`,
@@ -27,7 +28,7 @@
     hub: (f, s) => `<path d="M16 4l12 12-12 12L4 16z" fill="${f}" stroke="${s}" stroke-width="1.8"/>`,
   };
   const SHAPE = { fpso: "ship", fso: "ship", flng: "lngship", fsru: "lngship", cpf: "semi", semi: "semi", tlp: "semi", spar: "spar",
-    platform: "platform", lng_plant: "plant", gas_plant: "plant", terminal: "plant", cpp: "cpp", hub: "hub" };
+    platform: "platform", lng_plant: "plant", gas_plant: "plant", terminal: "plant", cpp: "cpp", hub: "hub", petrochem: "plant", storage: "cpp" };
   const glyph = (type, fill, stroke = "#0b1220", size = 28) => `<svg viewBox="0 0 32 32" width="${size}" height="${size}" aria-hidden="true">${G[SHAPE[type] || "platform"](fill, stroke)}</svg>`;
 
   const $ = (s) => document.querySelector(s);

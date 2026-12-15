@@ -21,11 +21,11 @@ CDIR = ROOT / "data/countries"
 CHECK_ONLY = "--check" in sys.argv
 FIELDS = ["id", "name", "type", "status", "project", "operator", "owner", "field", "country", "lat", "lon", "pos_source",
           "start_year", "water_depth_m", "capacity", "notes", "sources", "url", "imo", "mmsi"]
-TYPES = {"fpso", "fso", "flng", "fsru", "cpf", "semi", "tlp", "spar", "platform", "lng_plant", "gas_plant", "cpp", "terminal", "hub"}
-STATUSES = ["producing", "construction", "planned", "decommissioning", "decommissioned", "unknown"]
+TYPES = {"fpso", "fso", "flng", "fsru", "cpf", "semi", "tlp", "spar", "platform", "lng_plant", "gas_plant", "cpp", "terminal", "hub", "petrochem", "storage"}
+STATUSES = ["producing", "construction", "planned", "decommissioning", "decommissioned", "idle", "unknown"]
 STATUS_LABEL = {"producing": "Operating", "construction": "Construction", "planned": "Planned", "decommissioning": "Decommissioning",
-                "decommissioned": "Decommissioned", "unknown": "Unverified"}
-SITE = "https://rigmap.tandarra.net"
+                "decommissioned": "Decommissioned", "idle": "Idle / mothballed", "unknown": "Unverified"}
+SITE = "https://tandarra.github.io/Rigmap"
 errors, facs, projects, pipes, meta = [], [], [], [], {}
 
 

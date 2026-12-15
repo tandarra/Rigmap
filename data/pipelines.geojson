@@ -550,44 +550,15 @@
   {
    "type": "Feature",
    "properties": {
-    "id": "m-ui-a-oaonui-pipelines",
-    "name": "Māui A → Oaonui pipelines",
-    "project": "maui",
-    "product": "gas",
-    "length_km": 35,
-    "diameter": "",
-    "operator": "OMV New Zealand",
-    "builder": "",
-    "note": "Separate gas and condensate lines to the Māui Production Station",
-    "schematic": true,
-    "country": "New Zealand"
-   },
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      173.43,
-      -39.555
-     ],
-     [
-      173.8,
-      -39.4
-     ]
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "id": "m-ui-b-m-ui-a",
+    "id": "maui-b-maui-a",
     "name": "Māui B → Māui A",
     "project": "maui",
     "product": "gas",
-    "length_km": "",
+    "length_km": 14,
     "diameter": "",
     "operator": "OMV New Zealand",
     "builder": "",
-    "note": "",
+    "note": "Infield line from the southern platform.",
     "schematic": true,
     "country": "New Zealand"
    },
@@ -601,6 +572,417 @@
      [
       173.43,
       -39.555
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "maui-a-oaonui",
+    "name": "Māui A → Oaonui (gas and condensate)",
+    "project": "maui",
+    "product": "gas",
+    "length_km": 35,
+    "diameter": "",
+    "operator": "OMV New Zealand",
+    "builder": "",
+    "note": "Two parallel lines, gas and condensate. Built 1976.",
+    "schematic": true,
+    "country": "New Zealand"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      173.43,
+      -39.555
+     ],
+     [
+      173.65,
+      -39.45
+     ],
+     [
+      173.81,
+      -39.395
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "oaonui-omata",
+    "name": "Oaonui → Omata tank farm → Port Taranaki",
+    "project": "maui",
+    "product": "condensate",
+    "length_km": "",
+    "diameter": "",
+    "operator": "OMV New Zealand",
+    "builder": "",
+    "note": "Condensate to storage and the Newton King tanker terminal. Route schematic.",
+    "schematic": true,
+    "country": "New Zealand"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      173.81,
+      -39.395
+     ],
+     [
+      173.88,
+      -39.25
+     ],
+     [
+      173.98,
+      -39.13
+     ],
+     [
+      174.03,
+      -39.085
+     ],
+     [
+      174.034,
+      -39.056
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "maui-pipeline",
+    "name": "Māui Pipeline (400/403 line) Oaonui → Huntly",
+    "project": "maui",
+    "product": "gas",
+    "length_km": 307,
+    "diameter": "750 mm (30 in)",
+    "operator": "First Gas",
+    "builder": "McConnell Dowell JV",
+    "note": "NZ's main gas trunk line; carries ~80% of NZ gas. Built 1977.",
+    "schematic": true,
+    "country": "New Zealand"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      173.81,
+      -39.395
+     ],
+     [
+      173.88,
+      -39.25
+     ],
+     [
+      174.065,
+      -39.085
+     ],
+     [
+      174.3,
+      -38.95
+     ],
+     [
+      174.55,
+      -38.7
+     ],
+     [
+      174.62,
+      -38.36
+     ],
+     [
+      174.85,
+      -38.33
+     ],
+     [
+      175.2,
+      -38.03
+     ],
+     [
+      175.08,
+      -37.59
+     ],
+     [
+      175.146,
+      -37.544
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "first-gas-300",
+    "name": "300 line Frankley Road → Kapuni (KGTP)",
+    "project": "kapuni",
+    "product": "gas",
+    "length_km": 47,
+    "diameter": "500 mm (20 in)",
+    "operator": "First Gas",
+    "builder": "",
+    "note": " Built 1974.",
+    "schematic": true,
+    "country": "New Zealand"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      174.065,
+      -39.085
+     ],
+     [
+      174.12,
+      -39.25
+     ],
+     [
+      174.163,
+      -39.479
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "first-gas-100",
+    "name": "100 line Kapuni → Wellington",
+    "project": "kapuni",
+    "product": "gas",
+    "length_km": 253,
+    "diameter": "200 mm (8 in)",
+    "operator": "First Gas",
+    "builder": "",
+    "note": "Original Kapuni trunk line to Wellington (Waitangirua). Built 1968.",
+    "schematic": true,
+    "country": "New Zealand"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      174.163,
+      -39.479
+     ],
+     [
+      174.28,
+      -39.59
+     ],
+     [
+      175.05,
+      -39.93
+     ],
+     [
+      175.61,
+      -40.35
+     ],
+     [
+      175.29,
+      -40.62
+     ],
+     [
+      175.0,
+      -41.0
+     ],
+     [
+      174.87,
+      -41.13
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "first-gas-400b",
+    "name": "400B line Rotowaro → Westfield (Auckland)",
+    "project": "maui",
+    "product": "gas",
+    "length_km": 90,
+    "diameter": "350 mm (14 in)",
+    "operator": "First Gas",
+    "builder": "",
+    "note": " Built 1981.",
+    "schematic": true,
+    "country": "New Zealand"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      175.08,
+      -37.59
+     ],
+     [
+      175.0,
+      -37.25
+     ],
+     [
+      174.83,
+      -36.93
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "kupe-export",
+    "name": "Kupe platform → Kupe Production Station",
+    "project": "kupe",
+    "product": "gas",
+    "length_km": 30,
+    "diameter": "",
+    "operator": "Beach Energy",
+    "builder": "",
+    "note": "Subsea multiphase line.",
+    "schematic": true,
+    "country": "New Zealand"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      174.12,
+      -39.83
+     ],
+     [
+      174.17,
+      -39.65
+     ],
+     [
+      174.215,
+      -39.585
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pohokura-export",
+    "name": "Pohokura platform → Pohokura Production Station",
+    "project": "pohokura",
+    "product": "gas",
+    "length_km": 4.5,
+    "diameter": "",
+    "operator": "OMV New Zealand",
+    "builder": "",
+    "note": "",
+    "schematic": true,
+    "country": "New Zealand"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      174.245,
+      -38.95
+     ],
+     [
+      174.282,
+      -38.986
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "maari-flowline",
+    "name": "Tiro Tiro Moana → FPSO Raroa",
+    "project": "maari",
+    "product": "oil",
+    "length_km": 1.5,
+    "diameter": "",
+    "operator": "OMV New Zealand",
+    "builder": "",
+    "note": "",
+    "schematic": true,
+    "country": "New Zealand"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      173.29,
+      -39.97
+     ],
+     [
+      173.305,
+      -39.975
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "ahuroa-stratford",
+    "name": "Ahuroa → Stratford power station",
+    "project": "ahuroa",
+    "product": "gas",
+    "length_km": "",
+    "diameter": "",
+    "operator": "Flexgas",
+    "builder": "",
+    "note": "Gas to and from storage. Route schematic.",
+    "schematic": true,
+    "country": "New Zealand"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      174.42,
+      -39.28
+     ],
+     [
+      174.32,
+      -39.36
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "refinery-auckland-pipeline",
+    "name": "Refinery–Auckland Pipeline (Marsden Point → Wiri)",
+    "project": "marsden-point",
+    "product": "products",
+    "length_km": 170,
+    "diameter": "",
+    "operator": "Channel Infrastructure",
+    "builder": "",
+    "note": "Petrol, diesel and jet fuel; ~60,000 bbl/d. Built 1985.",
+    "schematic": true,
+    "country": "New Zealand"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      174.497,
+      -35.835
+     ],
+     [
+      174.45,
+      -36.1
+     ],
+     [
+      174.65,
+      -36.4
+     ],
+     [
+      174.7,
+      -36.75
+     ],
+     [
+      174.868,
+      -37.012
      ]
     ]
    }

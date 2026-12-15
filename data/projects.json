@@ -230,25 +230,58 @@
   "country": "New Zealand",
   "kind": "Offshore gas-condensate",
   "operator": "OMV New Zealand",
-  "partners": "OMV (100%) — OMV's NZ assets offered for sale",
+  "partners": "OMV 100% (Shell 83.75% until 2018)",
   "capex": "",
   "epc": [],
   "fid": "",
-  "construction_start": "1970s",
-  "first_production": "1979 (Māui A full production)",
+  "construction_start": "1976 (pipelay to Oaonui)",
+  "first_production": "May 1979 (Māui A); Māui B 1992",
   "first_export": "",
   "capacity": "",
-  "description": "NZ's largest gas field, ~35 km off South Taranaki. Gas is gathered via the Māui A and Māui B platforms and processed at the Māui Production Station, Oaonui. OMV has told government production is expected to end at the end of 2026.",
+  "description": "Found 1969, first gas to shore May 1979. Gas from Māui B flows to Māui A, then ashore to the Māui Production Station at Oaonui and into the 307 km Māui Pipeline. OMV has told the government production should end by the end of 2026, and has written its reserves down to zero.",
   "links": [
    {
     "label": "OMV in New Zealand",
     "url": "https://www.omv.com/en/omv-in-new-zealand"
+   },
+   {
+    "label": "Gas Industry Co: closure notice",
+    "url": "https://www.gasindustry.co.nz/assets/CoverDocument/GIC-media-release-Maui-closure-notice-24-v2.4.26.pdf"
    }
   ],
   "color": "#c084fc",
   "sources": [
    "https://www.omv.com/en/omv-in-new-zealand",
-   "https://newswire.co.nz/2026/04/maui-gas-field-to-wind-up-production-at-the-end-of-2026-a-year-earlier-than-the-government-had-forecast/"
+   "https://www.gasindustry.co.nz/assets/CoverDocument/GIC-media-release-Maui-closure-notice-24-v2.4.26.pdf",
+   "https://www.omv.com/en/new-zealand-exploration-production"
+  ]
+ },
+ {
+  "id": "pohokura",
+  "name": "Pohokura gas field",
+  "country": "New Zealand",
+  "kind": "Offshore gas-condensate",
+  "operator": "OMV New Zealand",
+  "partners": "OMV 74%, Todd Energy 26%",
+  "capex": "",
+  "epc": [],
+  "fid": "",
+  "construction_start": "",
+  "first_production": "September 2006",
+  "first_export": "",
+  "capacity": "",
+  "description": "NZ's largest gas producer: an unmanned platform 4.5 km offshore plus three onshore wells, processed at an unmanned station beside Motunui. Built by Shell (jacket installed with the Ensco 56 jack-up). Reserves fell sharply in 2026 after the poor POW-5 well; MBIE now expects production to stop in 2033.",
+  "links": [
+   {
+    "label": "Source",
+    "url": "https://www.omv.com/en/omv-in-new-zealand"
+   }
+  ],
+  "color": "#38bdf8",
+  "sources": [
+   "https://www.omv.com/en/omv-in-new-zealand",
+   "https://en.wikipedia.org/wiki/Pohokura",
+   "https://www.mbie.govt.nz/dmsdocument/32004-petroleum-reserves-overview-1-january-2026"
   ]
  },
  {
@@ -257,24 +290,246 @@
   "country": "New Zealand",
   "kind": "Offshore oil",
   "operator": "OMV New Zealand",
-  "partners": "OMV (69%) and partners",
-  "capex": "",
+  "partners": "OMV 69%, Horizon Oil 26%, Cue Energy 5%",
+  "capex": "Maari Growth: ~US$300m (incl. US$80m FPSO upgrade)",
   "epc": [],
+  "fid": "",
+  "construction_start": "",
+  "first_production": "February 2009",
+  "first_export": "",
+  "capacity": "",
+  "description": "NZ's largest producing oil field, 80 km off South Taranaki: the Tiro Tiro Moana wellhead platform feeds the FPSO Raroa 1.5 km away. Passed 50 million barrels in 2025; permit PMP 38160 extended by 10 years. Jadestone's 2019 deal to buy OMV's stake was abandoned.",
+  "links": [
+   {
+    "label": "Source",
+    "url": "https://www.world-energy.org/article/53581.html"
+   }
+  ],
+  "color": "#a3e635",
+  "sources": [
+   "https://www.world-energy.org/article/53581.html",
+   "https://www.offshore-energy.biz/?p=781046",
+   "https://www.offshore-mag.com/production/news/55305421/cue-energy-maari-field-offshore-new-zealand-reaches-production-milestone-extension-sought"
+  ]
+ },
+ {
+  "id": "kupe",
+  "name": "Kupe gas field",
+  "country": "New Zealand",
+  "kind": "Offshore gas-condensate-LPG",
+  "operator": "Beach Energy",
+  "partners": "Beach 50%, Genesis Energy 46%, NZOG 4%",
+  "capex": "~NZ$1.2bn (original development)",
+  "epc": [
+   "Ensco 107 jack-up (jacket installation and first three wells)"
+  ],
   "fid": "",
   "construction_start": "",
   "first_production": "2009",
   "first_export": "",
-  "capacity": "",
-  "description": "NZ's largest producing oil field, 80 km off South Taranaki: Tiro Tiro Moana wellhead platform with the Raroa FPSO.",
+  "capacity": "77 TJ/d gas",
+  "description": "Unmanned platform 30 km off Manaia, joined by a 30 km pipeline to the Kupe Production Station near Hāwera. Supplies 10–15% of NZ gas and about half its LPG. The A$72m inlet compression project finished in 2021; Kupe Phase 2 added the KS-9 well in 2023–24.",
   "links": [
    {
-    "label": "OMV in New Zealand",
-    "url": "https://www.omv.com/en/omv-in-new-zealand"
+    "label": "Source",
+    "url": "https://engage.beachenergy.com.au/kupe-phase-2"
    }
   ],
-  "color": "#c084fc",
+  "color": "#f472b6",
   "sources": [
-   "https://www.omv.com/en/omv-in-new-zealand"
+   "https://engage.beachenergy.com.au/kupe-phase-2",
+   "https://www.nzog.com/news/kupe-compression-project-successfully-complete",
+   "https://www.energynewsbulletin.net/drilling/news/1072730/drilling-seismic-underway-nz-delays"
+  ]
+ },
+ {
+  "id": "kapuni",
+  "name": "Kapuni field & gas plants",
+  "country": "New Zealand",
+  "kind": "Onshore gas-condensate",
+  "operator": "Todd Energy",
+  "partners": "Todd 100% (since 2017)",
+  "capex": "",
+  "epc": [],
+  "fid": "",
+  "construction_start": "",
+  "first_production": "1970",
+  "first_export": "",
+  "capacity": "",
+  "description": "NZ's first commercial gas field, found in 1959 with plant operating from 1970. Todd bought Shell's half in 2017 and the Kapuni Gas Treatment Plant from Vector in 2019/20. Ballance's ammonia-urea plant sits alongside.",
+  "links": [
+   {
+    "label": "Source",
+    "url": "https://toddenergy.co.nz/kapuni"
+   }
+  ],
+  "color": "#22d3ee",
+  "sources": [
+   "https://toddenergy.co.nz/kapuni",
+   "https://teara.govt.nz/en/photograph/25906/kapuni-gas-production-station",
+   "https://toddenergy.co.nz/?p=125"
+  ]
+ },
+ {
+  "id": "mckee-mangahewa",
+  "name": "McKee & Mangahewa fields",
+  "country": "New Zealand",
+  "kind": "Onshore gas-condensate",
+  "operator": "Todd Energy",
+  "partners": "Todd 100%",
+  "capex": "$840m (MET2 expansion, 2014)",
+  "epc": [],
+  "fid": "",
+  "construction_start": "",
+  "first_production": "1984 (McKee)",
+  "first_export": "",
+  "capacity": "~45 PJ/yr",
+  "description": "Adjacent fields 20 km north-east of New Plymouth with 30+ wells feeding one production station. The $840m Mangahewa Expansion Train 2 (2014) more than doubled capacity. Todd also runs the 100 MW McKee peaker and its own Big Ben drilling rig.",
+  "links": [
+   {
+    "label": "Source",
+    "url": "https://toddenergy.co.nz/mckee-mangahewa"
+   }
+  ],
+  "color": "#fb923c",
+  "sources": [
+   "https://toddenergy.co.nz/mckee-mangahewa",
+   "https://en.wikipedia.org/wiki/McKee_field",
+   "https://toddenergy.co.nz/peakers/"
+  ]
+ },
+ {
+  "id": "tui",
+  "name": "Tui oil field",
+  "country": "New Zealand",
+  "kind": "Offshore oil (decommissioned)",
+  "operator": "Crown (MBIE)",
+  "partners": "",
+  "capex": "",
+  "epc": [],
+  "fid": "",
+  "construction_start": "",
+  "first_production": "2007",
+  "first_export": "",
+  "capacity": "",
+  "description": "Produced through the Umuroa FPSO from 2007. After operator Tamarind Taranaki went into receivership, the Crown ran decommissioning, completed 30 June 2025.",
+  "links": [
+   {
+    "label": "Source",
+    "url": "https://www.mbie.govt.nz/building-and-energy/energy-and-natural-resources/tui-project/"
+   }
+  ],
+  "color": "#94a3b8",
+  "sources": [
+   "https://www.mbie.govt.nz/building-and-energy/energy-and-natural-resources/tui-project/"
+  ]
+ },
+ {
+  "id": "ahuroa",
+  "name": "Ahuroa gas storage",
+  "country": "New Zealand",
+  "kind": "Underground gas storage",
+  "operator": "Flexgas",
+  "partners": "Flexgas (Clarus)",
+  "capex": "$177m",
+  "epc": [],
+  "fid": "",
+  "construction_start": "",
+  "first_production": "2011",
+  "first_export": "",
+  "capacity": "",
+  "description": "Depleted gas field converted to storage by Origin Energy; opened 2011 ($177m). NZ's only large-scale gas storage.",
+  "links": [
+   {
+    "label": "Source",
+    "url": "https://en.wikipedia.org/wiki/Ahuroa_Gas_Storage_Facility"
+   }
+  ],
+  "color": "#eab308",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ahuroa_Gas_Storage_Facility",
+   "https://mbie.govt.nz/building-and-energy/energy-and-natural-resources/energy-generation-and-markets/gas-market/gas-security"
+  ]
+ },
+ {
+  "id": "methanex-nz",
+  "name": "Methanex New Zealand",
+  "country": "New Zealand",
+  "kind": "Methanol production",
+  "operator": "Methanex",
+  "partners": "Methanex",
+  "capex": "",
+  "epc": [],
+  "fid": "",
+  "construction_start": "",
+  "first_production": "",
+  "first_export": "",
+  "capacity": "",
+  "description": "Motunui and Waitara Valley methanol plants, historically ~40% of NZ gas use with ~95% exported. Waitara Valley mothballed 2021; Motunui to be idled in Q1 2027 after Methanex sold its gas to 2030.",
+  "links": [
+   {
+    "label": "Source",
+    "url": "https://www.spglobal.com/energy/en/news-research/latest-news/chemicals/090226-methanex-to-idle-new-zealand-plants-from-2027-as-gas-supply-outlook-worsens"
+   }
+  ],
+  "color": "#e879f9",
+  "sources": [
+   "https://www.spglobal.com/energy/en/news-research/latest-news/chemicals/090226-methanex-to-idle-new-zealand-plants-from-2027-as-gas-supply-outlook-worsens",
+   "https://waateanews.com/2026/09/04/end-of-an-industrial-era-methanex-shutdown-puts-300-taranaki-jobs-on-the-line/"
+  ]
+ },
+ {
+  "id": "taranaki-lng",
+  "name": "Taranaki LNG import facility",
+  "country": "New Zealand",
+  "kind": "LNG import (planned)",
+  "operator": "NZ Government",
+  "partners": "Provider to be chosen",
+  "capex": "~NZ$1bn (indicative)",
+  "epc": [],
+  "fid": "Preferred provider due late 2026",
+  "construction_start": "",
+  "first_production": "",
+  "first_export": "",
+  "capacity": "~12 PJ/yr",
+  "description": "Announced February 2026 to cover dry years and declining domestic gas. Two shortlisted providers both propose Port Taranaki; indicative cost ~NZ$1bn, 12 PJ/yr, possibly operating by 2028.",
+  "links": [
+   {
+    "label": "Source",
+    "url": "https://www.mbie.govt.nz/about/news/government-says-yes-to-liquefied-natural-gas"
+   }
+  ],
+  "color": "#60a5fa",
+  "sources": [
+   "https://www.mbie.govt.nz/about/news/government-says-yes-to-liquefied-natural-gas",
+   "https://www.mbie.govt.nz/about/news/lng-imports-to-help-secure-affordable-energy"
+  ]
+ },
+ {
+  "id": "marsden-point",
+  "name": "Marsden Point & Refinery–Auckland Pipeline",
+  "country": "New Zealand",
+  "kind": "Fuel import terminal and products pipeline",
+  "operator": "Channel Infrastructure",
+  "partners": "Channel Infrastructure",
+  "capex": "",
+  "epc": [],
+  "fid": "",
+  "construction_start": "",
+  "first_production": "",
+  "first_export": "",
+  "capacity": "",
+  "description": "NZ's only refinery (1964) stopped refining in 2022 and is now an import terminal. The 170 km multi-product pipeline (1985) carries petrol, diesel and jet fuel to Wiri, Auckland.",
+  "links": [
+   {
+    "label": "Source",
+    "url": "https://channelnz.com/what-we-do/terminal-pipeline-services/"
+   }
+  ],
+  "color": "#93c5fd",
+  "sources": [
+   "https://channelnz.com/what-we-do/terminal-pipeline-services/",
+   "https://gem.wiki/Refinery_Auckland_Pipeline_(RAP)"
   ]
  }
 ]

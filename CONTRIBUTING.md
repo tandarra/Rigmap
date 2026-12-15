@@ -18,8 +18,8 @@ When the pull request is merged, the maps and [COUNTRIES.md](COUNTRIES.md) rebui
 |---|---|---|
 | `id` | yes | Unique lower-case slug, e.g. `ichthys-venturer` (letters, digits, hyphens) |
 | `name` | yes | Common name, e.g. `Ichthys Venturer` |
-| `type` | yes | One of `fpso`, `fso`, `flng`, `fsru`, `cpf` (central processing semi), `semi` (production semi), `tlp`, `spar`, `platform` (fixed), `lng_plant`, `gas_plant`, `cpp` (compressor or central processing plant), `terminal`, `hub` |
-| `status` | yes | One of `producing` (operating), `construction`, `planned`, `decommissioning`, `decommissioned`, `unknown` |
+| `type` | yes | One of `fpso`, `fso`, `flng`, `fsru`, `cpf` (central processing semi), `semi` (production semi), `tlp`, `spar`, `platform` (fixed), `lng_plant`, `gas_plant`, `cpp` (compressor or central processing plant), `terminal`, `hub`, `petrochem` (methanol, fertiliser, refinery), `storage` (underground gas storage) |
+| `status` | yes | One of `producing` (operating), `construction`, `planned`, `decommissioning`, `decommissioned`, `idle` (mothballed or suspended), `unknown` |
 | `project` | | A project `id` from the same folder's `projects.json` |
 | `operator`, `owner` | | Current operator; owner or builder (e.g. the FPSO contractor) |
 | `field` | | Field or site name |
