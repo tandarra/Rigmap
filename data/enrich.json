@@ -7,6 +7,7 @@
    "image_page": "https://commons.wikimedia.org/wiki/File:Aasta_Hansteen.jpg",
    "wiki": "https://en.wikipedia.org/wiki/Aasta_Hansteen_spar"
   },
+  "adriatic-lng": {},
   "agbami": {},
   "agogo-fpso": {},
   "ahuroa-gas-storage": {},
@@ -21,12 +22,7 @@
    "image_page": "https://commons.wikimedia.org/wiki/File:Cruzador_Almirante_Barroso_1.jpg"
   },
   "almirante-tamandar": {},
-  "anchor": {
-   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Liebherr_drilling_LB_36_rig_ANCHOR.jpg/1280px-Liebherr_drilling_LB_36_rig_ANCHOR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "image_credit": "PvOberstein",
-   "image_license": "CC0",
-   "image_page": "https://commons.wikimedia.org/wiki/File:Liebherr_drilling_LB_36_rig_ANCHOR.jpg"
-  },
+  "anchor": {},
   "angel": {},
   "angola-lng": {},
   "aplng-plant": {},
@@ -39,19 +35,24 @@
   },
   "arcadia-gpf": {},
   "arctic-lng-2": {},
+  "argo-cassiopea": {},
   "argos": {},
+  "assaluyeh-gas-refineries": {},
   "atlantic-lng": {},
   "atlantis-pq": {},
   "bacalhau": {},
   "bach-ho": {},
   "baleine-fpso": {},
   "ballance-kapuni": {},
+  "barbara-field": {},
   "barracouta": {},
+  "bassein": {},
   "bay-du-nord-fpso": {},
   "bayu-undan": {},
   "big-foot": {},
   "bonga": {},
   "bream-a": {},
+  "bukha-west-bukha": {},
   "buzzard": {
    "image": "https://upload.wikimedia.org/wikipedia/commons/8/82/Buzzard_-_North_Sea_Oil_Rig_sails_%28geograph_1832631%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
    "image_credit": "Anonymous",
@@ -72,6 +73,7 @@
   "coral-norte-flng": {},
   "coral-sul-flng": {},
   "corrib-gas-terminal-bellanaboy": {},
+  "cova-val-dagri": {},
   "crux": {},
   "culzean": {},
   "dalia": {},
@@ -80,6 +82,7 @@
   "darwin-lng": {},
   "deep-panuke": {},
   "deep-sea-no-1": {},
+  "dongfang-1-1": {},
   "edvard-grieg": {
    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Edvard_Grieg%2C_Nordsj%C3%B8en_%2828527647586%29.jpg/1280px-Edvard_Grieg%2C_Nordsj%C3%B8en_%2828527647586%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "image_credit": "Norsk olje og gass",
@@ -96,6 +99,7 @@
   "erha": {},
   "errea-wittu": {},
   "eurombah-creek-gpf": {},
+  "fahud": {},
   "fairview-gpf": {},
   "flounder": {},
   "fortescue": {},
@@ -179,6 +183,7 @@
   "ichthys-lng-plant": {},
   "ichthys-venturer": {},
   "italia-fsru-piombino": {},
+  "iwafune-oki-platform": {},
   "jack-st-malo": {},
   "jaguar": {},
   "jangkrik-fpu": {},
@@ -205,6 +210,15 @@
   "kashagan-island-d": {},
   "kenya-cpp": {},
   "kg-d6-onshore-terminal": {},
+  "kg-dwn-98-2-fpso": {},
+  "kharg-island-terminal": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Kharg_oil_loading_terminal.jpg/1280px-Kharg_oil_loading_terminal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "National Iranian Oil Company",
+   "image_license": "Public domain",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Kharg_oil_loading_terminal.jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q96357542"
+  },
+  "khazzan-cpf": {},
   "kikeh-fpso": {},
   "kingfish-a": {},
   "kingfish-b": {},
@@ -231,6 +245,7 @@
   "liza-destiny": {},
   "liza-unity": {},
   "longford-gas-plants": {},
+  "lufeng-oilfields": {},
   "lunskoye-a": {},
   "m-ui-a": {},
   "m-ui-b": {},
@@ -252,6 +267,7 @@
   "malampaya-platform": {},
   "malaysia-lng-bintulu": {},
   "malikai-tlp": {},
+  "mangala-processing-terminal": {},
   "marechal-duque-de-caxias": {},
   "mariner-a": {},
   "marjan": {},
@@ -274,6 +290,7 @@
    "wiki": "https://en.wikipedia.org/wiki/Mumbai_High_Field"
   },
   "na-kika": {},
+  "neelam-heera": {},
   "neptun-deep": {},
   "newton-king-tanker-terminal": {},
   "ngujima-yin": {},
@@ -313,7 +330,9 @@
    "image_license": "CC BY 3.0",
    "image_page": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B5%D1%87%D0%BD%D0%BE%D0%B9_%D0%BF%D0%BE%D1%80%D1%82_%D0%9D%D0%B8%D0%B6%D0%BD%D0%B5%D1%8F%D0%BD%D1%81%D0%BA_-_panoramio.jpg"
   },
+  "olt-toscana-fsru": {},
   "olympus-tlp": {},
+  "oman-lng-qalhat": {},
   "omata-tank-farm": {},
   "one-guyana": {},
   "orana-gpf": {},
@@ -376,11 +395,14 @@
   "qclng-plant": {},
   "raroa": {},
   "ras-laffan-lng": {},
+  "ravva": {},
   "reedy-creek-gpf": {},
+  "reshadat-platform": {},
   "rimu-production-station": {},
   "roma-gpf": {},
   "rubyjo-cpp": {},
   "safaniya": {},
+  "saih-rawl-gas-plant": {},
   "sangachal-terminal": {
    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/TANAP_%281%29.jpg/1280px-TANAP_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "image_credit": "Official website the President of Azerbaijan",
@@ -424,6 +446,7 @@
    "wiki": "https://en.wikipedia.org/wiki/Snorre_oil_field"
   },
   "south-arne": {},
+  "south-pars-platforms": {},
   "spring-gully-gpf": {},
   "st-fergus-gas-terminal": {
    "image": "https://upload.wikimedia.org/wikipedia/commons/5/52/Annachie_lagoon_and_St_Fergus_Gas_Terminal_from_the_air_%28geograph_5301081%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -439,6 +462,7 @@
    "image_page": "https://commons.wikimedia.org/wiki/File:Statfjord_A.JPG",
    "wikidata": "https://www.wikidata.org/wiki/Q2296730"
   },
+  "suizhong-36-1": {},
   "sullom-voe-terminal": {
    "image": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Sullom_-_geograph.org.uk_-_52982.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
    "image_credit": "Stephen McKay",
@@ -452,6 +476,7 @@
   "tangguh-lng": {},
   "tango-flng": {},
   "taranaki-lng-import": {},
+  "tempa-rossa": {},
   "terra-nova": {
    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Terra_Nova_FPSO_08July2006.jpg/1280px-Terra_Nova_FPSO_08July2006.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "image_credit": "Alf van Beem",
@@ -500,6 +525,7 @@
   "vito": {},
   "waihapa-production-station": {},
   "wallumbilla-gas-hub": {},
+  "wenchang-13": {},
   "west-tuna": {},
   "west-white-rose": {},
   "whakaaropai": {},
@@ -516,6 +542,7 @@
    "image_page": "https://commons.wikimedia.org/wiki/File:NASA_FIRMS_2026-07-10_Yamal_LNG.png",
    "wiki": "https://en.wikipedia.org/wiki/Yamal_LNG"
   },
+  "yibal": {},
   "yolla-a": {}
  },
  "operators": {
@@ -1280,5 +1307,5 @@
   "yas": {},
   "zirku": {}
  },
- "updated": "2026-12-15T22:07:25Z"
+ "updated": "2026-12-15T23:14:32Z"
 }
