@@ -1,6 +1,8 @@
 # RigMap — offshore drilling fleet map
 
-Interactive map of offshore drilling rigs (drillships, semisubmersibles, jackups and managed platform rigs) with the contractor, client, contract dates, disclosed dayrates, specs, photos and position. It's a static site with a small optional Cloudflare function, hosted on **Cloudflare Pages**.
+Interactive map of offshore drilling rigs (drillships, semisubmersibles, jackups and managed platform rigs) with the contractor, client, contract dates, disclosed dayrates, specs, photos and position. It's a static site hosted on **GitHub Pages**, with a small optional Cloudflare function for extra live positions.
+
+**Live map:** [Drilling](https://tandarra.github.io/Rigmap/) · [Production](https://tandarra.github.io/Rigmap/production.html) · Want to add or fix an asset? See [CONTRIBUTING.md](CONTRIBUTING.md) and the [country folders](COUNTRIES.md).
 
 ## What's in it
 
