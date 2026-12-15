@@ -41,6 +41,20 @@
     149.15096
    ],
    "updated": "2026-12-15"
+  },
+  "au": {
+   "name": "Australia — boreholes (Geoscience Australia)",
+   "country": "Australia",
+   "license": "CC BY 4.0 — Geoscience Australia",
+   "url": "https://data.gov.au/data/dataset/663a8538-b8ac-42b3-87b1-2a6146e17bce",
+   "count": 40298,
+   "bbox": [
+    -43.46318,
+    111.59485,
+    -9.45107,
+    154.27075
+   ],
+   "updated": "2026-12-15"
   }
  },
  "updated": "2026-12-15"
