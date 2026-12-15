@@ -69,9 +69,11 @@ try:
     print("sodir fields:", [f[0] for f in sf.fields[1:]])
     n = 0
     for sr in sf.iterShapeRecords():
+        if sr.shape.shapeType == 0 or not sr.shape.points:
+            continue   # NULL shape
         p = sr.record.as_dict()
-        add(sr.shape.__geo_interface__, pick(p, "fldName", "FIELDNAME", "name"), pick(p, "fldHcType", "Dsc_hc_typ", "hcType"),
-            pick(p, "fldCurrentActivitySatus", "fldCurrentActivityStatus", "curActStat", "status"), pick(p, "cmpLongName", "fldOperator", "opLongName"), 0)
+        add(sr.shape.__geo_interface__, pick(p, "fieldName", "fldName", "FIELDNAME", "name"), pick(p, "Dctype", "fldHcType", "hcType"),
+            pick(p, "curActStat", "fldCurrentActivitySatus", "status"), pick(p, "OpLongName", "cmpLongName", "fldOperator"), 0)
         n += 1
     print("sodir fields:", n)
 except Exception as e:
@@ -102,12 +104,42 @@ def arcgis(url, src):
     return n
 
 
+def nsta_zip():
+    """Fallback: NSTA's zipped offshore shapefiles (blob storage) — take the field outlines layer."""
+    import shapefile
+    z = zipfile.ZipFile(io.BytesIO(requests.get("https://datanstauthority.blob.core.windows.net/external/OpenDataZips/UKCS_OFF_WGS84.zip",
+                                                 headers=UA, timeout=600).content))
+    shps = [n[:-4] for n in z.namelist() if n.lower().endswith(".shp") and re.search(r"field", n, re.I) and not re.search(r"det", n, re.I)]
+    print("nsta zip field layers:", shps)
+    n = 0
+    for base in shps[:1]:
+        sf = shapefile.Reader(shp=io.BytesIO(z.read(base + ".shp")), dbf=io.BytesIO(z.read(base + ".dbf")))
+        print("nsta zip fields:", [f[0] for f in sf.fields[1:]])
+        for sr in sf.iterShapeRecords():
+            if sr.shape.shapeType == 0 or not sr.shape.points:
+                continue
+            p = sr.record.as_dict()
+            add(sr.shape.__geo_interface__, pick(p, "FIELDNAME", "FIELD_NAME", "NAME"), pick(p, "FIELDTYPE", "FIELD_TYPE", "PROD_TYPE", "TYPE"),
+                pick(p, "STATUS", "FIELD_STATUS"), pick(p, "CURR_OPER", "OPERATOR"), 1)
+            n += 1
+    return n
+
+
+uk_off = 0
 for src, url in [(1, "https://data.nstauthority.co.uk/arcgis/rest/services/Public_WGS84/UKCS_Offshore_Fields_WGS84/FeatureServer/0"),
                  (2, "https://data.nstauthority.co.uk/arcgis/rest/services/Public_WGS84/UKCS_Onshore_Fields_WGS84/FeatureServer/0")]:
     try:
-        print(SOURCES[src]["name"], arcgis(url, src))
+        k = arcgis(url, src)
+        print(SOURCES[src]["name"], k)
+        if src == 1:
+            uk_off = k
     except Exception as e:
         print("nsta failed:", url, e)
+if not uk_off:
+    try:
+        print("nsta zip:", nsta_zip())
+    except Exception as e:
+        print("nsta zip failed:", e)
 
 if not feats:
     raise SystemExit("no fields loaded")
