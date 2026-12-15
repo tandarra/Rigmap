@@ -41,20 +41,6 @@
     149.15096
    ],
    "updated": "2026-12-15"
-  },
-  "aunsw": {
-   "name": "Australia (NSW) — petroleum drillholes",
-   "country": "Australia",
-   "license": "CC BY 3.0 AU — Geological Survey of NSW",
-   "url": "https://data.gov.au/data/en/dataset/nsw-nsw-drillholes-petroleum",
-   "count": 12,
-   "bbox": [
-    -33.5,
-    142.0,
-    -29.75,
-    151.9167
-   ],
-   "updated": "2026-12-15"
   }
  },
  "updated": "2026-12-15"

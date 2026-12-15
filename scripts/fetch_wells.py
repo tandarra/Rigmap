@@ -150,10 +150,10 @@ def no():
             continue
         x, y = sr.shape.points[0]
         p = sr.record.as_dict()
-        rows.append([round(float(y), 5), round(float(x), 5), pick(p, "wlbName", "wlbWellboreName", "wlbWellName"),
-                     " · ".join(v for v in (pick(p, "wlbPurpose", "wlbPurposePlanned"), pick(p, "wlbStatus")) if v).lower(),
-                     content(pick(p, "wlbContent", "wlbContentPlanned")), pick(p, "wlbDrillOper", "wlbDrillingOperator", "drillOper"),
-                     year(pick(p, "wlbEntryDat", "wlbEntryDate", "wlbCompDat", "wlbCompletionDate"))])
+        rows.append([round(float(y), 5), round(float(x), 5), pick(p, "wbName", "wlbName", "well_name"),
+                     " · ".join(v for v in (pick(p, "purpose", "wlbPurpose"), pick(p, "status", "wlbStatus"), pick(p, "field")) if v).lower(),
+                     content(pick(p, "content", "wlbContent")), pick(p, "drilOperat", "wlbDrillOper"),
+                     pick(p, "entryYear") or year(pick(p, "EntryDate", "cmplDate"))])
     save("no", {"name": "Norway — wellbores (Sodir)", "country": "Norway", "license": "NLOD", "url": "https://factpages.sodir.no/en/wellbore"}, rows)
 
 
@@ -169,7 +169,7 @@ def usgom():
             lon = float(pick(p, "SURF_LON", "Surface_Longitude", "LONGITUDE", "X", "x"))
         except ValueError:
             continue
-        st = pick(p, "BOREHOLE_STAT_CD", "STATUS_CODE", "BH_STAT", "WELL_STAT", "Status")
+        st = pick(p, "STATUS_DES", "STATUS", "BOREHOLE_STAT_CD")
         rows.append([round(lat, 5), round(lon, 5), " ".join(v for v in (pick(p, "WELL_NAME", "Well_Name"), pick(p, "API_WELL_NUM", "API", "API_NUMBER")) if v),
                      st, content(pick(p, "TYPE_CODE", "WELL_TYPE", "TYPE", "Well_Type"), st), pick(p, "COMPANY_NAME", "OPERATOR", "BUS_ASC_NAME"),
                      year(pick(p, "SPUD_DATE", "Spud_Date", "SPUD_DT"))])
@@ -183,20 +183,24 @@ def au():
     caps = get(base, params={"service": "WFS", "request": "GetCapabilities", "version": "2.0.0"}).text
     names = re.findall(r"<(?:wfs:)?Name>([^<]+)</(?:wfs:)?Name>", caps)
     print("au layers:", names[:20])
-    layer = next((n for n in names if re.search(r"borehole", n, re.I) and not re.search(r"sample|survey|strat|litho", n, re.I)), names[0] if names else None)
+    layer = "bh:Boreholes" if "bh:Boreholes" in names else next((n for n in names if n.lower().endswith(":boreholes")), None)
     rows, first = [], True
     for f in wfs_geojson(base, layer):
         p = f.get("properties") or {}
         if first:
             print("au fields:", list(p)[:40]); first = False
-        purpose = pick(p, "purpose", "boreholePurpose", "borehole_purpose", "BOREHOLE_PURPOSE", "type")
-        if purpose and not re.search(r"petrol|oil|gas|hydrocarbon|explor|appraisal|develop|csg|coal seam", purpose, re.I):
+        purpose = pick(p, "purpose", "boreholePurpose", "borehole_purpose", "BOREHOLE_PURPOSE", "BOREHOLE_TYPE", "type", "BOREHOLE_CLASS")
+        if not purpose or not re.search(r"petrol|oil|gas|hydrocarbon|explor|appraisal|develop|csg|coal seam", purpose, re.I):
             continue   # keep petroleum wells, drop water bores / mineral holes
-        c = pt(f, latlon_order=True)
+        try:
+            c = (round(float(pick(p, "COLLAR_LAT_GDA94", "LATITUDE")), 5), round(float(pick(p, "COLLAR_LONG_GDA94", "LONGITUDE")), 5))
+        except ValueError:
+            c = pt(f, latlon_order=True)
         if not c:
             continue
-        rows.append([c[0], c[1], pick(p, "name", "boreholeName", "BOREHOLE_NAME", "WELL_NAME"), (pick(p, "status", "boreholeStatus") or purpose).lower(),
-                     content(purpose, pick(p, "result", "status")), pick(p, "operator", "driller", "BOREHOLE_OPERATOR"), year(pick(p, "drillStartDate", "dateOfDrilling", "SPUD_DATE", "start_date"))])
+        rows.append([c[0], c[1], pick(p, "BOREHOLE_NAME", "name", "boreholeName", "WELL_NAME"), " · ".join(v for v in (purpose, pick(p, "BOREHOLE_STATUS", "status")) if v).lower(),
+                     content(purpose, pick(p, "BOREHOLE_STATUS", "result", "status")), pick(p, "OPERATOR", "operator", "BOREHOLE_OPERATOR", "driller"),
+                     year(pick(p, "DRILLING_START_DATE", "SPUD_DATE", "drillStartDate", "start_date", "COMPLETION_DATE"))])
     save("au", {"name": "Australia — boreholes (Geoscience Australia)", "country": "Australia", "license": "CC BY 4.0 — Geoscience Australia",
                 "url": "https://data.gov.au/data/dataset/663a8538-b8ac-42b3-87b1-2a6146e17bce"}, rows)
 
@@ -205,7 +209,7 @@ def au_state(key, base, typename_re, meta):
     caps = get(base, params={"service": "WFS", "request": "GetCapabilities", "version": "2.0.0"}).text
     names = re.findall(r"<(?:wfs:)?Name>([^<]+)</(?:wfs:)?Name>", caps)
     layer = next((n for n in names if re.search(typename_re, n, re.I)), None)
-    print(key, "layer:", layer)
+    print(key, "layers:", [n for n in names if re.search(r"well|drill|bore", n, re.I)][:30], "->", layer)
     if not layer:
         return
     rows, first = [], True
@@ -216,10 +220,10 @@ def au_state(key, base, typename_re, meta):
         c = pt(f)
         if not c:
             continue
-        st = pick(p, "STATUS", "WELL_STATUS", "status", "RESULT", "well_status")
-        rows.append([c[0], c[1], pick(p, "WELL_NAME", "NAME", "name", "HOLE_NAME", "BOREHOLE_NAME"), st.lower(),
-                     content(st, pick(p, "PURPOSE", "TYPE", "WELL_TYPE", "CLASS", "purpose")), pick(p, "OPERATOR", "COMPANY", "operator"),
-                     year(pick(p, "SPUD_DATE", "COMPLETION_DATE", "DATE_DRILLED", "START_DATE", "YEAR"))])
+        st = pick(p, "current_status", "STATUS", "WELL_STATUS", "status", "RESULT", "symbol_desc")
+        rows.append([c[0], c[1], pick(p, "well_name", "WELL_NAME", "NAME", "name", "HOLE_NAME", "BOREHOLE_NAME"), " · ".join(v for v in (pick(p, "current_class"), st) if v).lower(),
+                     content(st, pick(p, "symbol_desc", "current_class", "PURPOSE", "TYPE", "WELL_TYPE", "CLASS")), pick(p, "operator", "OPERATOR", "COMPANY"),
+                     year(pick(p, "spud_date", "SPUD_DATE", "COMPLETION_DATE", "DATE_DRILLED", "START_DATE", "YEAR"))])
     save(key, meta, rows)
 
 
@@ -262,7 +266,7 @@ run("au", au)
 run("auvic", lambda: au_state("auvic", "https://opendata.maps.vic.gov.au/geoserver/wfs", r"pet_?wells",
      {"name": "Australia (Victoria) — petroleum wells", "country": "Australia", "license": "CC BY 3.0 AU — Geological Survey of Victoria",
       "url": "https://www.data.gov.au/data/dataset/petroleum-wells-from-geological-survey-of-victorias-dbmap-database"}))
-run("aunsw", lambda: au_state("aunsw", "https://gs.geoscience.nsw.gov.au/geoserver/ows", r"petrol",
+run("aunsw", lambda: au_state("aunsw", "https://gs.geoscience.nsw.gov.au/geoserver/ows", r"drill.*petrol|petrol.*(drill|well)|petroleum_?drillhole",
      {"name": "Australia (NSW) — petroleum drillholes", "country": "Australia", "license": "CC BY 3.0 AU — Geological Survey of NSW",
       "url": "https://data.gov.au/data/en/dataset/nsw-nsw-drillholes-petroleum"}))
 run("nl", nl)

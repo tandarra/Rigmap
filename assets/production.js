@@ -138,9 +138,9 @@
   const toggle = (set, k) => (set.has(k) ? set.delete(k) : set.add(k));
   function buildFilters() {
     const fl = $("#f-layer");
-    [["facilities", "Catalogued assets", FAC.length], ["pipelines", "Pipelines", PIPES.features.length], ["fields", "Field outlines", null], ["hcfields", "Oil & gas reservoirs (open data)", null], ["open", "All platforms (open data)", null], ["opendc", "Decommissioned & removed (open data)", null], ["wells", "QLD CSG wells", null]].forEach(([k, l, n]) => {
-      const b = chip(l, F.layers.has(k), `<span class="dot" style="background:${k === "pipelines" ? PRODUCT.gas : k === "wells" ? "#fde68a" : k === "open" ? "#94a3b8" : k === "opendc" ? "#f97316" : k === "fields" ? "transparent;border:1.5px dashed #7dd3fc" : k === "hcfields" ? "linear-gradient(90deg,#a3e635 50%,#f59e0b 50%)" : "var(--accent)"}"></span>`,
-        () => { toggle(F.layers, k); if (k === "pipelines") drawPipes(); if (k === "wells") toggleWells(); if (k === "open" || k === "opendc") toggleOpen(); if (k === "fields") render(); if (k === "hcfields") toggleHcFields(); }, n);
+    [["facilities", "Catalogued assets", FAC.length], ["pipelines", "Pipelines", PIPES.features.length], ["fields", "Field outlines", null], ["hcfields", "Oil & gas reservoirs (open data)", null], ["open", "All platforms (open data)", null], ["opendc", "Decommissioned & removed (open data)", null], ["owells", "Oil & gas wells (open data)", null], ["wells", "QLD CSG wells", null]].forEach(([k, l, n]) => {
+      const b = chip(l, F.layers.has(k), `<span class="dot" style="background:${k === "pipelines" ? PRODUCT.gas : k === "wells" ? "#fde68a" : k === "open" ? "#94a3b8" : k === "opendc" ? "#f97316" : k === "fields" ? "transparent;border:1.5px dashed #7dd3fc" : k === "hcfields" ? "linear-gradient(90deg,#a3e635 50%,#f59e0b 50%)" : k === "owells" ? "#e2e8f0" : "var(--accent)"}"></span>`,
+        () => { toggle(F.layers, k); if (k === "pipelines") drawPipes(); if (k === "wells") toggleWells(); if (k === "open" || k === "opendc") toggleOpen(); if (k === "fields") render(); if (k === "hcfields") toggleHcFields(); if (k === "owells") drawWells(true); }, n);
       fl.append(b);
     });
     Object.entries(TYPES).forEach(([k, [label]]) => {
@@ -288,6 +288,35 @@
     if (map.getZoom() < 6) map.flyTo([-26.3, 149.6], 7);
   }
   const OSM_URL = (ref) => `https://www.openstreetmap.org/${{ n: "node", w: "way", r: "relation" }[ref[0]]}/${ref.slice(1)}`;
+  // oil & gas wells from national registers — one file per register, loaded only when it's in view
+  const WCOL = { oil: "#a3e635", gas: "#f59e0b", "oil/gas": "#2dd4bf", dry: "#64748b", other: "#a78bfa", "": "#e2e8f0" };
+  const WLBL = { oil: "Oil", gas: "Gas", "oil/gas": "Oil & gas", dry: "Dry / no shows", other: "Water, injection, storage or other", "": "Not stated" };
+  let WIDX = null; const WSETS = {}, owLayer = L.layerGroup(), owCanvas = L.canvas({ padding: 0.3 });
+  async function drawWells(toggled) {
+    if (!F.layers.has("owells")) { owLayer.clearLayers(); map.removeLayer(owLayer); return; }
+    if (!WIDX) WIDX = EMBED ? EMBED.wellsIndex : await getJSON("data/wells/index.json");
+    if (!WIDX || !WIDX.sets) { alertBox("The open-data well layer hasn't been built yet — it is created by the repo's “Oil & gas wells (open data)” GitHub Action."); return; }
+    map.addLayer(owLayer);
+    if (map.getZoom() < 5) {
+      owLayer.clearLayers();
+      if (toggled) alertBox("Zoom in to a country to see its wells. Available: " + Object.values(WIDX.sets).map((s) => `${s.name} (${s.count.toLocaleString()})`).join(", ") + ".");
+      return;
+    }
+    if ($("#detail").textContent.includes("Zoom in to a country to see its wells")) closeDetail();
+    const v = map.getBounds(), want = Object.entries(WIDX.sets).filter(([, s]) => v.intersects([[s.bbox[0], s.bbox[1]], [s.bbox[2], s.bbox[3]]]));
+    await Promise.all(want.filter(([k]) => !WSETS[k]).map(async ([k]) => (WSETS[k] = (await getJSON(`data/wells/${k}.json`)) || { rows: [] })));
+    owLayer.clearLayers();
+    const pad = v.pad(0.2);
+    want.forEach(([k, meta]) => (WSETS[k]?.rows || []).forEach(([lat, lon, name, status, cont, op, yr]) => {
+      if (!pad.contains([lat, lon])) return;
+      L.circleMarker([lat, lon], { renderer: owCanvas, radius: map.getZoom() >= 9 ? 3.2 : 2.2, weight: 0.5, color: "#0b1220", fillColor: WCOL[cont] || WCOL[""], fillOpacity: 0.9 })
+        .bindPopup(`<b>${esc(name || "Unnamed well")}</b><br><span style="color:${WCOL[cont] || WCOL[""]}">● ${esc(WLBL[cont] ?? cont)}</span>${status ? "<br><i>" + esc(status) + "</i>" : ""}
+          ${op ? "<br>" + esc(op) : ""}${yr ? "<br>Spudded " + esc(yr) : ""}<br><a href="${esc(meta.url)}" target="_blank" rel="noopener">Source: ${esc(meta.name)}</a><br><span style="font:11px monospace">${esc(meta.license)}</span>`)
+        .addTo(owLayer);
+    }));
+  }
+  map.on("moveend", () => F.layers.has("owells") && drawWells(false));
+
   // oil & gas field (reservoir) outlines from public registers
   const HC = { oil: ["Oil", "#a3e635"], gas: ["Gas", "#f59e0b"], condensate: ["Gas / condensate", "#f472b6"], "oil/gas": ["Oil & gas", "#2dd4bf"], "": ["Unspecified", "#94a3b8"] };
   map.createPane("hcPane").style.zIndex = 350;
