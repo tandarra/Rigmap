@@ -1,64 +1,444 @@
 {
  "_note": "Production-map companies. 'aliases' match the start of a facility's operator (case-insensitive, after removing brackets). Logos come from each company's website icon. Add a company here to give it a logo and group its assets.",
- "adnoc": {"name": "ADNOC", "domain": "adnoc.ae", "aliases": ["ADNOC"]},
- "aker-bp": {"name": "Aker BP", "domain": "akerbp.com", "aliases": ["Aker BP"]},
- "angola-lng": {"name": "Angola LNG", "domain": "angolalng.com", "aliases": ["Angola LNG"]},
- "apache": {"name": "APA (Apache)", "domain": "apacorp.com", "aliases": ["Apache", "APA"]},
- "atlantic-lng": {"name": "Atlantic LNG", "domain": "atlanticlng.com", "aliases": ["Atlantic LNG"]},
- "azule": {"name": "Azule Energy", "domain": "azule-energy.com", "aliases": ["Azule"]},
- "ballance": {"name": "Ballance Agri-Nutrients", "domain": "ballance.co.nz", "aliases": ["Ballance"]},
- "beach": {"name": "Beach Energy", "domain": "beachenergy.com.au", "aliases": ["Beach Energy"]},
- "bp": {"name": "bp", "domain": "bp.com", "aliases": ["bp", "bpTT"]},
- "cenovus": {"name": "Cenovus", "domain": "cenovus.com", "aliases": ["Cenovus"]},
- "channel": {"name": "Channel Infrastructure", "domain": "channelnz.com", "aliases": ["Channel Infrastructure"]},
- "chevron": {"name": "Chevron", "domain": "chevron.com", "aliases": ["Chevron"]},
- "cnooc": {"name": "CNOOC", "domain": "cnoocltd.com", "aliases": ["CNOOC"]},
- "conocophillips": {"name": "ConocoPhillips", "domain": "conocophillips.com", "aliases": ["ConocoPhillips"]},
- "energean": {"name": "Energean", "domain": "energean.com", "aliases": ["Energean"]},
- "eni": {"name": "Eni", "domain": "eni.com", "aliases": ["Eni"]},
- "enquest": {"name": "EnQuest", "domain": "enquest.com", "aliases": ["EnQuest"]},
- "equinor": {"name": "Equinor", "domain": "equinor.com", "aliases": ["Equinor"]},
- "exxonmobil": {"name": "ExxonMobil", "domain": "exxonmobil.com", "aliases": ["ExxonMobil", "Esso"]},
- "flexgas": {"name": "Flexgas", "domain": "flexgas.co.nz", "aliases": ["Flexgas"]},
- "gazprom-neft": {"name": "Gazprom Neft", "domain": "gazprom-neft.com", "aliases": ["Gazprom Neft"]},
- "greymouth": {"name": "Greymouth Petroleum", "domain": "", "aliases": ["Greymouth"]},
- "hess": {"name": "Hess", "domain": "hess.com", "aliases": ["Hess"]},
- "ineos": {"name": "INEOS", "domain": "ineos.com", "aliases": ["INEOS"]},
- "inpex": {"name": "INPEX", "domain": "inpex.com.au", "aliases": ["INPEX"]},
- "jadestone": {"name": "Jadestone Energy", "domain": "jadestone-energy.com", "aliases": ["Jadestone"]},
- "kinsale": {"name": "Kinsale Energy", "domain": "kinsale-energy.ie", "aliases": ["Kinsale"]},
- "methanex": {"name": "Methanex", "domain": "methanex.com", "aliases": ["Methanex"]},
- "ncoc": {"name": "NCOC", "domain": "ncoc.kz", "aliases": ["NCOC"]},
- "nlng": {"name": "Nigeria LNG", "domain": "nigerialng.com", "aliases": ["NLNG"]},
- "noc-qatar": {"name": "North Oil Company", "domain": "noc.qa", "aliases": ["North Oil Company"]},
- "novatek": {"name": "Novatek", "domain": "novatek.ru", "aliases": ["Novatek"]},
- "nzec": {"name": "New Zealand Energy Corp", "domain": "", "aliases": ["New Zealand Energy Corp", "NZEC"]},
- "omv": {"name": "OMV", "domain": "omv.com", "aliases": ["OMV"]},
- "ongc": {"name": "ONGC", "domain": "ongcindia.com", "aliases": ["ONGC"]},
- "origin": {"name": "Origin Energy", "domain": "originenergy.com.au", "aliases": ["Origin"]},
- "ovintiv": {"name": "Ovintiv (Encana)", "domain": "ovintiv.com", "aliases": ["Encana", "Ovintiv"]},
- "pemex": {"name": "Pemex", "domain": "pemex.com", "aliases": ["Pemex"]},
- "perenco": {"name": "Perenco", "domain": "perenco.com", "aliases": ["Perenco"]},
- "petrobras": {"name": "Petrobras", "domain": "petrobras.com.br", "aliases": ["Petrobras"]},
- "petronas": {"name": "Petronas", "domain": "petronas.com", "aliases": ["Petronas"]},
- "petrovietnam": {"name": "PetroVietnam", "domain": "pvn.vn", "aliases": ["PetroVietnam"]},
- "port-taranaki": {"name": "Port Taranaki", "domain": "porttaranaki.co.nz", "aliases": ["Port Taranaki"]},
- "pttep": {"name": "PTTEP", "domain": "pttep.com", "aliases": ["PTTEP"]},
- "qatarenergy": {"name": "QatarEnergy", "domain": "qatarenergy.qa", "aliases": ["QatarEnergy"]},
- "reliance": {"name": "Reliance Industries", "domain": "ril.com", "aliases": ["Reliance"]},
- "sakhalin-energy": {"name": "Sakhalin Energy", "domain": "sakhalinenergy.ru", "aliases": ["Sakhalin Energy"]},
- "santos": {"name": "Santos", "domain": "santos.com", "aliases": ["Santos"]},
- "aramco": {"name": "Saudi Aramco", "domain": "aramco.com", "aliases": ["Saudi Aramco", "Aramco"]},
- "shell": {"name": "Shell", "domain": "shell.com", "aliases": ["Shell"]},
- "snam": {"name": "Snam", "domain": "snam.it", "aliases": ["Snam"]},
- "suncor": {"name": "Suncor", "domain": "suncor.com", "aliases": ["Suncor"]},
- "todd": {"name": "Todd Energy", "domain": "toddenergy.co.nz", "aliases": ["Todd"]},
- "totalenergies": {"name": "TotalEnergies", "domain": "totalenergies.com", "aliases": ["TotalEnergies", "Total"]},
- "trident": {"name": "Trident Energy", "domain": "tridentenergy.com", "aliases": ["Trident"]},
- "tullow": {"name": "Tullow Oil", "domain": "tullowoil.com", "aliases": ["Tullow"]},
- "uniper": {"name": "Uniper", "domain": "uniper.energy", "aliases": ["Uniper"]},
- "var-energi": {"name": "Vår Energi", "domain": "varenergi.no", "aliases": ["Vår Energi"]},
- "vermilion": {"name": "Vermilion Energy", "domain": "vermilionenergy.com", "aliases": ["Vermilion"]},
- "vietsovpetro": {"name": "Vietsovpetro", "domain": "vietsov.com.vn", "aliases": ["Vietsovpetro"]},
- "woodside": {"name": "Woodside", "domain": "woodside.com", "aliases": ["Woodside"]}
+ "adnoc": {
+  "name": "ADNOC",
+  "domain": "adnoc.ae",
+  "aliases": [
+   "ADNOC"
+  ]
+ },
+ "aker-bp": {
+  "name": "Aker BP",
+  "domain": "akerbp.com",
+  "aliases": [
+   "Aker BP"
+  ]
+ },
+ "angola-lng": {
+  "name": "Angola LNG",
+  "domain": "angolalng.com",
+  "aliases": [
+   "Angola LNG"
+  ]
+ },
+ "apache": {
+  "name": "APA (Apache)",
+  "domain": "apacorp.com",
+  "aliases": [
+   "Apache",
+   "APA"
+  ]
+ },
+ "atlantic-lng": {
+  "name": "Atlantic LNG",
+  "domain": "atlanticlng.com",
+  "aliases": [
+   "Atlantic LNG"
+  ]
+ },
+ "azule": {
+  "name": "Azule Energy",
+  "domain": "azule-energy.com",
+  "aliases": [
+   "Azule"
+  ]
+ },
+ "ballance": {
+  "name": "Ballance Agri-Nutrients",
+  "domain": "ballance.co.nz",
+  "aliases": [
+   "Ballance"
+  ]
+ },
+ "beach": {
+  "name": "Beach Energy",
+  "domain": "beachenergy.com.au",
+  "aliases": [
+   "Beach Energy"
+  ]
+ },
+ "bp": {
+  "name": "bp",
+  "domain": "bp.com",
+  "aliases": [
+   "bp",
+   "bpTT"
+  ]
+ },
+ "cenovus": {
+  "name": "Cenovus",
+  "domain": "cenovus.com",
+  "aliases": [
+   "Cenovus"
+  ]
+ },
+ "channel": {
+  "name": "Channel Infrastructure",
+  "domain": "channelnz.com",
+  "aliases": [
+   "Channel Infrastructure"
+  ]
+ },
+ "chevron": {
+  "name": "Chevron",
+  "domain": "chevron.com",
+  "aliases": [
+   "Chevron"
+  ]
+ },
+ "cnooc": {
+  "name": "CNOOC",
+  "domain": "cnoocltd.com",
+  "aliases": [
+   "CNOOC"
+  ]
+ },
+ "conocophillips": {
+  "name": "ConocoPhillips",
+  "domain": "conocophillips.com",
+  "aliases": [
+   "ConocoPhillips"
+  ]
+ },
+ "energean": {
+  "name": "Energean",
+  "domain": "energean.com",
+  "aliases": [
+   "Energean"
+  ]
+ },
+ "eni": {
+  "name": "Eni",
+  "domain": "eni.com",
+  "aliases": [
+   "Eni"
+  ]
+ },
+ "enquest": {
+  "name": "EnQuest",
+  "domain": "enquest.com",
+  "aliases": [
+   "EnQuest"
+  ]
+ },
+ "equinor": {
+  "name": "Equinor",
+  "domain": "equinor.com",
+  "aliases": [
+   "Equinor"
+  ]
+ },
+ "exxonmobil": {
+  "name": "ExxonMobil",
+  "domain": "exxonmobil.com",
+  "aliases": [
+   "ExxonMobil",
+   "Esso"
+  ]
+ },
+ "flexgas": {
+  "name": "Flexgas",
+  "domain": "flexgas.co.nz",
+  "aliases": [
+   "Flexgas"
+  ]
+ },
+ "gazprom-neft": {
+  "name": "Gazprom Neft",
+  "domain": "gazprom-neft.com",
+  "aliases": [
+   "Gazprom Neft"
+  ]
+ },
+ "greymouth": {
+  "name": "Greymouth Petroleum",
+  "domain": "",
+  "aliases": [
+   "Greymouth"
+  ]
+ },
+ "hess": {
+  "name": "Hess",
+  "domain": "hess.com",
+  "aliases": [
+   "Hess"
+  ]
+ },
+ "ineos": {
+  "name": "INEOS",
+  "domain": "ineos.com",
+  "aliases": [
+   "INEOS"
+  ]
+ },
+ "inpex": {
+  "name": "INPEX",
+  "domain": "inpex.com.au",
+  "aliases": [
+   "INPEX"
+  ]
+ },
+ "jadestone": {
+  "name": "Jadestone Energy",
+  "domain": "jadestone-energy.com",
+  "aliases": [
+   "Jadestone"
+  ]
+ },
+ "kinsale": {
+  "name": "Kinsale Energy",
+  "domain": "kinsale-energy.ie",
+  "aliases": [
+   "Kinsale"
+  ]
+ },
+ "methanex": {
+  "name": "Methanex",
+  "domain": "methanex.com",
+  "aliases": [
+   "Methanex"
+  ]
+ },
+ "ncoc": {
+  "name": "NCOC",
+  "domain": "ncoc.kz",
+  "aliases": [
+   "NCOC"
+  ]
+ },
+ "nlng": {
+  "name": "Nigeria LNG",
+  "domain": "nigerialng.com",
+  "aliases": [
+   "NLNG"
+  ]
+ },
+ "noc-qatar": {
+  "name": "North Oil Company",
+  "domain": "noc.qa",
+  "aliases": [
+   "North Oil Company"
+  ]
+ },
+ "novatek": {
+  "name": "Novatek",
+  "domain": "novatek.ru",
+  "aliases": [
+   "Novatek"
+  ]
+ },
+ "nzec": {
+  "name": "New Zealand Energy Corp",
+  "domain": "",
+  "aliases": [
+   "New Zealand Energy Corp",
+   "NZEC"
+  ]
+ },
+ "omv": {
+  "name": "OMV",
+  "domain": "omv.com",
+  "aliases": [
+   "OMV"
+  ]
+ },
+ "ongc": {
+  "name": "ONGC",
+  "domain": "ongcindia.com",
+  "aliases": [
+   "ONGC"
+  ]
+ },
+ "origin": {
+  "name": "Origin Energy",
+  "domain": "originenergy.com.au",
+  "aliases": [
+   "Origin"
+  ]
+ },
+ "ovintiv": {
+  "name": "Ovintiv (Encana)",
+  "domain": "ovintiv.com",
+  "aliases": [
+   "Encana",
+   "Ovintiv"
+  ]
+ },
+ "pemex": {
+  "name": "Pemex",
+  "domain": "pemex.com",
+  "aliases": [
+   "Pemex"
+  ]
+ },
+ "perenco": {
+  "name": "Perenco",
+  "domain": "perenco.com",
+  "aliases": [
+   "Perenco"
+  ]
+ },
+ "petrobras": {
+  "name": "Petrobras",
+  "domain": "petrobras.com.br",
+  "aliases": [
+   "Petrobras"
+  ]
+ },
+ "petronas": {
+  "name": "Petronas",
+  "domain": "petronas.com",
+  "aliases": [
+   "Petronas"
+  ]
+ },
+ "petrovietnam": {
+  "name": "PetroVietnam",
+  "domain": "pvn.vn",
+  "aliases": [
+   "PetroVietnam"
+  ]
+ },
+ "port-taranaki": {
+  "name": "Port Taranaki",
+  "domain": "porttaranaki.co.nz",
+  "aliases": [
+   "Port Taranaki"
+  ]
+ },
+ "pttep": {
+  "name": "PTTEP",
+  "domain": "pttep.com",
+  "aliases": [
+   "PTTEP"
+  ]
+ },
+ "qatarenergy": {
+  "name": "QatarEnergy",
+  "domain": "qatarenergy.qa",
+  "aliases": [
+   "QatarEnergy"
+  ]
+ },
+ "reliance": {
+  "name": "Reliance Industries",
+  "domain": "ril.com",
+  "aliases": [
+   "Reliance"
+  ]
+ },
+ "sakhalin-energy": {
+  "name": "Sakhalin Energy",
+  "domain": "sakhalinenergy.ru",
+  "aliases": [
+   "Sakhalin Energy"
+  ]
+ },
+ "santos": {
+  "name": "Santos",
+  "domain": "santos.com",
+  "aliases": [
+   "Santos"
+  ]
+ },
+ "aramco": {
+  "name": "Saudi Aramco",
+  "domain": "aramco.com",
+  "aliases": [
+   "Saudi Aramco",
+   "Aramco"
+  ]
+ },
+ "shell": {
+  "name": "Shell",
+  "domain": "shell.com",
+  "aliases": [
+   "Shell"
+  ]
+ },
+ "snam": {
+  "name": "Snam",
+  "domain": "snam.it",
+  "aliases": [
+   "Snam"
+  ]
+ },
+ "suncor": {
+  "name": "Suncor",
+  "domain": "suncor.com",
+  "aliases": [
+   "Suncor"
+  ]
+ },
+ "todd": {
+  "name": "Todd Energy",
+  "domain": "toddenergy.co.nz",
+  "aliases": [
+   "Todd"
+  ]
+ },
+ "totalenergies": {
+  "name": "TotalEnergies",
+  "domain": "totalenergies.com",
+  "aliases": [
+   "TotalEnergies",
+   "Total"
+  ]
+ },
+ "trident": {
+  "name": "Trident Energy",
+  "domain": "tridentenergy.com",
+  "aliases": [
+   "Trident"
+  ]
+ },
+ "tullow": {
+  "name": "Tullow Oil",
+  "domain": "tullowoil.com",
+  "aliases": [
+   "Tullow"
+  ]
+ },
+ "uniper": {
+  "name": "Uniper",
+  "domain": "uniper.energy",
+  "aliases": [
+   "Uniper"
+  ]
+ },
+ "var-energi": {
+  "name": "Vår Energi",
+  "domain": "varenergi.no",
+  "aliases": [
+   "Vår Energi"
+  ]
+ },
+ "vermilion": {
+  "name": "Vermilion Energy",
+  "domain": "vermilionenergy.com",
+  "aliases": [
+   "Vermilion"
+  ]
+ },
+ "vietsovpetro": {
+  "name": "Vietsovpetro",
+  "domain": "vietsov.com.vn",
+  "aliases": [
+   "Vietsovpetro"
+  ]
+ },
+ "woodside": {
+  "name": "Woodside",
+  "domain": "woodside.com",
+  "aliases": [
+   "Woodside"
+  ]
+ },
+ "japex": {
+  "name": "JAPEX",
+  "domain": "japex.co.jp",
+  "aliases": [
+   "JAPEX"
+  ]
+ }
 }

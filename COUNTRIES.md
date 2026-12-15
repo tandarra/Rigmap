@@ -1,10 +1,10 @@
 # Offshore & LNG assets by country
 
-## 🌏 World: 10.0% documented
+## 🌏 World: 10.3% documented
 
-`████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **26 / 261** catalogued assets fully documented
+`████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **27 / 262** catalogued assets fully documented
 
-**261 assets** in **43 countries** (78 country folders) · Operating 225 · Construction 9 · Planned 3 · Decommissioning 11 · Decommissioned 6 · Idle / mothballed 1 · Unverified 6 · updated 2026-12-16
+**262 assets** in **44 countries** (78 country folders) · Operating 226 · Construction 9 · Planned 3 · Decommissioning 11 · Decommissioned 6 · Idle / mothballed 1 · Unverified 6 · updated 2026-12-16
 
 Production platforms, floating production units (FPSO, FSO, FLNG, FSRU), LNG and gas plants, compressor stations and pipelines, catalogued per country in [`data/countries/`](data/countries/). *Documented* means the asset has an operator, a start-up date (or is under construction or planned), a capacity, depth or description, a verifiable source and a known status. Drilling rigs are tracked separately by contractor on the [drilling map](index.html).
 
@@ -46,6 +46,7 @@ Production platforms, floating production units (FPSO, FSO, FLNG, FSRU), LNG and
 | [Côte d'Ivoire](https://tandarra.github.io/Rigmap/production.html#country=Côte%20d'Ivoire) | 0 / 1 (0%) | 1 | 0 | 0 | 0 | 0 | 0 | [`c-te-d-ivoire/`](data/countries/c-te-d-ivoire/) |
 | [Germany](https://tandarra.github.io/Rigmap/production.html#country=Germany) | 0 / 1 (0%) | 1 | 0 | 0 | 0 | 0 | 0 | [`germany/`](data/countries/germany/) |
 | [Italy](https://tandarra.github.io/Rigmap/production.html#country=Italy) | 0 / 1 (0%) | 1 | 0 | 0 | 0 | 0 | 0 | [`italy/`](data/countries/italy/) |
+| [Japan](https://tandarra.github.io/Rigmap/production.html#country=Japan) | 1 / 1 (100%) | 1 | 0 | 0 | 0 | 0 | 0 | [`japan/`](data/countries/japan/) |
 | [Kazakhstan](https://tandarra.github.io/Rigmap/production.html#country=Kazakhstan) | 0 / 1 (0%) | 1 | 0 | 0 | 0 | 0 | 0 | [`kazakhstan/`](data/countries/kazakhstan/) |
 | [Mauritania](https://tandarra.github.io/Rigmap/production.html#country=Mauritania) | 0 / 1 (0%) | 1 | 0 | 0 | 0 | 0 | 0 | [`mauritania/`](data/countries/mauritania/) |
 | [Namibia](https://tandarra.github.io/Rigmap/production.html#country=Namibia) | 0 / 1 (0%) | 0 | 0 | 1 | 0 | 0 | 0 | [`namibia/`](data/countries/namibia/) |
@@ -70,7 +71,6 @@ Production platforms, floating production units (FPSO, FSO, FLNG, FSRU), LNG and
 | [Greece](https://tandarra.github.io/Rigmap/production.html#country=Greece) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`greece/`](data/countries/greece/) |
 | [Iran](https://tandarra.github.io/Rigmap/production.html#country=Iran) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`iran/`](data/countries/iran/) |
 | [Iraq](https://tandarra.github.io/Rigmap/production.html#country=Iraq) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`iraq/`](data/countries/iraq/) |
-| [Japan](https://tandarra.github.io/Rigmap/production.html#country=Japan) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`japan/`](data/countries/japan/) |
 | [Kuwait](https://tandarra.github.io/Rigmap/production.html#country=Kuwait) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`kuwait/`](data/countries/kuwait/) |
 | [Libya](https://tandarra.github.io/Rigmap/production.html#country=Libya) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`libya/`](data/countries/libya/) |
 | [Myanmar](https://tandarra.github.io/Rigmap/production.html#country=Myanmar) | — (to do) | 0 | 0 | 0 | 0 | 0 | 0 | [`myanmar/`](data/countries/myanmar/) |

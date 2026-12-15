@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: data-commit
+  group: platforms-commit
   cancel-in-progress: false
 
 jobs:

@@ -138,9 +138,9 @@
   const toggle = (set, k) => (set.has(k) ? set.delete(k) : set.add(k));
   function buildFilters() {
     const fl = $("#f-layer");
-    [["facilities", "Catalogued assets", FAC.length], ["pipelines", "Pipelines", PIPES.features.length], ["fields", "Field outlines", null], ["open", "All platforms (open data)", null], ["opendc", "Decommissioned & removed (open data)", null], ["wells", "QLD CSG wells", null]].forEach(([k, l, n]) => {
-      const b = chip(l, F.layers.has(k), `<span class="dot" style="background:${k === "pipelines" ? PRODUCT.gas : k === "wells" ? "#fde68a" : k === "open" ? "#94a3b8" : k === "opendc" ? "#f97316" : k === "fields" ? "transparent;border:1.5px dashed #7dd3fc" : "var(--accent)"}"></span>`,
-        () => { toggle(F.layers, k); if (k === "pipelines") drawPipes(); if (k === "wells") toggleWells(); if (k === "open" || k === "opendc") toggleOpen(); if (k === "fields") render(); }, n);
+    [["facilities", "Catalogued assets", FAC.length], ["pipelines", "Pipelines", PIPES.features.length], ["fields", "Field outlines", null], ["hcfields", "Oil & gas reservoirs (open data)", null], ["open", "All platforms (open data)", null], ["opendc", "Decommissioned & removed (open data)", null], ["wells", "QLD CSG wells", null]].forEach(([k, l, n]) => {
+      const b = chip(l, F.layers.has(k), `<span class="dot" style="background:${k === "pipelines" ? PRODUCT.gas : k === "wells" ? "#fde68a" : k === "open" ? "#94a3b8" : k === "opendc" ? "#f97316" : k === "fields" ? "transparent;border:1.5px dashed #7dd3fc" : k === "hcfields" ? "linear-gradient(90deg,#a3e635 50%,#f59e0b 50%)" : "var(--accent)"}"></span>`,
+        () => { toggle(F.layers, k); if (k === "pipelines") drawPipes(); if (k === "wells") toggleWells(); if (k === "open" || k === "opendc") toggleOpen(); if (k === "fields") render(); if (k === "hcfields") toggleHcFields(); }, n);
       fl.append(b);
     });
     Object.entries(TYPES).forEach(([k, [label]]) => {
@@ -288,6 +288,23 @@
     if (map.getZoom() < 6) map.flyTo([-26.3, 149.6], 7);
   }
   const OSM_URL = (ref) => `https://www.openstreetmap.org/${{ n: "node", w: "way", r: "relation" }[ref[0]]}/${ref.slice(1)}`;
+  // oil & gas field (reservoir) outlines from public registers
+  const HC = { oil: ["Oil", "#a3e635"], gas: ["Gas", "#f59e0b"], condensate: ["Gas / condensate", "#f472b6"], "oil/gas": ["Oil & gas", "#2dd4bf"], "": ["Unspecified", "#94a3b8"] };
+  map.createPane("hcPane").style.zIndex = 350;
+  let HCF = null; const hcLayer = L.layerGroup();
+  async function toggleHcFields() {
+    hcLayer.clearLayers(); document.querySelectorAll(".hc-leg").forEach((e) => e.remove());
+    if (!F.layers.has("hcfields")) { map.removeLayer(hcLayer); return; }
+    if (!HCF) HCF = EMBED ? EMBED.fields : await getJSON("data/fields_open.geojson");
+    if (!HCF || !HCF.features) { alertBox("The oil & gas field outline layer hasn't been built yet — it is created by the repo's “Oil & gas field outlines (open data)” GitHub Action."); return; }
+    L.geoJSON(HCF, { pane: "hcPane", style: (f) => { const c = (HC[f.properties.hc] || HC[""])[1]; return { color: c, weight: 1, opacity: 0.9, fillColor: c, fillOpacity: 0.22 }; },
+      onEachFeature: (f, l) => { const p = f.properties, s = HCF.sources[p.src] || {};
+        l.bindPopup(`<b>${esc(p.name)}</b><br><span style="color:${(HC[p.hc] || HC[""])[1]}">■ ${esc((HC[p.hc] || HC[""])[0])}</span>${p.status ? " · " + esc(p.status) : ""}${p.operator ? "<br>" + esc(p.operator) : ""}
+          <br><a href="${esc(s.url)}" target="_blank" rel="noopener">Source: ${esc(s.name)}</a><br><span style="font:11px monospace">${esc(s.license)}</span>`); } }).addTo(hcLayer);
+    map.addLayer(hcLayer);
+    $("#legend").insertAdjacentHTML("beforeend", Object.values(HC).slice(0, 4).map(([l, c]) => `<span class="hc-leg"><i style="background:${c};opacity:.7"></i>${l} field</span>`).join(""));
+  }
+
   // open-data layer: one file, two switches — operating platforms, and decommissioning / removed ones
   const OPEN_CLS = { o: ["Operating / in place", "#7dd3fc"], d: ["Decommissioning / out of use", "#f97316"], x: ["Decommissioned / removed", "#94a3b8"] };
   async function toggleOpen() {
