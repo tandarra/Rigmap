@@ -14,7 +14,12 @@
   "akpo": {},
   "al-shaheen": {},
   "alexandre-de-gusm-o": {},
-  "almirante-barroso": {},
+  "almirante-barroso": {
+   "image": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Cruzador_Almirante_Barroso_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "image_credit": "Brazillian Navy  (foto:SDM -  Servi\u00e7o de Divulga\u00e7\u00e3o da Marinha do Brasil)",
+   "image_license": "CC BY-SA 3.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Cruzador_Almirante_Barroso_1.jpg"
+  },
   "almirante-tamandar": {},
   "anchor": {
    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Liebherr_drilling_LB_36_rig_ANCHOR.jpg/1280px-Liebherr_drilling_LB_36_rig_ANCHOR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -25,7 +30,13 @@
   "angel": {},
   "angola-lng": {},
   "aplng-plant": {},
-  "appomattox": {},
+  "appomattox": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Appomattox.jpg/1280px-Appomattox.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Unknown authorUnknown author",
+   "image_license": "Public domain",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Appomattox.jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q7393177"
+  },
   "arcadia-gpf": {},
   "arctic-lng-2": {},
   "argos": {},
@@ -90,7 +101,13 @@
   "fortescue": {},
   "forties-alpha": {},
   "gimi-flng": {},
-  "girassol": {},
+  "girassol": {
+   "image": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Helianthus_annuus_exposed_2004-05-22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "image_credit": "Jon Sullivan",
+   "image_license": "Public domain",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Helianthus_annuus_exposed_2004-05-22.jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q171497"
+  },
   "glen-lyon": {},
   "glng-plant": {},
   "goliat": {
@@ -102,10 +119,22 @@
   },
   "goodwyn-a": {},
   "gorgon-lng-barrow-island": {},
-  "gorm": {},
+  "gorm": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Gorm_%281916%29_river_Scheldt_AS.1968.001.2185.jpg/1280px-Gorm_%281916%29_river_Scheldt_AS.1968.001.2185.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Claes, Louis (fotograaf)",
+   "image_license": "Public domain",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Gorm_(1916)_river_Scheldt_AS.1968.001.2185.jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q116552937"
+  },
   "granmorgu-fpso": {},
   "greater-plutonio": {},
-  "guanabara": {},
+  "guanabara": {
+   "image": "https://upload.wikimedia.org/wikipedia/commons/7/72/NE_Guanabara.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "image_credit": "(foto: SDM) Servi\u00e7o de Divulga\u00e7\u00e3o da Marinha do Brasil",
+   "image_license": "CC BY-SA 3.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:NE_Guanabara.jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q19709148"
+  },
   "gullfaks-a": {
    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Gullfaks_A.jpg/1280px-Gullfaks_A.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "image_credit": "Astronautilus",
@@ -114,7 +143,13 @@
    "wiki": "https://en.wikipedia.org/wiki/Gullfaks_oil_field"
   },
   "gumusut-kakap": {},
-  "h-egh-esperanza-wilhelmshaven": {},
+  "h-egh-esperanza-wilhelmshaven": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/HOEGH_ESPERANZA_3750.jpg/1280px-HOEGH_ESPERANZA_3750.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Ein Dahmer",
+   "image_license": "CC BY-SA 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:HOEGH_ESPERANZA_3750.jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q84255593"
+  },
   "halfdan": {},
   "halibut": {},
   "hammerfest-lng-melk-ya": {},
@@ -133,7 +168,12 @@
    "image_page": "https://commons.wikimedia.org/wiki/File:Offshore-Heidrun_%288220915890%29.jpg",
    "wiki": "https://en.wikipedia.org/wiki/Heidrun_oil_field"
   },
-  "hibernia": {},
+  "hibernia": {
+   "image": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Hibernia_%28Cunard%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "image_credit": "James E. Buttersworth",
+   "image_license": "Public domain",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Hibernia_(Cunard).jpg"
+  },
   "hilli-episeyo": {},
   "ichthys-explorer": {},
   "ichthys-lng-plant": {},
@@ -143,7 +183,13 @@
   "jaguar": {},
   "jangkrik-fpu": {},
   "jansz-io-compression": {},
-  "johan-castberg": {},
+  "johan-castberg": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/9916575_Johan_Castberg.jpg/1280px-9916575_Johan_Castberg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Cavernia",
+   "image_license": "CC BY-SA 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:9916575_Johan_Castberg.jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q111534228"
+  },
   "johan-sverdrup-field-centre": {},
   "john-agyekum-kufuor": {},
   "john-evans-atta-mills": {},
@@ -169,7 +215,13 @@
   "kollsnes-gas-plant": {},
   "kowhai-a-production-station": {},
   "kristin": {},
-  "ku-maloob-zaap": {},
+  "ku-maloob-zaap": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Zaap-C_platform_ESA24303369.jpeg/1280px-Zaap-C_platform_ESA24303369.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "European Space Agency",
+   "image_license": "Attribution",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Zaap-C_platform_ESA24303369.jpeg",
+   "wikidata": "https://www.wikidata.org/wiki/Q2047543"
+  },
   "kupe-platform": {},
   "kupe-production-station": {},
   "kwame-nkrumah": {},
@@ -183,7 +235,13 @@
   "m-ui-a": {},
   "m-ui-b": {},
   "m-ui-production-station": {},
-  "mackerel": {},
+  "mackerel": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Apollo_%28IMO_9234628%29.jpg/1280px-Apollo_%28IMO_9234628%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Niels Johannes",
+   "image_license": "CC BY-SA 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Apollo_(IMO_9234628).jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q84266007"
+  },
   "mad-dog-spar": {
    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Mad_Dog_spar.jpg/1280px-Mad_Dog_spar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "image_credit": "Cndn Bacon at English Wikipedia",
@@ -219,7 +277,13 @@
   "neptun-deep": {},
   "newton-king-tanker-terminal": {},
   "ngujima-yin": {},
-  "nigeria-lng-bonny": {},
+  "nigeria-lng-bonny": {
+   "image": "https://upload.wikimedia.org/wikipedia/commons/d/da/Niger_Delta_Gas-Flares.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "image_credit": "Chebyshev1983",
+   "image_license": "Public domain",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Niger_Delta_Gas-Flares.jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q7032809"
+  },
   "nini": {},
   "norne": {
    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Norne%2C_Norskehavet_%2828529457716%29.jpg/1280px-Norne%2C_Norskehavet_%2828529457716%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -229,7 +293,13 @@
    "wiki": "https://en.wikipedia.org/wiki/Norne_oil_field"
   },
   "north-rankin-complex": {},
-  "northern-endeavour": {},
+  "northern-endeavour": {
+   "image": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Weather_ship_Chofumaru_1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "image_credit": "Hisagi",
+   "image_license": "CC BY-SA 3.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Weather_ship_Chofumaru_1.png",
+   "wikidata": "https://www.wikidata.org/wiki/Q52332264"
+  },
   "nyhamna-gas-plant": {
    "image": "https://upload.wikimedia.org/wikipedia/commons/6/60/Ormen_Lange_Nyhamna.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
    "image_credit": "Norsk Hydro ASA",
@@ -237,12 +307,22 @@
    "image_page": "https://commons.wikimedia.org/wiki/File:Ormen_Lange_Nyhamna.jpg",
    "wiki": "https://en.wikipedia.org/wiki/Nyhamna_Gas_Plant"
   },
-  "okha": {},
+  "okha": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/%D0%A0%D0%B5%D1%87%D0%BD%D0%BE%D0%B9_%D0%BF%D0%BE%D1%80%D1%82_%D0%9D%D0%B8%D0%B6%D0%BD%D0%B5%D1%8F%D0%BD%D1%81%D0%BA_-_panoramio.jpg/1280px-%D0%A0%D0%B5%D1%87%D0%BD%D0%BE%D0%B9_%D0%BF%D0%BE%D1%80%D1%82_%D0%9D%D0%B8%D0%B6%D0%BD%D0%B5%D1%8F%D0%BD%D1%81%D0%BA_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Bareev Boris",
+   "image_license": "CC BY 3.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B5%D1%87%D0%BD%D0%BE%D0%B9_%D0%BF%D0%BE%D1%80%D1%82_%D0%9D%D0%B8%D0%B6%D0%BD%D0%B5%D1%8F%D0%BD%D1%81%D0%BA_-_panoramio.jpg"
+  },
   "olympus-tlp": {},
   "omata-tank-farm": {},
   "one-guyana": {},
   "orana-gpf": {},
-  "oseberg-a": {},
+  "oseberg-a": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Oseberg_A_-_Waves_I.jpg/1280px-Oseberg_A_-_Waves_I.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Richard Child",
+   "image_license": "CC BY 2.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Oseberg_A_-_Waves_I.jpg"
+  },
   "otway-gas-plant": {},
   "p-66": {},
   "p-67": {},
@@ -262,7 +342,12 @@
    "wiki": "https://en.wikipedia.org/wiki/Perdido_%28oil_platform%29"
   },
   "peregrino-a": {},
-  "pflng-dua": {},
+  "pflng-dua": {
+   "image": "https://upload.wikimedia.org/wikipedia/commons/3/34/PFLNG2_hull_during_construction.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "image_credit": "Roo mate",
+   "image_license": "CC BY-SA 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:PFLNG2_hull_during_construction.jpg"
+  },
   "pflng-satu": {},
   "pluto-a": {},
   "pluto-lng": {},
@@ -277,7 +362,13 @@
    "wiki": "https://en.wikipedia.org/wiki/Prelude_FLNG"
   },
   "prigorodnoye-lng-sakhalin-2": {},
-  "prirazlomnaya": {},
+  "prirazlomnaya": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/01_gazprom-ru_5.jpg/1280px-01_gazprom-ru_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "SenkYou",
+   "image_license": "CC BY-SA 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:01_gazprom-ru_5.jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q14936000"
+  },
   "prosperity": {},
   "psvm": {},
   "ptsc-lam-son": {},
@@ -290,7 +381,13 @@
   "roma-gpf": {},
   "rubyjo-cpp": {},
   "safaniya": {},
-  "sangachal-terminal": {},
+  "sangachal-terminal": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/TANAP_%281%29.jpg/1280px-TANAP_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Official website the President of Azerbaijan",
+   "image_license": "CC BY 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:TANAP_(1).jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q192248"
+  },
   "scarborough-fpu": {},
   "scotia-gpf": {},
   "searose": {
@@ -301,8 +398,19 @@
    "wiki": "https://en.wikipedia.org/wiki/SeaRose_FPSO"
   },
   "sepetiba": {},
-  "serpentina-zafiro": {},
-  "sgard-a": {},
+  "serpentina-zafiro": {
+   "image": "https://upload.wikimedia.org/wikipedia/commons/7/76/Dorf_Lore_-_Schnaps-Destillation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "image_credit": "Hans-Peter Grumpe",
+   "image_license": "GFDL",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Dorf_Lore_-_Schnaps-Destillation.jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q101017"
+  },
+  "sgard-a": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/%C3%85sgard_A%2C_Norskehavet_%2828456697652%29.jpg/1280px-%C3%85sgard_A%2C_Norskehavet_%2828456697652%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Norsk olje og gass",
+   "image_license": "CC BY-SA 2.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:%C3%85sgard_A,_Norskehavet_(28456697652).jpg"
+  },
   "shah-deniz-alpha": {},
   "shah-deniz-bravo": {},
   "siri": {},
@@ -317,9 +425,20 @@
   },
   "south-arne": {},
   "spring-gully-gpf": {},
-  "st-fergus-gas-terminal": {},
+  "st-fergus-gas-terminal": {
+   "image": "https://upload.wikimedia.org/wikipedia/commons/5/52/Annachie_lagoon_and_St_Fergus_Gas_Terminal_from_the_air_%28geograph_5301081%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "image_credit": "Mike Pennington",
+   "image_license": "CC BY-SA 2.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Annachie_lagoon_and_St_Fergus_Gas_Terminal_from_the_air_(geograph_5301081).jpg"
+  },
   "stampede": {},
-  "statfjord-a": {},
+  "statfjord-a": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Statfjord_A.JPG/1280px-Statfjord_A.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Marcusroos 08:32, 27 September 2007 (UTC)",
+   "image_license": "CC BY-SA 3.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Statfjord_A.JPG",
+   "wikidata": "https://www.wikidata.org/wiki/Q2296730"
+  },
   "sullom-voe-terminal": {
    "image": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Sullom_-_geograph.org.uk_-_52982.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
    "image_credit": "Stephen McKay",
@@ -471,16 +590,38 @@
   "al-jurf": {},
   "al-saadiyat": {},
   "al-sila": {},
-  "alpha-star": {},
-  "amaralina-star": {},
+  "alpha-star": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Around_Paraty%2C_Brazil_2018_279.jpg/1280px-Around_Paraty%2C_Brazil_2018_279.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Photograph by Mike Peel (www.mikepeel.net).",
+   "image_license": "CC BY-SA 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Around_Paraty,_Brazil_2018_279.jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q114986325"
+  },
+  "amaralina-star": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/At_Rio_de_Janeiro_2019_485.jpg/1280px-At_Rio_de_Janeiro_2019_485.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Photograph by Mike Peel (www.mikepeel.net).",
+   "image_license": "CC BY-SA 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:At_Rio_de_Janeiro_2019_485.jpg"
+  },
   "aquamarine-driller": {},
   "arabia-i": {},
   "arabia-ii": {},
   "arabia-iii": {},
   "arcticheskaya": {},
   "arzanah": {},
-  "atlantic-star": {},
-  "bestla": {},
+  "atlantic-star": {
+   "image": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Sky-Wonder---Villefranche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "image_credit": "Intersofia",
+   "image_license": "Public domain",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Sky-Wonder---Villefranche.jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q782114"
+  },
+  "bestla": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/8027779_Bestla_1981.jpg/1280px-8027779_Bestla_1981.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Cavernia",
+   "image_license": "CC BY-SA 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:8027779_Bestla_1981.jpg"
+  },
   "blackford-dolphin": {
    "image": "https://upload.wikimedia.org/wikipedia/commons/1/1e/The_%27Blackford_Dolphin%27%2C_Belfast_-_Geograph-3799792-by-Rossographer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "image_credit": "Rossographer",
@@ -501,7 +642,12 @@
   "c-e-thornton": {
    "spec_url": "https://www.shelfdrilling.com/rig/c-e-thornton/"
   },
-  "chikyu": {},
+  "chikyu": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/1_Chome_Utsubohonmachi%2C_Nishi-ku%2C_%C5%8Csaka-shi%2C_%C5%8Csaka-fu_550-0004%2C_Japan_-_panoramio.jpg/1280px-1_Chome_Utsubohonmachi%2C_Nishi-ku%2C_%C5%8Csaka-shi%2C_%C5%8Csaka-fu_550-0004%2C_Japan_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "jetsun",
+   "image_license": "CC BY-SA 3.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:1_Chome_Utsubohonmachi,_Nishi-ku,_%C5%8Csaka-shi,_%C5%8Csaka-fu_550-0004,_Japan_-_panoramio.jpg"
+  },
   "compact-driller": {
    "spec_url": "https://www.shelfdrilling.com/rig/compact-driller/"
   },
@@ -565,7 +711,12 @@
    "spec_url": "https://www.odfjelldrilling.com/rig/deepsea-yantai/"
   },
   "deepwater-aquila": {},
-  "deepwater-asgard": {},
+  "deepwater-asgard": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/BSEE_implements_new_quality_assurance_process_to_increase_safety_and_reliability_of_offshore_energy_operations_%2840139504675%29.jpg/1280px-BSEE_implements_new_quality_assurance_process_to_increase_safety_and_reliability_of_offshore_energy_operations_%2840139504675%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Bureau of Safety and Environmental Enforcement BSEE",
+   "image_license": "Public domain",
+   "image_page": "https://commons.wikimedia.org/wiki/File:BSEE_implements_new_quality_assurance_process_to_increase_safety_and_reliability_of_offshore_energy_operations_(40139504675).jpg"
+  },
   "deepwater-atlas": {},
   "deepwater-conqueror": {},
   "deepwater-corcovado": {},
@@ -585,12 +736,29 @@
   "f-g-mcclintock": {
    "spec_url": "https://www.shelfdrilling.com/rig/f-g-mcclintock/"
   },
-  "forseti": {},
-  "freyja": {},
+  "forseti": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Roseburg_IMO_8817370_G_Hamburg_10-04-2025.jpg/1280px-Roseburg_IMO_8817370_G_Hamburg_10-04-2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Wolfgang Fricke",
+   "image_license": "CC BY 3.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Roseburg_IMO_8817370_G_Hamburg_10-04-2025.jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q83637518"
+  },
+  "freyja": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/The_Icelandic_offshore_patrol_vessel_ICGV_Freyja_maneuvering_with_Allied_units_in_the_North_Atlantic_Ocean_in_support_of_exercise_Northern_Viking_2022.jpg/1280px-The_Icelandic_offshore_patrol_vessel_ICGV_Freyja_maneuvering_with_Allied_units_in_the_North_Atlantic_Ocean_in_support_of_exercise_Northern_Viking_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Mass Communication Specialist 1st Class Jacob S. Richardson",
+   "image_license": "Public domain",
+   "image_page": "https://commons.wikimedia.org/wiki/File:The_Icelandic_offshore_patrol_vessel_ICGV_Freyja_maneuvering_with_Allied_units_in_the_North_Atlantic_Ocean_in_support_of_exercise_Northern_Viking_2022.jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q83595355"
+  },
   "galar": {},
   "gerd": {},
   "gersemi": {},
-  "ghasha": {},
+  "ghasha": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/IMO_9880958_GHASHA_%2801%29.JPG/1280px-IMO_9880958_GHASHA_%2801%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "S.J. de Waard",
+   "image_license": "CC BY-SA 3.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:IMO_9880958_GHASHA_(01).JPG"
+  },
   "gilbert-rowe": {},
   "gold-star": {},
   "grid": {},
@@ -657,7 +825,13 @@
   "naga-6": {},
   "naga-8": {},
   "natt": {},
-  "njord": {},
+  "njord": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Njord_IMO_9349227_C_Hamburg_09-05-2202_%285%29.jpg/1280px-Njord_IMO_9349227_C_Hamburg_09-05-2202_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Wolfgang Fricke",
+   "image_license": "CC BY 3.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Njord_IMO_9349227_C_Hamburg_09-05-2202_(5).jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q11880213"
+  },
   "noble-blackhawk": {
    "image": "https://noblecorp.com/wp-content/uploads/2026/05/Noble-BlackHawk.webp",
    "image_credit": "Noble Corporation",
@@ -799,13 +973,29 @@
    "image_page": "https://noblecorp.com/rig/noble-voyager/"
   },
   "norbe-ix": {},
-  "norbe-vi": {},
+  "norbe-vi": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Plataforma_de_Petr%C3%B3leo_na_Baia_de_Guanabara._%285677217731%29.jpg/1280px-Plataforma_de_Petr%C3%B3leo_na_Baia_de_Guanabara._%285677217731%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Marinelson Almeida - Traveling through Brazil from Niteroi, Brasil",
+   "image_license": "CC BY 2.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Plataforma_de_Petr%C3%B3leo_na_Baia_de_Guanabara._(5677217731).jpg"
+  },
   "norbe-viii": {},
   "norve": {},
   "ocean-rig-apollo": {},
-  "ocean-rig-athena": {},
+  "ocean-rig-athena": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Pico_de_Bandama_-_Schiffe_vorm_Hafen_1.jpg/1280px-Pico_de_Bandama_-_Schiffe_vorm_Hafen_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Wolfgang Sauber",
+   "image_license": "CC BY-SA 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Pico_de_Bandama_-_Schiffe_vorm_Hafen_1.jpg"
+  },
   "ocean-rig-mylos": {},
-  "odin": {},
+  "odin": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Danish_Ironclad_Odin_%281872%29.jpg/1280px-Danish_Ironclad_Odin_%281872%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Unknown authorUnknown author",
+   "image_license": "Public domain",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Danish_Ironclad_Odin_(1872).jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q5219840"
+  },
   "odn-i": {},
   "odn-ii": {},
   "parameswara": {
@@ -830,11 +1020,33 @@
    "image_license": "CC BY-SA 4.0",
    "image_page": "https://commons.wikimedia.org/wiki/File:Drillship_Platinum_Explorer_in_Brunei_Bay,_April_2025_05.jpg"
   },
-  "polyarnaya-zvezda": {},
-  "prirazlomnaya": {},
-  "prospector-1": {},
+  "polyarnaya-zvezda": {
+   "image": "https://upload.wikimedia.org/wikipedia/commons/2/2f/%D0%9F%D0%9F%D0%91%D0%A3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "image_credit": "Severomorsk",
+   "image_license": "CC BY-SA 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%9F%D0%91%D0%A3.jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q21644014"
+  },
+  "prirazlomnaya": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/01_gazprom-ru_5.jpg/1280px-01_gazprom-ru_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "SenkYou",
+   "image_license": "CC BY-SA 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:01_gazprom-ru_5.jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q14936000"
+  },
+  "prospector-1": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/AL_NEFUD_%2C_SEAJACKS_SCYLLA_%2C_STRILL_CHALLENCER_%26_PROSPECTOR_1_%2829234360331%29.jpg/1280px-AL_NEFUD_%2C_SEAJACKS_SCYLLA_%2C_STRILL_CHALLENCER_%26_PROSPECTOR_1_%2829234360331%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "kees torn",
+   "image_license": "CC BY-SA 2.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:AL_NEFUD_,_SEAJACKS_SCYLLA_,_STRILL_CHALLENCER_%26_PROSPECTOR_1_(29234360331).jpg"
+  },
   "pv-drilling-i": {},
-  "pv-drilling-ii": {},
+  "pv-drilling-ii": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/PVDII_Departs_Rong_Doi_11th_Aug_2010.jpg/1280px-PVDII_Departs_Rong_Doi_11th_Aug_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Ken Doerr",
+   "image_license": "CC BY 2.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:PVDII_Departs_Rong_Doi_11th_Aug_2010.jpg"
+  },
   "pv-drilling-iii": {},
   "pv-drilling-ix": {},
   "pv-drilling-vi": {},
@@ -854,7 +1066,13 @@
   "sagar-kiran": {},
   "sagar-shakti": {},
   "sagar-uday": {},
-  "saipem-10000": {},
+  "saipem-10000": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Costa_Concordia%2C_Saipem_10000_%2810%29.JPG/1280px-Costa_Concordia%2C_Saipem_10000_%2810%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Eustace Bagge",
+   "image_license": "CC BY-SA 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Costa_Concordia,_Saipem_10000_(10).JPG",
+   "wikidata": "https://www.wikidata.org/wiki/Q961388"
+  },
   "saipem-12000": {
    "image": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Saipem12000.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "image_credit": "John A. Konrad V",
@@ -872,7 +1090,13 @@
    "image_license": "CC BY-SA 4.0",
    "image_page": "https://commons.wikimedia.org/wiki/File:8768737_Scarabeo_8_oil_rig_(2).jpg"
   },
-  "scarabeo-9": {},
+  "scarabeo-9": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Scarabeo9_Thailand.jpg/1280px-Scarabeo9_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Vidar L\u00f8kken",
+   "image_license": "CC BY-SA 3.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Scarabeo9_Thailand.jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q7430241"
+  },
   "scooter-yeargain": {},
   "sevan-louisiana": {},
   "severnoe-siyanie": {},
@@ -915,7 +1139,12 @@
   "skald": {},
   "sonangol-libongos": {},
   "sonangol-quenguela": {},
-  "ssv-victoria": {},
+  "ssv-victoria": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Oil_platform_in_Campos_oil_field.jpg/1280px-Oil_platform_in_Campos_oil_field.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "CaptainDarwin",
+   "image_license": "CC BY-SA 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Oil_platform_in_Campos_oil_field.jpg"
+  },
   "stena-carron": {
    "spec_url": "https://www.stena-drilling.com/fleet/stena-carron/"
   },
@@ -992,7 +1221,12 @@
   "valaris-ds-16": {},
   "valaris-ds-17": {},
   "valaris-ds-18": {},
-  "valaris-ds-4": {},
+  "valaris-ds-4": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Drillships_at_Hunterston_from_FSC_Millport.jpg/1280px-Drillships_at_Hunterston_from_FSC_Millport.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "dave souza",
+   "image_license": "CC BY-SA 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Drillships_at_Hunterston_from_FSC_Millport.jpg"
+  },
   "valaris-ds-7": {},
   "valaris-ds-8": {},
   "valaris-ds-9": {},
@@ -1011,18 +1245,39 @@
    "image_page": "https://commons.wikimedia.org/wiki/File:Drillship_West_Capella_in_Brunei_Bay,_April_2025_02.jpg"
   },
   "west-carina": {},
-  "west-eclipse": {},
+  "west-eclipse": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/West_Eclipse_IMO_9604213_O_Walvis_Bay_06-10-2015.jpg/1280px-West_Eclipse_IMO_9604213_O_Walvis_Bay_06-10-2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Wolfgang Fricke",
+   "image_license": "CC BY 3.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:West_Eclipse_IMO_9604213_O_Walvis_Bay_06-10-2015.jpg",
+   "wikidata": "https://www.wikidata.org/wiki/Q108370140"
+  },
   "west-elara": {},
   "west-gemini": {},
-  "west-jupiter": {},
+  "west-jupiter": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/At_Santa_Cruz_de_Tenerife_2020_056.jpg/1280px-At_Santa_Cruz_de_Tenerife_2020_056.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Photograph by Mike Peel (www.mikepeel.net).",
+   "image_license": "CC BY-SA 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:At_Santa_Cruz_de_Tenerife_2020_056.jpg"
+  },
   "west-neptune": {},
   "west-phoenix": {},
-  "west-polaris": {},
+  "west-polaris": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/At_Tenerife_2019_584.jpg/1280px-At_Tenerife_2019_584.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Photograph by Mike Peel (www.mikepeel.net).",
+   "image_license": "CC BY-SA 4.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:At_Tenerife_2019_584.jpg"
+  },
   "west-saturn": {},
-  "west-tellus": {},
+  "west-tellus": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Salida_Regata_ARC_2014_Las_Palmas_de_Gran_Canaria_%2815885410685%29.jpg/1280px-Salida_Regata_ARC_2014_Las_Palmas_de_Gran_Canaria_%2815885410685%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "El Coleccionista de Instantes",
+   "image_license": "CC BY-SA 2.0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Salida_Regata_ARC_2014_Las_Palmas_de_Gran_Canaria_(15885410685).jpg"
+  },
   "west-vela": {},
   "yas": {},
   "zirku": {}
  },
- "updated": "2026-12-15T20:35:46Z"
+ "updated": "2026-12-15T21:12:07Z"
 }
