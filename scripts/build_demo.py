@@ -21,7 +21,7 @@ else:
     html_file, js_file = "production.html", "production.js"
     embed = {"facilities": list(csv.DictReader(open(ROOT / "data/facilities.csv"))), "projects": rd("data/projects.json"),
              "pipelines": rd("data/pipelines.geojson"), "ais": rd("data/ais.json"), "offloading": rd("data/offloading.json"),
-             "enrich": rd("data/enrich.json"), "wells": rd("data/wells_qld.json") or None, "open": rd("data/platforms_open.json") or None}
+             "enrich": rd("data/enrich.json"), "companies": rd("data/companies.json"), "wells": rd("data/wells_qld.json") or None, "open": rd("data/platforms_open.json") or None}
 embed["land"] = land
 html = (ROOT / html_file).read_text()
 css = (ROOT / "assets/style.css").read_text()

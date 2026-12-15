@@ -60,3 +60,10 @@ GeoJSON `LineString` features with properties: `id`, `name`, `project`, `product
 Data in `data/countries/` is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). By contributing you agree
 your additions are released under the same licence. The open-data platform layer keeps its sources' licences (OpenStreetMap ODbL,
 Sodir NLOD, BOEM public domain) and is credited on the map.
+
+## Companies and logos (production map)
+
+`data/companies.json` groups facilities by company for the production map's **Company** filter and shows each company's logo.
+A facility joins a company when its `operator` starts with one of the company's `aliases` (brackets ignored, and only the part
+before ` / ` counts — so `Shell (QGC)` → Shell, `Esso / Woodside` → ExxonMobil). Set `domain` to the company's website so its
+logo appears; companies not listed still get a filter button with their initials.

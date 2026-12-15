@@ -37,8 +37,8 @@
   const ago = (ts) => { const d = (Date.now() - Date.parse(ts)) / 36e5; return !isFinite(d) ? "" : d < 1 ? `${Math.max(1, Math.round(d * 60))} min ago` : d < 48 ? `${Math.round(d)} h ago` : `${Math.round(d / 24)} days ago`; };
   const loadCSV = (url) => new Promise((res, rej) => Papa.parse(url, { download: true, header: true, skipEmptyLines: true, complete: (r) => res(r.data), error: rej }));
 
-  let FAC = [], PROJ = {}, PIPES = null, AIS = {}, OFF = {}, ENR = { facilities: {} }, WELLS = null, OPEN = null;
-  const F = { types: new Set(Object.keys(TYPES)), status: new Set(Object.keys(STATUS)), country: "", project: "", q: "",
+  let COMPANIES = {}, COMP = {}, FAC = [], PROJ = {}, PIPES = null, AIS = {}, OFF = {}, ENR = { facilities: {} }, WELLS = null, OPEN = null;
+  const F = { comps: null, compQ: "", types: new Set(Object.keys(TYPES)), status: new Set(Object.keys(STATUS)), country: "", project: "", q: "",
     layers: new Set(["facilities", "pipelines"]) };
   const markers = {};
 
@@ -65,10 +65,11 @@
   map.addLayer(cluster); map.addLayer(pipeLayer);
 
   // ---------- data ----------
-  const src = EMBED ? Promise.resolve([EMBED.facilities, EMBED.projects, EMBED.pipelines, EMBED.ais, EMBED.offloading, EMBED.enrich])
+  const src = EMBED ? Promise.resolve([EMBED.facilities, EMBED.projects, EMBED.pipelines, EMBED.ais, EMBED.offloading, EMBED.enrich, EMBED.companies])
     : Promise.all([loadCSV("data/facilities.csv?" + Date.now()), getJSON("data/projects.json"), getJSON("data/pipelines.geojson"),
-                   getJSON("data/ais.json"), getJSON("data/offloading.json"), getJSON("data/enrich.json")]);
-  src.then(([fac, proj, pipes, ais, off, enr]) => {
+                   getJSON("data/ais.json"), getJSON("data/offloading.json"), getJSON("data/enrich.json"), getJSON("data/companies.json")]);
+  src.then(([fac, proj, pipes, ais, off, enr, comps]) => {
+    COMPANIES = Object.fromEntries(Object.entries(comps || {}).filter(([k]) => !k.startsWith("_")));
     (proj || []).forEach((p) => (PROJ[p.id] = p));
     PIPES = pipes || { features: [] }; AIS = (ais && ais.positions) || {}; OFF = off || {};
     ENR = { facilities: {}, ...(enr || {}) };
@@ -76,9 +77,10 @@
       const live = AIS[r.id];
       const lat = live ? live.lat : parseFloat(r.lat), lon = live ? live.lon : parseFloat(r.lon);
       const e = (ENR.facilities || {})[r.id] || {};
-      return { ...r, live, lat: isFinite(lat) ? lat : null, lon: isFinite(lon) ? lon : null, image: e.image || "", image_credit: e.image_credit || "",
+      const company = companyOf(r.operator);
+      return { ...r, company, live, lat: isFinite(lat) ? lat : null, lon: isFinite(lon) ? lon : null, image: e.image || "", image_credit: e.image_credit || "",
         image_license: e.image_license || "", image_page: e.image_page || "", wiki: e.wiki || "", tankers: (OFF[r.id] || {}).current || [],
-        search: [r.name, r.operator, r.owner, r.field, r.country, PROJ[r.project]?.name, TYPES[r.type]?.[0], r.notes].join(" ").toLowerCase() };
+        search: [r.name, r.operator, COMP[company]?.name, r.owner, r.field, r.country, PROJ[r.project]?.name, TYPES[r.type]?.[0], r.notes].join(" ").toLowerCase() };
     });
     buildFilters(); buildLegend(); buildSources(); render(); drawPipes();
     const m = location.hash.match(/(fac|project|country)=([^&]+)/);
@@ -86,7 +88,31 @@
     else if (m) m[1] === "fac" ? openFac(m[2], true) : selectProject(m[2]);
   });
 
-  const visible = (r) => F.layers.has("facilities") && F.types.has(r.type) && F.status.has(r.status || "unknown") &&
+  // ---------- companies ----------
+  const slug = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  function companyOf(op) {
+    const raw = String(op || "").trim();
+    if (!raw) return "unknown";
+    const main = raw.split(" / ")[0].replace(/\(.*?\)/g, "").trim().toLowerCase();
+    let best = null, len = 0;
+    for (const [k, c] of Object.entries(COMPANIES)) for (const a of c.aliases || []) {
+      const al = a.toLowerCase();
+      if ((main === al || main.startsWith(al + " ")) && al.length > len) { best = k; len = al.length; }
+    }
+    const key = best || slug(raw.replace(/\(.*?\)/g, "").split(" / ")[0]) || "unknown";
+    if (!COMP[key]) COMP[key] = best ? { ...COMPANIES[best] } : { name: raw.replace(/\s*\(verify\)/i, "").split(" / ")[0] || "Unknown", domain: "" };
+    return key;
+  }
+  const hue = (t) => { let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) % 360; return `hsl(${h} 45% 38%)`; };
+  function logo(key, cls = "") {
+    const c = COMP[key] || { name: "?" }, ini = c.name.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+    const fb = `<span class="logo-fallback ${cls}" style="background:${hue(c.name)}">${esc(ini)}</span>`;
+    if (!c.domain) return fb;
+    return `<img class="${cls}" src="https://www.google.com/s2/favicons?domain=${esc(c.domain)}&sz=128" alt="${esc(c.name)} logo" loading="lazy" referrerpolicy="no-referrer"
+      onerror="this.outerHTML='${fb.replace(/"/g, "&quot;")}'">`;
+  }
+
+  const visible = (r) => F.layers.has("facilities") && (!F.comps || F.comps.has(r.company)) && F.types.has(r.type) && F.status.has(r.status || "unknown") &&
     (!F.country || r.country === F.country) && (!F.project || r.project === F.project) && (!F.q || F.q.split(/\s+/).every((t) => r.search.includes(t)));
 
   // ---------- filters ----------
@@ -113,6 +139,7 @@
       const n = FAC.filter((r) => (r.status || "unknown") === k).length;
       if (n) $("#f-status").append(chip(s.label, true, `<span class="dot" style="background:${s.hex}"></span>`, () => toggle(F.status, k), n));
     });
+    buildCompanies();
     const counts = {}; FAC.forEach((r) => (counts[r.country] = (counts[r.country] || 0) + 1));
     const fc = $("#f-country");
     fc.innerHTML = `<option value="">All countries (${FAC.length})</option>` + Object.keys(counts).sort().map((c) => `<option value="${esc(c)}">${esc(c)} (${counts[c]})</option>`).join("");
@@ -123,6 +150,7 @@
     $("#q").addEventListener("input", (e) => { F.q = e.target.value.trim().toLowerCase(); render(); });
     $("#toggle-panel").onclick = () => $("#panel").classList.toggle("open");
     $("#reset").onclick = () => {
+      F.comps = null; F.compQ = ""; $("#f-op-q").value = ""; drawCompanies();
       F.types = new Set(Object.keys(TYPES)); F.status = new Set(Object.keys(STATUS)); F.country = ""; F.project = ""; F.q = "";
       fc.value = ""; fp.value = ""; $("#q").value = "";
       document.querySelectorAll("#f-type .chip,#f-status .chip").forEach((b) => b.setAttribute("aria-pressed", "true"));
@@ -132,6 +160,37 @@
   function buildLegend() {
     $("#legend").innerHTML = Object.values(STATUS).map((s) => `<span><i style="background:${s.hex}"></i>${s.label}</span>`).join("") +
       Object.entries(PRODUCT).map(([k, c]) => `<span><i style="background:${c};border:0;border-radius:0;height:3px;width:14px"></i>${k} pipeline</span>`).join("");
+  }
+  let SHOW_ALL_COMPS = false;
+  function buildCompanies() {
+    $("#f-op-q").addEventListener("input", (e) => { F.compQ = e.target.value.trim().toLowerCase(); drawCompanies(); });
+    drawCompanies();
+  }
+  function drawCompanies() {
+    const n = {}; FAC.forEach((r) => (n[r.company] = (n[r.company] || 0) + 1));
+    let keys = Object.keys(n).filter((k) => k !== "unknown").sort((a, b) => n[b] - n[a] || COMP[a].name.localeCompare(COMP[b].name));
+    if (F.compQ) keys = keys.filter((k) => COMP[k].name.toLowerCase().includes(F.compQ));
+    const limit = SHOW_ALL_COMPS || F.compQ ? keys.length : 14, fo = $("#f-op");
+    fo.innerHTML = "";
+    keys.slice(0, limit).forEach((k) => {
+      const b = document.createElement("button"), on = !F.comps || F.comps.has(k);
+      b.className = "op"; b.setAttribute("aria-pressed", on); b.title = COMP[k].name;
+      b.innerHTML = `${logo(k)}<span>${esc(COMP[k].name)}</span><small>${n[k]}</small>`;
+      b.onclick = (ev) => {
+        const all = Object.keys(n);
+        if (ev.detail === 2 || ev.altKey || !F.comps) { F.comps = new Set([k]); }
+        else { toggle(F.comps, k); if (!F.comps.size || F.comps.size === all.length) F.comps = null; }
+        drawCompanies(); render(); if (F.comps) fit();
+      };
+      fo.append(b);
+    });
+    const more = keys.length - limit;
+    $("#f-op-more").innerHTML = more > 0 ? `<button class="linkbtn">Show all ${keys.length} companies</button>` : SHOW_ALL_COMPS && !F.compQ ? `<button class="linkbtn">Show fewer</button>` : "";
+    $("#f-op-more").innerHTML += F.comps ? ` <button class="linkbtn" data-all="1">Show every company</button>` : "";
+    $("#f-op-more").querySelectorAll("button").forEach((b) => (b.onclick = () => {
+      if (b.dataset.all) { F.comps = null; render(); } else SHOW_ALL_COMPS = !SHOW_ALL_COMPS;
+      drawCompanies();
+    }));
   }
   function buildSources() {
     $("#sources").innerHTML = `<b>About this data:</b> facility positions are approximate (field or site location) unless marked LIVE AIS; pipeline routes are schematic.
@@ -162,7 +221,7 @@
     $("#list").innerHTML = vis.sort((a, b) => a.name.localeCompare(b.name)).map((r) => {
       const st = STATUS[r.status] || STATUS.unknown;
       return `<li data-id="${r.id}"><span class="glyph">${glyph(r.type, st.hex, PROJ[r.project]?.color, 24)}</span>
-        <span class="ln"><b>${esc(r.name)}</b><span>${esc(TYPES[r.type]?.[0])} · ${esc(r.operator)} · ${esc(r.country)}</span></span>
+        <span class="ln"><b>${logo(r.company)}${esc(r.name)}</b><span>${esc(TYPES[r.type]?.[0])} · ${esc(r.operator)} · ${esc(r.country)}</span></span>
         ${r.tankers.length ? '<span class="rate">🚢</span>' : ""}</li>`;
     }).join("");
   }
@@ -214,7 +273,7 @@
     const pts = FAC.filter(visible).filter((r) => r.lat != null).map((r) => [r.lat, r.lon]);
     if (F.project) PIPES.features.filter(pipeVisible).forEach((p) => p.geometry.coordinates.forEach(([lo, la]) => pts.push([la, lo])));
     const wide = innerWidth > 820;
-    if ((F.country || F.project) && pts.length) map.fitBounds(pts, { paddingTopLeft: [40, 40], paddingBottomRight: [wide && F.project ? 470 : 40, wide ? 40 : Math.round(innerHeight * 0.5)], maxZoom: 9 });
+    if ((F.country || F.project || F.comps) && pts.length) map.fitBounds(pts, { paddingTopLeft: [40, 40], paddingBottomRight: [wide && F.project ? 470 : 40, wide ? 40 : Math.round(innerHeight * 0.5)], maxZoom: 9 });
   }
 
   // ---------- detail ----------
@@ -288,7 +347,7 @@
         ${r.image ? `<span class="credit"><a href="${esc(r.image_page)}" target="_blank" rel="noopener">Photo: ${esc(r.image_credit)}${r.image_license ? " · " + esc(r.image_license) : ""}</a></span>` : ""}
         <button class="close" aria-label="Close">×</button></div>
       <div class="dbody">
-        <div class="dop"><span>${esc(r.operator)}${r.owner ? " · " + esc(r.owner) : ""}</span></div>
+        <div class="dop">${logo(r.company)}<span>${esc(r.operator)}${r.owner ? " · " + esc(r.owner) : ""}</span></div>
         <div class="dname">${esc(r.name)}</div>
         <div class="tags"><span class="tag status" style="background:${st.hex}">${esc(st.label)}</span><span class="tag">${esc(TYPES[r.type]?.[0])}</span>${p ? `<span class="tag" style="border-color:${p.color}">${esc(p.name)}</span>` : ""}</div>
         <div class="facts">
