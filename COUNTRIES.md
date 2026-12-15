@@ -4,7 +4,7 @@
 
 `████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **25 / 260** catalogued assets fully documented
 
-**260 assets** in **43 countries** (78 country folders) · Operating 225 · Construction 9 · Planned 3 · Decommissioning 11 · Decommissioned 5 · Idle / mothballed 1 · Unverified 6 · updated 2026-12-16
+**260 assets** in **43 countries** (78 country folders) · Operating 225 · Construction 9 · Planned 3 · Decommissioning 11 · Decommissioned 5 · Idle / mothballed 1 · Unverified 6 · updated 2026-12-15
 
 Production platforms, floating production units (FPSO, FSO, FLNG, FSRU), LNG and gas plants, compressor stations and pipelines, catalogued per country in [`data/countries/`](data/countries/). *Documented* means the asset has an operator, a start-up date (or is under construction or planned), a capacity, depth or description, a verifiable source and a known status. Drilling rigs are tracked separately by contractor on the [drilling map](index.html).
 
