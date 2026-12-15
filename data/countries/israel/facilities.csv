@@ -2,3 +2,4 @@ id,name,type,status,project,operator,owner,field,country,lat,lon,pos_source,star
 energean-power,Energean Power,fpso,producing,,Energean,,Karish,Israel,33.05,33.95,approx,2022,,,,,,,
 leviathan-platform,Leviathan platform,platform,producing,,Chevron,,Leviathan,Israel,32.6,34.75,approx,2019,,,~10 km off Dor,,,,
 tamar-platform,Tamar platform,platform,producing,,Chevron,,Tamar,Israel,31.65,34.27,approx,2013,,,Off Ashkelon,,,,
+ashdod-onshore-terminal,Ashdod onshore terminal (Tamar),gas_plant,producing,,Chevron,Tamar partners,Tamar,Israel,31.78,34.63,approx,2013,,,Onshore receiving terminal for Tamar gas.,https://www.washingtoninstitute.org/index%2Ephp/policy-analysis/israeli-gas-field-near-lebanon-starts-production,,,

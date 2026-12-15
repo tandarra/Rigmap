@@ -2,3 +2,5 @@ id,name,type,status,project,operator,owner,field,country,lat,lon,pos_source,star
 akal-c-cantarell,Akal-C (Cantarell),platform,producing,,Pemex,,Cantarell,Mexico,19.42,-92.03,approx,1979,,,Cantarell complex,,,,
 ku-maloob-zaap,Ku-Maloob-Zaap,platform,producing,,Pemex,,KMZ,Mexico,19.62,-92.2,approx,1981,,,,,,,
 trion-fpu,Trion FPU,semi,construction,,Woodside,,Trion,Mexico,25.9,-95.95,approx,,,,First oil targeted 2028,,,,
+zama,Zama (planned platforms),platform,planned,,Harbour Energy (technical operator) / Pemex,"Pemex, Talos, Harbour, Grupo Carso",Zama,Mexico,18.75,-93.95,approx,,,,Shallow-water discovery in the Sureste basin; Harbour Energy appointed technical operator in 2025.,https://thebusinessyear.com/?p=90410,,,
+abkatun-pol-chuc,Abkatun-Pol-Chuc complex,platform,producing,,Pemex,Pemex,Abkatun-Pol-Chuc,Mexico,19.3,-92.3,approx,,,,Major Bay of Campeche shallow-water complex alongside Cantarell and KMZ.,https://ww2.eagle.org/content/dam/eagle/articles/Offshore_July%202013_Mexico's%20Rig%20Renaissance%20Gets%20Under%20Way.pdf,,,

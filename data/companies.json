@@ -493,5 +493,54 @@
   "aliases": [
    "OLT"
   ]
+ },
+ "tpao": {
+  "name": "TPAO",
+  "domain": "tpao.gov.tr",
+  "aliases": [
+   "TPAO"
+  ]
+ },
+ "ypf": {
+  "name": "YPF",
+  "domain": "ypf.com",
+  "aliases": [
+   "YPF"
+  ]
+ },
+ "pluspetrol": {
+  "name": "Pluspetrol",
+  "domain": "pluspetrol.net",
+  "aliases": [
+   "Pluspetrol"
+  ]
+ },
+ "peru-lng": {
+  "name": "Peru LNG",
+  "domain": "perulng.com",
+  "aliases": [
+   "Peru LNG"
+  ]
+ },
+ "enap": {
+  "name": "ENAP",
+  "domain": "enap.cl",
+  "aliases": [
+   "ENAP"
+  ]
+ },
+ "engie": {
+  "name": "Engie",
+  "domain": "engie.com",
+  "aliases": [
+   "Engie"
+  ]
+ },
+ "harbour": {
+  "name": "Harbour Energy",
+  "domain": "harbourenergy.com",
+  "aliases": [
+   "Harbour Energy"
+  ]
  }
 }
