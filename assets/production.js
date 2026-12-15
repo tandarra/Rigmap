@@ -51,7 +51,7 @@
 
   let COMPANIES = {}, COMP = {}, FAC = [], PROJ = {}, PIPES = null, AIS = {}, OFF = {}, ENR = { facilities: {} }, WELLS = null, OPEN = null;
   const F = { comps: null, compQ: "", types: new Set(Object.keys(TYPES)), status: new Set(Object.keys(STATUS)), country: "", project: "", q: "",
-    layers: new Set(["facilities", "pipelines"]) };
+    layers: new Set(["facilities", "pipelines", "fields"]) };
   const markers = {};
 
   // ---------- map ----------
@@ -73,8 +73,8 @@
     L.control.layers(base, { "Sea marks": L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "OpenSeaMap" }) }, { position: "topright" }).addTo(map);
   }
   const cluster = L.markerClusterGroup({ maxClusterRadius: 30, showCoverageOnHover: false, disableClusteringAtZoom: 8 });
-  const pipeLayer = L.layerGroup(), wellLayer = L.layerGroup(), openLayer = L.layerGroup();
-  map.addLayer(cluster); map.addLayer(pipeLayer);
+  const fieldLayer = L.layerGroup(), pipeLayer = L.layerGroup(), wellLayer = L.layerGroup(), openLayer = L.layerGroup();
+  map.addLayer(fieldLayer); map.addLayer(cluster); map.addLayer(pipeLayer);
 
   // ---------- data ----------
   const src = EMBED ? Promise.resolve([EMBED.facilities, EMBED.projects, EMBED.pipelines, EMBED.ais, EMBED.offloading, EMBED.enrich, EMBED.companies])
@@ -138,9 +138,9 @@
   const toggle = (set, k) => (set.has(k) ? set.delete(k) : set.add(k));
   function buildFilters() {
     const fl = $("#f-layer");
-    [["facilities", "Catalogued assets", FAC.length], ["pipelines", "Pipelines", PIPES.features.length], ["open", "All platforms (open data)", null], ["wells", "QLD CSG wells", null]].forEach(([k, l, n]) => {
-      const b = chip(l, F.layers.has(k), `<span class="dot" style="background:${k === "pipelines" ? PRODUCT.gas : k === "wells" ? "#fde68a" : k === "open" ? "#94a3b8" : "var(--accent)"}"></span>`,
-        () => { toggle(F.layers, k); if (k === "pipelines") drawPipes(); if (k === "wells") toggleWells(); if (k === "open") toggleOpen(); }, n);
+    [["facilities", "Catalogued assets", FAC.length], ["pipelines", "Pipelines", PIPES.features.length], ["fields", "Field outlines", null], ["open", "All platforms (open data)", null], ["opendc", "Decommissioned & removed (open data)", null], ["wells", "QLD CSG wells", null]].forEach(([k, l, n]) => {
+      const b = chip(l, F.layers.has(k), `<span class="dot" style="background:${k === "pipelines" ? PRODUCT.gas : k === "wells" ? "#fde68a" : k === "open" ? "#94a3b8" : k === "opendc" ? "#f97316" : k === "fields" ? "transparent;border:1.5px dashed #7dd3fc" : "var(--accent)"}"></span>`,
+        () => { toggle(F.layers, k); if (k === "pipelines") drawPipes(); if (k === "wells") toggleWells(); if (k === "open" || k === "opendc") toggleOpen(); if (k === "fields") render(); }, n);
       fl.append(b);
     });
     Object.entries(TYPES).forEach(([k, [label]]) => {
@@ -211,8 +211,34 @@
   }
 
   // ---------- render ----------
+  // ---------- field bubbles: offshore assets of the same field wrapped in a labelled circle ----------
+  function drawFields(vis) {
+    fieldLayer.clearLayers();
+    if (!F.layers.has("fields") || map.getZoom() < 5) return;
+    const groups = {};
+    vis.forEach((r) => {
+      if (r.lat == null || !r.field || TYPES[r.type]?.[1] === "onshore" || /basin/i.test(r.field)) return;
+      (groups[r.field] = groups[r.field] || []).push(r);
+    });
+    Object.entries(groups).forEach(([field, rs]) => {
+      const lat = rs.reduce((a, r) => a + r.lat, 0) / rs.length, lon = rs.reduce((a, r) => a + r.lon, 0) / rs.length, c = L.latLng(lat, lon);
+      const far = Math.max(...rs.map((r) => c.distanceTo([r.lat, r.lon])));
+      const col = PROJ[rs[0].project]?.color || "#7dd3fc";
+      L.circle(c, { radius: Math.max(4000, far * 1.25 + 2500), color: col, weight: 1.4, dashArray: "5 5", opacity: 0.8, fillColor: col, fillOpacity: 0.07, interactive: false, field })
+        .addTo(fieldLayer);
+    });
+    // labels on the top edge of each bubble, once zoomed in far enough that they don't pile up
+    if (map.getZoom() >= 8) fieldLayer.eachLayer((l) => {
+      const rs = groups[l.options.field] || [];
+      L.tooltip({ permanent: true, direction: "top", className: "field-label", offset: [0, -2] })
+        .setLatLng([l.getBounds().getNorth(), l.getLatLng().lng]).setContent(`${esc(l.options.field)} field${rs.length > 1 ? ` · ${rs.length} assets` : ""}`).addTo(fieldLayer);
+    });
+  }
+  map.on("zoomend", () => drawFields(FAC.filter(visible)));
+
   function render() {
     const vis = FAC.filter(visible);
+    drawFields(vis);
     cluster.clearLayers();
     cluster.addLayers(vis.filter((r) => r.lat != null).map((r) => {
       if (!markers[r.id]) {
@@ -227,7 +253,7 @@
     const km = PIPES.features.filter(pipeVisible).reduce((s, p) => s + (+p.properties.length_km || 0), 0);
     $("#stats").innerHTML = `<div class="stat"><b>${vis.length}</b><span>facilities</span></div>
       <div class="stat"><b>${Math.round(km).toLocaleString()}</b><span>km pipeline</span></div>
-      ${OPEN && F.layers.has("open") ? `<div class="stat"><b>${OPEN.platforms.length.toLocaleString()}</b><span>open-data platforms</span></div>` : `<div class="stat"><b>${FAC.filter((r) => r.tankers.length).length}</b><span>tankers alongside</span></div>`}`;
+      ${OPEN && (F.layers.has("open") || F.layers.has("opendc")) ? `<div class="stat"><b>${(OPEN.shown || 0).toLocaleString()}</b><span>open-data ${F.layers.has("open") ? "platforms" : "decommissioned"}</span></div>` : `<div class="stat"><b>${FAC.filter((r) => r.tankers.length).length}</b><span>tankers alongside</span></div>`}`;
     $("#count-badge").textContent = vis.length;
     $("#list-count").textContent = `(${vis.length})`;
     $("#list").innerHTML = vis.sort((a, b) => a.name.localeCompare(b.name)).map((r) => {
@@ -262,21 +288,27 @@
     if (map.getZoom() < 6) map.flyTo([-26.3, 149.6], 7);
   }
   const OSM_URL = (ref) => `https://www.openstreetmap.org/${{ n: "node", w: "way", r: "relation" }[ref[0]]}/${ref.slice(1)}`;
+  // open-data layer: one file, two switches — operating platforms, and decommissioning / removed ones
+  const OPEN_CLS = { o: ["Operating / in place", "#7dd3fc"], d: ["Decommissioning / out of use", "#f97316"], x: ["Decommissioned / removed", "#94a3b8"] };
   async function toggleOpen() {
     openLayer.clearLayers();
-    if (!F.layers.has("open")) { map.removeLayer(openLayer); return; }
+    const wantO = F.layers.has("open"), wantD = F.layers.has("opendc");
+    if (!wantO && !wantD) { map.removeLayer(openLayer); render(); return; }
     if (!OPEN) OPEN = EMBED ? EMBED.open : await getJSON("data/platforms_open.json");
     if (!OPEN || !OPEN.platforms) { alertBox("The worldwide open-data platform layer hasn't been built yet — it is created by the repo's “Worldwide platforms (open data)” GitHub Action."); return; }
-    const r = L.canvas({ padding: 0.5 }), cols = ["#7dd3fc", "#86efac", "#cbd5e1"];
-    OPEN.platforms.forEach(([lat, lon, name, op, status, si, ref]) => {
-      const s = OPEN.sources[si], href = /^[nwr]\d+$/.test(ref) ? OSM_URL(ref) : ref;
-      L.circleMarker([lat, lon], { renderer: r, radius: 2.4, weight: 0.6, color: "#0b1220", fillColor: cols[si] || "#6b665c", fillOpacity: 0.8 })
-        .bindPopup(`<b>${esc(name || "Unnamed platform")}</b>${op ? "<br>" + esc(op) : ""}${status ? "<br><i>" + esc(status) + "</i>" : ""}
+    const r = L.canvas({ padding: 0.5 });
+    OPEN.shown = 0;
+    OPEN.platforms.forEach(([lat, lon, name, op, status, si, ref, cls = "o"]) => {
+      if (cls === "o" ? !wantO : !wantD) return;
+      const s = OPEN.sources[si] || {}, href = /^[nwr]\d+$/.test(ref) ? OSM_URL(ref) : ref, c = OPEN_CLS[cls] || OPEN_CLS.o;
+      OPEN.shown++;
+      L.circleMarker([lat, lon], { renderer: r, radius: cls === "o" ? 2.4 : 2.8, weight: 0.6, color: "#0b1220", fillColor: c[1], fillOpacity: 0.85 })
+        .bindPopup(`<b>${esc(name || "Unnamed platform")}</b>${op ? "<br>" + esc(op) : ""}<br><span style="color:${c[1]}">● ${esc(c[0])}</span>${status ? "<br><i>" + esc(status) + "</i>" : ""}
           <br><a href="${esc(href)}" target="_blank" rel="noopener">Source: ${esc(s.name)}</a><br><span style="font:11px monospace">${esc(s.license)}</span>
           <br><span style="font:11px monospace">Not yet catalogued — add it to its country folder on GitHub</span>`).addTo(openLayer);
     });
     map.addLayer(openLayer);
-    map.attributionControl.addAttribution("Open platforms: © OpenStreetMap contributors (ODbL), Sodir (NLOD), BOEM");
+    map.attributionControl.addAttribution("Open platforms: © OpenStreetMap contributors (ODbL), Sodir (NLOD), BOEM, EMODnet");
     render();
   }
   function alertBox(msg) { $("#detail").innerHTML = `<div class="dbody"><button class="close" aria-label="Close">×</button><p class="note warn">${esc(msg)}</p></div>`; $("#detail").classList.add("open"); $("#detail .close").onclick = closeDetail; }
