@@ -1,0 +1,35 @@
+name: Oil & gas assets worldwide (Wikidata)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "51 4 * * 2"   # weekly
+  push:
+    paths: ["scripts/fetch_wikidata.py"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wikidata-commit
+  cancel-in-progress: false
+
+jobs:
+  wikidata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python scripts/fetch_wikidata.py
+      - name: Commit if changed
+        run: |
+          git config user.name "rigmap-bot"
+          git config user.email "rigmap-bot@users.noreply.github.com"
+          git add data/wikidata_assets.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Wikidata assets update $(date -u +%Y-%m-%d)"
+          git pull --rebase && git push
