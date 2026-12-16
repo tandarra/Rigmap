@@ -29,11 +29,15 @@
   // ---------- data ----------
   let D = null, P = [], OWN = [];
   const F = { status: new Set(["o", "c", "p"]), fuels: new Set(ORDER), mw: 0, country: "", owners: null, ownerQ: "", q: "" };
-  fetch("data/power_plants.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
+  let CO = [];
+  const getJ = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  Promise.all([fetch("data/power_plants.json", { cache: "no-cache" }).then((r) => r.json()), getJ("data/energy_companies.json"), getJ("data/companies.json")]).then(([d, ec, oc]) => {
+    CO = [ec, oc].flatMap((c) => Object.entries(c).filter(([k]) => !k.startsWith("_")).map(([, v]) => v))
+      .flatMap((c) => (c.aliases || []).map((a) => ({ a: a.toLowerCase(), c }))).sort((x, y) => y.a.length - x.a.length);
     D = d;
-    P = d.rows.map(([lat, lon, name, fi, mw, oi, year, ci, gen, gy, ui, id, other, status = "o", src = 0, wiki = ""], i) => {
+    P = d.rows.map(([lat, lon, name, fi, mw, oi, year, ci, gen, gy, ui, id, other, status = "o", src = 0, wiki = "", img = ""], i) => {
       const fuel = d.fuels[fi], owner = d.owners[oi] || "", [iso3, country] = d.countries[ci] || ["", ""];
-      return { i, lat, lon, name, fuel, mw, owner, year, iso3, country, gen, gy, url: d.urls[ui] || "", id, other, status, src, wiki,
+      return { i, lat, lon, name, fuel, mw, owner, year, iso3, country, gen, gy, url: d.urls[ui] || "", id, other, status, src, wiki, img,
         search: `${name} ${owner} ${country} ${fuel}`.toLowerCase() };
     });
     buildFilters(); render(); openFromHash();
@@ -84,7 +88,19 @@
   }
   let SHOW_ALL = false;
   const hue = (t) => { let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) % 360; return `hsl(${h} 45% 38%)`; };
-  const badge = (name, cls = "") => `<span class="logo-fallback ${cls}" style="background:${hue(name)}">${esc(name.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase())}</span>`;
+  const companyFor = (owner) => {
+    if (!owner) return null;
+    const o = owner.toLowerCase();
+    const hit = CO.find(({ a }) => o.startsWith(a) || (a.length >= 6 && new RegExp(`\\b${a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(o)));
+    return hit ? hit.c : null;
+  };
+  const logoCache = {};
+  const badge = (name, cls = "") => {
+    if (!(name in logoCache)) logoCache[name] = companyFor(name);
+    const c = logoCache[name], fb = initials(name, cls);
+    return c && c.domain ? `<img class="${cls}" src="https://www.google.com/s2/favicons?domain=${esc(c.domain)}&sz=128" alt="${esc(c.name)} logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='${fb.replace(/"/g, "&quot;")}'">` : fb;
+  };
+  const initials = (name, cls = "") => `<span class="logo-fallback ${cls}" style="background:${hue(name)}">${esc(name.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase())}</span>`;
   function drawOwners() {
     const mw = {}, n = {};
     P.filter((p) => p.owner && F.status.has(p.status) && F.fuels.has(p.fuel) && (!F.country || p.country === F.country)).forEach((p) => { mw[p.owner] = (mw[p.owner] || 0) + p.mw; n[p.owner] = (n[p.owner] || 0) + 1; });
@@ -167,12 +183,17 @@
     if (m) return `https://www.eia.gov/electricity/data/browser/#/plant/${m[1]}`;
     return (D.sources || [])[p.src]?.url || "";
   }
+  const photoHTML = (src, page, credit) => `<img class="bg" src="${esc(src)}" alt="" aria-hidden="true" referrerpolicy="no-referrer" onerror="this.remove()">
+    <img class="photo" src="${esc(src)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.querySelectorAll('img').forEach(i=>i.remove())">
+    ${page ? `<span class="credit"><a href="${esc(page)}" target="_blank" rel="noopener">Photo: ${esc(credit)}</a></span>` : ""}`;
   function openPlant(i, fly) {
     const p = P[i]; if (!p) return;
     history.replaceState(null, "", "#plant=" + encodeURIComponent(p.id));
     const q = encodeURIComponent(p.name), col = FUEL[p.fuel] || FUEL.Other;
     const d = $("#detail");
-    d.innerHTML = `<div class="hero" style="height:150px"><span class="ph" style="width:auto;height:auto;opacity:1;font:700 40px var(--display);color:${col}">${esc(p.mw ? fmtMW(p.mw) : p.fuel)}</span>
+    const commons = p.img ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(p.img)}?width=900` : "";
+    d.innerHTML = `<div class="hero" id="e-hero">${commons ? photoHTML(commons, `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(p.img)}`, "Wikimedia Commons") :
+        `<span class="ph" style="width:auto;height:auto;opacity:1;font:700 40px var(--display);color:${col}">${esc(p.mw ? fmtMW(p.mw) : p.fuel)}</span>`}
         <button class="close" aria-label="Close">×</button></div>
       <div class="dbody">
         <div class="dop">${p.owner ? badge(p.owner) : ""}<span>${esc(p.owner || "Owner not recorded")}</span></div>
@@ -202,6 +223,16 @@
     d.querySelector(".close").onclick = closeDetail;
     d.querySelector("[data-copy]").onclick = (e) => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(location.href); e.currentTarget.querySelector("small").textContent = "copied"; };
     window.RigWeather && RigWeather.render($("#wx"), p.lat, p.lon, false);
+    if (!commons && p.wiki) {      // the plant's own Wikipedia article usually has a photo
+      fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(p.wiki)}`).then((r) => (r.ok ? r.json() : null)).then((w) => {
+        const src = w && (w.originalimage?.source || w.thumbnail?.source);
+        const h = $("#e-hero");
+        if (src && h && P[i] === p && !/map|locator|logo|\.svg/i.test(src)) {
+          h.querySelector(".ph")?.remove();
+          h.insertAdjacentHTML("afterbegin", photoHTML(w.thumbnail?.source || src, w.content_urls?.desktop?.page || "", "Wikipedia"));
+        }
+      }).catch(() => {});
+    }
     if (fly) map.flyTo([p.lat, p.lon], Math.max(map.getZoom(), 9), { duration: 0.8 });
   }
   function closeDetail() { $("#detail").classList.remove("open"); history.replaceState(null, "", location.pathname); }

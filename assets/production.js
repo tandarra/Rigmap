@@ -71,7 +71,7 @@
     };
     base.Dark.addTo(map);
     const layersCtl = L.control.layers(base, { "Sea marks": L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "OpenSeaMap" }) }, { position: "topright" }).addTo(map);
-    if (window.RigFields) RigFields.attach(map, layersCtl, { esc });
+    if (window.RigFields) RigFields.attach(map, layersCtl, { esc, basesOn: true });
   }
   const cluster = L.markerClusterGroup({ maxClusterRadius: 30, showCoverageOnHover: false, disableClusteringAtZoom: 8 });
   const fieldLayer = L.layerGroup(), pipeLayer = L.layerGroup(), wellLayer = L.layerGroup(), openLayer = L.layerGroup();

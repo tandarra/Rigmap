@@ -12,7 +12,8 @@ Points from later sources that sit within ~2 km of an earlier plant of the same 
 they only add what's missing (Wikipedia link, newer status). Everything else is added as a new plant.
 
 Compact format (keeps the file small enough for phones): repeated strings are stored once in lookup tables.
-Row: [lat, lon, name, fuel_i, mw, owner_i, year, country_i, gen_gwh, gen_year, url_i, id, other_fuels, status, src, wiki]
+Row: [lat, lon, name, fuel_i, mw, owner_i, year, country_i, gen_gwh, gen_year, url_i, id, other_fuels, status, src, wiki, image]
+  image = Wikimedia Commons file name (from Wikidata P18), shown with credit on the energy map.
   wiki = English Wikipedia article title; source links for Wikidata / OSM / EIA records are built from the id in the browser.
   status = o operating | c under construction | p planned / consented | r retired
 """
@@ -82,19 +83,21 @@ def find_near(lat, lon, fuel, name="", km=2.0, name_km=20.0):
                     if d < bd:
                         best, bd = r, d
     return best
-def add(lat, lon, name, fuel, mw, owner, year, iso3, country, gen, gy, url, pid, other, status, src, wiki=""):
+def add(lat, lon, name, fuel, mw, owner, year, iso3, country, gen, gy, url, pid, other, status, src, wiki="", img=""):
     try:
         mw = round(float(mw or 0), 1)
     except ValueError:
         mw = 0
     r = [round(lat, 3), round(lon, 3), name, ix("fuels", fuel if fuel in FUELS else "Other"), mw, ix("owners", owner or ""),
-         str(year or ""), ix("countries", (iso3 or "", country or "")), gen, gy, ix("urls", url or ""), pid, other, status, src, wiki]
+         str(year or ""), ix("countries", (iso3 or "", country or "")), gen, gy, ix("urls", url or ""), pid, other, status, src, wiki, img]
     rows.append(r)
     grid.setdefault(cell(lat, lon), []).append(r)
     return r
-def merge_or_add(lat, lon, name, fuel, mw, owner, year, iso3, country, url, pid, status, src, wiki=""):
+def merge_or_add(lat, lon, name, fuel, mw, owner, year, iso3, country, url, pid, status, src, wiki="", img=""):
     hit = find_near(lat, lon, fuel, name)
     if hit:
+        if img and not hit[16]:
+            hit[16] = img
         if wiki and not hit[15]:
             hit[15] = wiki.replace("https://en.wikipedia.org/wiki/", "")
         if status in ("r", "c") and hit[13] == "o" and src in (3, 4, 5):     # official registers may update status
@@ -107,7 +110,7 @@ def merge_or_add(lat, lon, name, fuel, mw, owner, year, iso3, country, url, pid,
         if hit[5] == 0 and owner:
             hit[5] = ix("owners", owner)
         return False
-    add(lat, lon, name, fuel, mw, owner, year, iso3, country, "", "", url, pid, "", status, src, wiki)
+    add(lat, lon, name, fuel, mw, owner, year, iso3, country, "", "", url, pid, "", status, src, wiki, img)
     return True
 
 
@@ -123,7 +126,7 @@ def reuse_previous(src):
     for r in PREV.get("rows", []):
         if len(r) > 14 and r[14] == src:
             fuel = PREV["fuels"][r[3]]; owner = PREV["owners"][r[5]]; iso, cname = PREV["countries"][r[7]]
-            if merge_or_add(r[0], r[1], r[2], fuel, r[4], owner, r[6], iso, cname, "", r[11], r[13], src, r[15]):
+            if merge_or_add(r[0], r[1], r[2], fuel, r[4], owner, r[6], iso, cname, "", r[11], r[13], src, r[15], r[16] if len(r) > 16 else ""):
                 n += 1
     print(f"source {src}: unreachable — reused {n} plants from the previous file")
 
@@ -171,10 +174,11 @@ def sparql(q):
     return []
 try:
     q = """
-SELECT ?item ?itemLabel ?coord ?cap ?unitLabel ?ownLabel ?opLabel ?start ?end ?stateLabel ?typeLabel ?countryLabel ?article WHERE {
+SELECT ?item ?itemLabel ?coord ?cap ?unitLabel ?img ?ownLabel ?opLabel ?start ?end ?stateLabel ?typeLabel ?countryLabel ?article WHERE {
   ?item wdt:P31/wdt:P279* wd:Q159719; wdt:P625 ?coord; p:P625/psv:P625/wikibase:geoLongitude ?lon.
   FILTER(?lon >= LON0 && ?lon < LON1)
   OPTIONAL { ?item p:P2109/psv:P2109 [wikibase:quantityAmount ?cap; wikibase:quantityUnit ?unit]. ?unit rdfs:label ?unitLabel. FILTER(LANG(?unitLabel) = "en") }
+  OPTIONAL { ?item wdt:P18 ?img. }
   OPTIONAL { ?item wdt:P127 ?own. }
   OPTIONAL { ?item wdt:P137 ?op. }
   OPTIONAL { ?item wdt:P571|wdt:P729 ?start. }
@@ -200,7 +204,7 @@ SELECT ?item ?itemLabel ?coord ?cap ?unitLabel ?ownLabel ?opLabel ?start ?end ?s
     for b in res:
         qid = b["item"]["value"].rsplit("/", 1)[-1]
         rec = seen.setdefault(qid, {"types": set()})
-        for k in ("itemLabel", "coord", "cap", "unitLabel", "ownLabel", "opLabel", "start", "end", "stateLabel", "countryLabel", "article"):
+        for k in ("itemLabel", "coord", "cap", "unitLabel", "img", "ownLabel", "opLabel", "start", "end", "stateLabel", "countryLabel", "article"):
             if k in b and k not in rec:
                 rec[k] = b[k]["value"]
         if "typeLabel" in b:
@@ -225,7 +229,8 @@ SELECT ?item ?itemLabel ?coord ?cap ?unitLabel ?ownLabel ?opLabel ?start ?end ?s
             mw = 0
         country = rec.get("countryLabel", "")
         if merge_or_add(lat, lon, name, fuel, mw, rec.get("ownLabel") or rec.get("opLabel", ""), (rec.get("start") or "")[:4], COUNTRY.get(country, ""),
-                        country, "", qid, status, 1, rec.get("article", "").replace("https://en.wikipedia.org/wiki/", "")):
+                        country, "", qid, status, 1, rec.get("article", "").replace("https://en.wikipedia.org/wiki/", ""),
+                        requests.utils.unquote(rec.get("img", "").rsplit("/", 1)[-1])):
             added += 1
         else:
             merged += 1
@@ -444,7 +449,7 @@ out = {"updated": time.strftime("%Y-%m-%d"), "sources": SOURCES,
        "source": {"name": "WRI Global Power Plant Database, Wikidata, OpenStreetMap, US EIA-860M and UK REPD" + (", Global Energy Monitor" if has_gem else ""),
                   "license": "CC BY 4.0 · CC0 · ODbL · public domain · OGL", "url": "https://github.com/tandarra/rigmap",
                   "note": "Each plant shows which source it came from. WRI data runs to 2021; the other sources add newer, under-construction and planned plants."},
-       "columns": ["lat", "lon", "name", "fuel_i", "mw", "owner_i", "year", "country_i", "gen_gwh", "gen_year", "url_i", "id", "other_fuels", "status", "src", "wiki"],
+       "columns": ["lat", "lon", "name", "fuel_i", "mw", "owner_i", "year", "country_i", "gen_gwh", "gen_year", "url_i", "id", "other_fuels", "status", "src", "wiki", "image"],
        "fuels": list(T["fuels"]), "owners": list(T["owners"]), "countries": [list(c) for c in T["countries"]], "urls": list(T["urls"]), "rows": rows}
 (ROOT / "data/power_plants.json").write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False))
 from collections import Counter

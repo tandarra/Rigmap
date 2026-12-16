@@ -101,12 +101,38 @@
     wl.on("remove", () => { wlDots.clearLayers(); map.removeLayer(wlDots); });
     map.on("moveend", drawWells);
 
+    // ---- offshore supply bases & helicopter bases ----
+    const bases = L.layerGroup(), baseLabels = L.layerGroup();
+    let BASES = null;
+    const icon = (k) => L.divIcon({ className: "", iconSize: [22, 22], iconAnchor: [11, 11],
+      html: k === "heli" ? `<div class="base-ico heli" title="Helicopter base">H</div>` : `<div class="base-ico supply" title="Supply base">⚓</div>` });
+    const drawBaseLabels = () => {
+      baseLabels.clearLayers();
+      if (!map.hasLayer(bases) || !BASES || map.getZoom() < 6) return;
+      BASES.rows.forEach(([lat, lon, name]) => L.tooltip({ permanent: true, direction: "right", className: "wd-label base-label", offset: [12, 0], interactive: false })
+        .setLatLng([lat, lon]).setContent(esc(name)).addTo(baseLabels));
+    };
+    bases.on("add", async () => {
+      if (!BASES) BASES = (await get(base + "data/bases.json")) || { rows: [] };
+      if (!bases.getLayers().length) BASES.rows.forEach(([lat, lon, name, kind, region, code, pos, note, link]) =>
+        L.marker([lat, lon], { icon: icon(kind), zIndexOffset: -200 })
+          .bindPopup(`<b>${esc(name)}</b><br><span style="color:${kind === "heli" ? "#38bdf8" : "#f59e0b"}">${kind === "heli" ? "Helicopter base" : "Offshore supply base"}</span>${code ? " · " + esc(code) : ""}
+            <br>${esc(region)}${note ? "<br>" + esc(note) : ""}${pos === "approx" ? "<br><i>Approximate position (port area)</i>" : ""}
+            <br><a href="${esc(link)}" target="_blank" rel="noopener">${kind === "heli" ? "Airport details" : "Map"}</a>`)
+          .addTo(bases));
+      baseLabels.addTo(map); drawBaseLabels();
+    });
+    bases.on("remove", () => { baseLabels.clearLayers(); map.removeLayer(baseLabels); });
+    map.on("zoomend", drawBaseLabels);
+
     if (opts.wikidata !== false) ctl.addOverlay(wdGroup, "Oil & gas fields (Wikidata)");
+    if (opts.bases !== false) ctl.addOverlay(bases, "Supply bases & heliports");
+    if (opts.basesOn) bases.addTo(map);
     if (opts.wells) ctl.addOverlay(wl, "Oil & gas wells (open data)");
     if (opts.outlines) ctl.addOverlay(ol, "Field outlines (official data)");
     if (opts.wikidataOn) wdGroup.addTo(map);
     if (opts.outlinesOn) ol.addTo(map);
-    return { wikidata: wdGroup, outlines: ol, wells: wl, wellsIndex: () => (WIDX ? Promise.resolve(WIDX) : get(base + "data/wells/index.json").then((x) => (WIDX = x))) };
+    return { wikidata: wdGroup, outlines: ol, wells: wl, bases, wellsIndex: () => (WIDX ? Promise.resolve(WIDX) : get(base + "data/wells/index.json").then((x) => (WIDX = x))) };
   }
   window.RigFields = { attach };
 })();

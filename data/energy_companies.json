@@ -1,0 +1,699 @@
+{
+ "_note": "Energy-map companies: owners are matched when their name starts with one of the aliases. Logos come from each company's website icon.",
+ "meridian": {
+  "name": "Meridian Energy",
+  "domain": "meridianenergy.co.nz",
+  "aliases": [
+   "Meridian"
+  ]
+ },
+ "contact": {
+  "name": "Contact Energy",
+  "domain": "contact.co.nz",
+  "aliases": [
+   "Contact Energy"
+  ]
+ },
+ "genesis": {
+  "name": "Genesis Energy",
+  "domain": "genesisenergy.co.nz",
+  "aliases": [
+   "Genesis"
+  ]
+ },
+ "mercury": {
+  "name": "Mercury",
+  "domain": "mercury.co.nz",
+  "aliases": [
+   "Mercury"
+  ]
+ },
+ "trustpower": {
+  "name": "Trustpower",
+  "domain": "trustpower.co.nz",
+  "aliases": [
+   "Trustpower"
+  ]
+ },
+ "manawa": {
+  "name": "Manawa Energy",
+  "domain": "manawaenergy.co.nz",
+  "aliases": [
+   "Manawa"
+  ]
+ },
+ "agl": {
+  "name": "AGL",
+  "domain": "agl.com.au",
+  "aliases": [
+   "AGL"
+  ]
+ },
+ "origin-e": {
+  "name": "Origin Energy",
+  "domain": "originenergy.com.au",
+  "aliases": [
+   "Origin Energy"
+  ]
+ },
+ "energyaustralia": {
+  "name": "EnergyAustralia",
+  "domain": "energyaustralia.com.au",
+  "aliases": [
+   "EnergyAustralia",
+   "Energy Australia"
+  ]
+ },
+ "stanwell": {
+  "name": "Stanwell",
+  "domain": "stanwell.com",
+  "aliases": [
+   "Stanwell"
+  ]
+ },
+ "cs-energy": {
+  "name": "CS Energy",
+  "domain": "csenergy.com.au",
+  "aliases": [
+   "CS Energy"
+  ]
+ },
+ "synergy": {
+  "name": "Synergy",
+  "domain": "synergy.net.au",
+  "aliases": [
+   "Synergy"
+  ]
+ },
+ "snowy": {
+  "name": "Snowy Hydro",
+  "domain": "snowyhydro.com.au",
+  "aliases": [
+   "Snowy Hydro"
+  ]
+ },
+ "hydro-tas": {
+  "name": "Hydro Tasmania",
+  "domain": "hydro.com.au",
+  "aliases": [
+   "Hydro Tasmania"
+  ]
+ },
+ "edf": {
+  "name": "EDF",
+  "domain": "edf.fr",
+  "aliases": [
+   "EDF",
+   "Electricité de France",
+   "Électricité de France"
+  ]
+ },
+ "engie-e": {
+  "name": "Engie",
+  "domain": "engie.com",
+  "aliases": [
+   "Engie",
+   "ENGIE"
+  ]
+ },
+ "rwe": {
+  "name": "RWE",
+  "domain": "rwe.com",
+  "aliases": [
+   "RWE"
+  ]
+ },
+ "eon": {
+  "name": "E.ON",
+  "domain": "eon.com",
+  "aliases": [
+   "E.ON",
+   "EON"
+  ]
+ },
+ "uniper-e": {
+  "name": "Uniper",
+  "domain": "uniper.energy",
+  "aliases": [
+   "Uniper"
+  ]
+ },
+ "vattenfall": {
+  "name": "Vattenfall",
+  "domain": "vattenfall.com",
+  "aliases": [
+   "Vattenfall"
+  ]
+ },
+ "orsted": {
+  "name": "Ørsted",
+  "domain": "orsted.com",
+  "aliases": [
+   "Ørsted",
+   "Orsted",
+   "DONG"
+  ]
+ },
+ "equinor-e": {
+  "name": "Equinor",
+  "domain": "equinor.com",
+  "aliases": [
+   "Equinor"
+  ]
+ },
+ "statkraft": {
+  "name": "Statkraft",
+  "domain": "statkraft.com",
+  "aliases": [
+   "Statkraft"
+  ]
+ },
+ "fortum": {
+  "name": "Fortum",
+  "domain": "fortum.com",
+  "aliases": [
+   "Fortum"
+  ]
+ },
+ "iberdrola": {
+  "name": "Iberdrola",
+  "domain": "iberdrola.com",
+  "aliases": [
+   "Iberdrola",
+   "ScottishPower",
+   "Scottish Power",
+   "Avangrid"
+  ]
+ },
+ "enel": {
+  "name": "Enel",
+  "domain": "enel.com",
+  "aliases": [
+   "Enel",
+   "Endesa"
+  ]
+ },
+ "naturgy": {
+  "name": "Naturgy",
+  "domain": "naturgy.com",
+  "aliases": [
+   "Naturgy",
+   "Gas Natural Fenosa"
+  ]
+ },
+ "sse": {
+  "name": "SSE",
+  "domain": "sse.com",
+  "aliases": [
+   "SSE"
+  ]
+ },
+ "drax": {
+  "name": "Drax",
+  "domain": "drax.com",
+  "aliases": [
+   "Drax"
+  ]
+ },
+ "centrica": {
+  "name": "Centrica",
+  "domain": "centrica.com",
+  "aliases": [
+   "Centrica",
+   "British Gas"
+  ]
+ },
+ "edp": {
+  "name": "EDP",
+  "domain": "edp.com",
+  "aliases": [
+   "EDP"
+  ]
+ },
+ "cez": {
+  "name": "ČEZ",
+  "domain": "cez.cz",
+  "aliases": [
+   "CEZ",
+   "ČEZ"
+  ]
+ },
+ "pge-pl": {
+  "name": "PGE Polska",
+  "domain": "gkpge.pl",
+  "aliases": [
+   "PGE Polska",
+   "PGE Górnictwo",
+   "PGE GiEK"
+  ]
+ },
+ "enbw": {
+  "name": "EnBW",
+  "domain": "enbw.com",
+  "aliases": [
+   "EnBW"
+  ]
+ },
+ "leag": {
+  "name": "LEAG",
+  "domain": "leag.de",
+  "aliases": [
+   "LEAG",
+   "Lausitz Energie"
+  ]
+ },
+ "nextera": {
+  "name": "NextEra Energy",
+  "domain": "nexteraenergy.com",
+  "aliases": [
+   "NextEra",
+   "Florida Power & Light",
+   "FPL"
+  ]
+ },
+ "duke": {
+  "name": "Duke Energy",
+  "domain": "duke-energy.com",
+  "aliases": [
+   "Duke Energy"
+  ]
+ },
+ "southern": {
+  "name": "Southern Company",
+  "domain": "southerncompany.com",
+  "aliases": [
+   "Southern Company",
+   "Georgia Power",
+   "Alabama Power",
+   "Mississippi Power"
+  ]
+ },
+ "dominion": {
+  "name": "Dominion Energy",
+  "domain": "dominionenergy.com",
+  "aliases": [
+   "Dominion",
+   "Virginia Electric"
+  ]
+ },
+ "aep": {
+  "name": "AEP",
+  "domain": "aep.com",
+  "aliases": [
+   "AEP",
+   "Appalachian Power",
+   "Indiana Michigan Power",
+   "Southwestern Electric Power",
+   "Public Service Co of Oklahoma"
+  ]
+ },
+ "xcel": {
+  "name": "Xcel Energy",
+  "domain": "xcelenergy.com",
+  "aliases": [
+   "Xcel",
+   "Northern States Power",
+   "Public Service Co of Colorado",
+   "Southwestern Public Service"
+  ]
+ },
+ "tva": {
+  "name": "Tennessee Valley Authority",
+  "domain": "tva.com",
+  "aliases": [
+   "Tennessee Valley Authority",
+   "TVA"
+  ]
+ },
+ "vistra": {
+  "name": "Vistra",
+  "domain": "vistracorp.com",
+  "aliases": [
+   "Vistra",
+   "Luminant",
+   "Dynegy"
+  ]
+ },
+ "nrg": {
+  "name": "NRG Energy",
+  "domain": "nrg.com",
+  "aliases": [
+   "NRG"
+  ]
+ },
+ "constellation-e": {
+  "name": "Constellation Energy",
+  "domain": "constellationenergy.com",
+  "aliases": [
+   "Constellation",
+   "Exelon"
+  ]
+ },
+ "pacificorp": {
+  "name": "PacifiCorp",
+  "domain": "pacificorp.com",
+  "aliases": [
+   "PacifiCorp"
+  ]
+ },
+ "entergy": {
+  "name": "Entergy",
+  "domain": "entergy.com",
+  "aliases": [
+   "Entergy"
+  ]
+ },
+ "pge-us": {
+  "name": "PG&E",
+  "domain": "pge.com",
+  "aliases": [
+   "Pacific Gas",
+   "PG&E"
+  ]
+ },
+ "sce": {
+  "name": "Southern California Edison",
+  "domain": "sce.com",
+  "aliases": [
+   "Southern California Edison"
+  ]
+ },
+ "berkshire": {
+  "name": "Berkshire Hathaway Energy",
+  "domain": "brkenergy.com",
+  "aliases": [
+   "Berkshire Hathaway Energy",
+   "MidAmerican"
+  ]
+ },
+ "calpine": {
+  "name": "Calpine",
+  "domain": "calpine.com",
+  "aliases": [
+   "Calpine"
+  ]
+ },
+ "invenergy": {
+  "name": "Invenergy",
+  "domain": "invenergy.com",
+  "aliases": [
+   "Invenergy"
+  ]
+ },
+ "hydro-quebec": {
+  "name": "Hydro-Québec",
+  "domain": "hydroquebec.com",
+  "aliases": [
+   "Hydro-Québec",
+   "Hydro-Quebec",
+   "Hydro Quebec"
+  ]
+ },
+ "ontario-power": {
+  "name": "Ontario Power Generation",
+  "domain": "opg.com",
+  "aliases": [
+   "Ontario Power Generation",
+   "OPG"
+  ]
+ },
+ "bc-hydro": {
+  "name": "BC Hydro",
+  "domain": "bchydro.com",
+  "aliases": [
+   "BC Hydro"
+  ]
+ },
+ "cfe": {
+  "name": "CFE",
+  "domain": "cfe.mx",
+  "aliases": [
+   "CFE",
+   "Comisión Federal de Electricidad",
+   "Comision Federal de Electricidad"
+  ]
+ },
+ "eletrobras": {
+  "name": "Eletrobras",
+  "domain": "eletrobras.com",
+  "aliases": [
+   "Eletrobras",
+   "Furnas",
+   "Chesf",
+   "Eletronorte"
+  ]
+ },
+ "eskom": {
+  "name": "Eskom",
+  "domain": "eskom.co.za",
+  "aliases": [
+   "Eskom"
+  ]
+ },
+ "ntpc": {
+  "name": "NTPC",
+  "domain": "ntpc.co.in",
+  "aliases": [
+   "NTPC"
+  ]
+ },
+ "adani": {
+  "name": "Adani Power",
+  "domain": "adanipower.com",
+  "aliases": [
+   "Adani"
+  ]
+ },
+ "tata-power": {
+  "name": "Tata Power",
+  "domain": "tatapower.com",
+  "aliases": [
+   "Tata Power"
+  ]
+ },
+ "nhpc": {
+  "name": "NHPC",
+  "domain": "nhpcindia.com",
+  "aliases": [
+   "NHPC"
+  ]
+ },
+ "huaneng": {
+  "name": "China Huaneng",
+  "domain": "chng.com.cn",
+  "aliases": [
+   "Huaneng"
+  ]
+ },
+ "datang": {
+  "name": "China Datang",
+  "domain": "china-cdt.com",
+  "aliases": [
+   "Datang"
+  ]
+ },
+ "huadian": {
+  "name": "China Huadian",
+  "domain": "chd.com.cn",
+  "aliases": [
+   "Huadian"
+  ]
+ },
+ "chn-energy": {
+  "name": "China Energy (Guodian/Shenhua)",
+  "domain": "ceic.com",
+  "aliases": [
+   "China Energy",
+   "Guodian",
+   "Shenhua"
+  ]
+ },
+ "spic": {
+  "name": "SPIC",
+  "domain": "spic.com.cn",
+  "aliases": [
+   "SPIC",
+   "State Power Investment",
+   "China Power Investment"
+  ]
+ },
+ "ctg": {
+  "name": "China Three Gorges",
+  "domain": "ctg.com.cn",
+  "aliases": [
+   "Three Gorges"
+  ]
+ },
+ "cgn": {
+  "name": "CGN",
+  "domain": "cgnpc.com.cn",
+  "aliases": [
+   "CGN",
+   "China General Nuclear"
+  ]
+ },
+ "cnnc": {
+  "name": "CNNC",
+  "domain": "cnnc.com.cn",
+  "aliases": [
+   "CNNC",
+   "China National Nuclear"
+  ]
+ },
+ "kepco": {
+  "name": "KEPCO",
+  "domain": "home.kepco.co.kr",
+  "aliases": [
+   "KEPCO",
+   "Korea Electric Power",
+   "Korea Hydro",
+   "KHNP",
+   "Korea South-East",
+   "Korea Western",
+   "Korea Southern",
+   "Korea East-West",
+   "Korea Midland"
+  ]
+ },
+ "tepco": {
+  "name": "TEPCO",
+  "domain": "tepco.co.jp",
+  "aliases": [
+   "TEPCO",
+   "Tokyo Electric"
+  ]
+ },
+ "jera": {
+  "name": "JERA",
+  "domain": "jera.co.jp",
+  "aliases": [
+   "JERA"
+  ]
+ },
+ "kansai": {
+  "name": "Kansai Electric",
+  "domain": "kepco.co.jp",
+  "aliases": [
+   "Kansai Electric"
+  ]
+ },
+ "chubu": {
+  "name": "Chubu Electric",
+  "domain": "chuden.co.jp",
+  "aliases": [
+   "Chubu Electric"
+  ]
+ },
+ "tnb": {
+  "name": "Tenaga Nasional",
+  "domain": "tnb.com.my",
+  "aliases": [
+   "Tenaga",
+   "TNB"
+  ]
+ },
+ "egat": {
+  "name": "EGAT",
+  "domain": "egat.co.th",
+  "aliases": [
+   "EGAT",
+   "Electricity Generating Authority of Thailand"
+  ]
+ },
+ "pln": {
+  "name": "PLN",
+  "domain": "web.pln.co.id",
+  "aliases": [
+   "PLN",
+   "Perusahaan Listrik"
+  ]
+ },
+ "evn": {
+  "name": "EVN",
+  "domain": "evn.com.vn",
+  "aliases": [
+   "EVN",
+   "Vietnam Electricity"
+  ]
+ },
+ "rosatom": {
+  "name": "Rosatom",
+  "domain": "rosatom.ru",
+  "aliases": [
+   "Rosatom",
+   "Rosenergoatom"
+  ]
+ },
+ "rushydro": {
+  "name": "RusHydro",
+  "domain": "rushydro.ru",
+  "aliases": [
+   "RusHydro"
+  ]
+ },
+ "inter-rao": {
+  "name": "Inter RAO",
+  "domain": "interrao.ru",
+  "aliases": [
+   "Inter RAO"
+  ]
+ },
+ "taqa-e": {
+  "name": "TAQA",
+  "domain": "taqa.com",
+  "aliases": [
+   "TAQA",
+   "Abu Dhabi National Energy"
+  ]
+ },
+ "dewa": {
+  "name": "DEWA",
+  "domain": "dewa.gov.ae",
+  "aliases": [
+   "DEWA",
+   "Dubai Electricity"
+  ]
+ },
+ "acwa": {
+  "name": "ACWA Power",
+  "domain": "acwapower.com",
+  "aliases": [
+   "ACWA"
+  ]
+ },
+ "sec": {
+  "name": "Saudi Electricity",
+  "domain": "se.com.sa",
+  "aliases": [
+   "Saudi Electricity"
+  ]
+ },
+ "masdar": {
+  "name": "Masdar",
+  "domain": "masdar.ae",
+  "aliases": [
+   "Masdar"
+  ]
+ },
+ "brookfield": {
+  "name": "Brookfield Renewable",
+  "domain": "bep.brookfield.com",
+  "aliases": [
+   "Brookfield"
+  ]
+ },
+ "aes": {
+  "name": "AES",
+  "domain": "aes.com",
+  "aliases": [
+   "AES"
+  ]
+ },
+ "verbund": {
+  "name": "Verbund",
+  "domain": "verbund.com",
+  "aliases": [
+   "Verbund"
+  ]
+ }
+}

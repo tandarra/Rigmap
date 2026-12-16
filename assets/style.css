@@ -174,3 +174,7 @@ details summary{cursor:pointer;color:var(--accent2);margin:6px 0}
 .leaflet-tooltip.field-name{font-size:11px;color:#f1f5f9;letter-spacing:.02em;text-transform:uppercase}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);max-width:min(560px,90vw);background:rgba(11,18,32,.95);border:1px solid var(--line);color:#e2e8f0;padding:10px 14px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:2000}
 #toast.show{opacity:1}
+.base-ico{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--display,inherit);border:2px solid #0b1220;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.base-ico.heli{background:#38bdf8;color:#04121f}
+.base-ico.supply{background:#f59e0b;color:#04121f;font-size:12px}
+.leaflet-tooltip.base-label{color:#fde68a}
