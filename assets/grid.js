@@ -8,7 +8,8 @@
     Biomass: "#84cc16", Waste: "#a16207", Storage: "#e879f9", Thermal: "#78716c", Other: "#94a3b8",
   };
   const SHORT = { "au-nem": "NEM", "au-wem": "WEM", gb: "GB", nz: "NZ", "us-ciso": "CAISO", "us-erco": "ERCOT", "us-nyis": "NYISO", "us-miso": "MISO",
-    "us-l48": "US48", "ca-on": "ON", "ca-ab": "AB", br: "BR", dk: "DK" };
+    "us-l48": "US48", "us-pjm": "PJM", "us-swpp": "SPP", "us-isne": "ISNE", "us-soco": "SOCO", "us-tva": "TVA", "us-bpat": "BPA", "us-fpl": "FPL",
+    "ca-on": "ON", "ca-qc": "QC", tw: "TW", "ca-ab": "AB", br: "BR", dk: "DK" };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt = (mw) => {
     if (mw == null || isNaN(mw)) return "—";

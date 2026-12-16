@@ -95,7 +95,6 @@ META = {
     "us-erco": ("Texas (ERCOT)", "United States", ["United States of America", "United States"], 31.0, -99.0),
     "us-nyis": ("New York (NYISO)", "United States", ["United States of America", "United States"], 42.9, -75.5),
     "us-miso": ("Midcontinent (MISO)", "United States", ["United States of America", "United States"], 41.5, -90.5),
-    "us-l48": ("United States — Lower 48", "United States", ["United States of America", "United States"], 39.5, -98.5),
     "ca-on": ("Ontario (IESO)", "Canada", ["Canada"], 46.0, -81.0),
     "ca-ab": ("Alberta (AESO)", "Canada", ["Canada"], 54.0, -114.5),
     "br": ("Brazil (SIN)", "Brazil", ["Brazil"], -14.0, -51.0),
@@ -740,31 +739,144 @@ def energinet():
                "source": SRC["eds"]}, ser)
 
 
-# ---------------------------------------------------------------- keyed: EIA (US Lower 48)
+# ---------------------------------------------------------------- Taipower (Taiwan)
+TW_FUEL = [(r"nuclear", "Nuclear"), (r"coal", "Coal"), (r"lng|gas", "Gas"), (r"co-?gen", "Other"), (r"oil|diesel", "Oil"),
+           (r"pumping load", "Storage"), (r"pumping gen", "Storage"), (r"storage", "Storage"), (r"hydro", "Hydro"), (r"wind", "Wind"),
+           (r"solar", "Solar"), (r"geothermal", "Geothermal"), (r"renewable|biomass|waste", "Biomass")]
+
+
+def taipower():
+    d = get("https://service.taipower.com.tw/data/opendata/apply/file/d006001/001.json").json()
+    keys = list(d.keys())
+    log("  Taipower keys:", keys[:5], json.dumps(d)[:300])
+    when = next((v for k, v in d.items() if isinstance(v, str) and re.match(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}", v)), None)
+    rows = d.get("aaData") or next((v for v in d.values() if isinstance(v, list)), [])
+    fuels, pumping = {}, 0.0
+    for r in rows:
+        if isinstance(r, dict):
+            r = list(r.values())
+        if len(r) < 5:
+            continue
+        typ = re.sub(r"<[^>]+>", "", str(r[0]))
+        unit = str(r[2])
+        if "小計" in unit or "subtotal" in unit.lower():
+            continue
+        v = num(re.sub(r"\(.*?\)", "", str(r[4])).strip())
+        if v is None:
+            continue
+        m = re.search(r"\(([^)]+)\)", typ)
+        eng = (m.group(1) if m else typ).lower()
+        f = next((f for pat, f in TW_FUEL if re.search(pat, eng)), "Other")
+        if "pumping load" in eng or "抽蓄負載" in typ:
+            v = -abs(v)
+            pumping += v
+        addf(fuels, f, v)
+    if not fuels:
+        raise ValueError("no unit rows")
+    gen = sum(v for v in fuels.values() if v > 0)
+    try:
+        ts = iso(datetime.strptime(when.strip(), "%Y-%m-%d %H:%M").replace(tzinfo=timezone(timedelta(hours=8))))
+    except Exception:  # noqa: BLE001
+        ts = iso(NOW)
+    put("tw", {"name": "Taiwan", "country": "Taiwan", "names": ["Taiwan"], "lat": 23.7, "lon": 121.0, "ts": ts,
+               "gen": gen, "load": gen + pumping, "net_import": 0, "islanded": True, "fuels": fuels,
+               "load_note": "Computed: generation minus pumped-storage pumping. Taiwan's grid has no links to other grids.",
+               "gen_note": "Sum of Taipower's unit-by-unit net output (includes IPPs and co-generation; 'Co-Gen' shown as Other).",
+               "source": {"name": "Taipower open data — generation by unit", "url": "https://data.gov.tw/dataset/8931", "licence": "Open Government Data License, version 1.0 (Taiwan)"}})
+
+
+# ---------------------------------------------------------------- Hydro-Québec (Québec)
+def hydroquebec():
+    base = "https://www.hydroquebec.com/data/documents-donnees/donnees-ouvertes/json/"
+    pr = get(base + "production.json").json()
+    dm = get(base + "demande.json").json()
+    def last(d):
+        det = d.get("details") or []
+        det = [x for x in det if (x.get("valeurs") or {}) and any(v not in (None, 0) for v in x["valeurs"].values())]
+        return det[-1] if det else None
+    p, q = last(pr), last(dm)
+    log("  HQ production:", json.dumps(p)[:300], "demand:", json.dumps(q)[:200])
+    if not p:
+        raise ValueError("no production rows")
+    v = p["valeurs"]
+    fuels = {}
+    for k, f in (("hydraulique", "Hydro"), ("eolien", "Wind"), ("solaire", "Solar"), ("thermique", "Gas"), ("autres", "Other")):
+        addf(fuels, f, num(v.get(k)))
+    load = num((q or {}).get("valeurs", {}).get("demandeTotal")) if q else None
+    ts = p.get("date")
+    try:
+        tsu = iso(datetime.fromisoformat(ts) if "+" in ts[10:] or ts.endswith("Z") else datetime.fromisoformat(ts).replace(tzinfo=ZoneInfo("America/Toronto")))
+    except Exception:  # noqa: BLE001
+        tsu = iso(NOW)
+    gen = num(v.get("total"))
+    ser = []
+    for x in (pr.get("details") or []):
+        try:
+            t = datetime.fromisoformat(x["date"]).replace(tzinfo=ZoneInfo("America/Toronto")).timestamp()
+            ser.append((t, None, num((x.get("valeurs") or {}).get("total"))))
+        except Exception:  # noqa: BLE001
+            pass
+    put("ca-qc", {"name": "Québec (Hydro-Québec)", "country": "Canada", "names": ["Canada"], "lat": 49.5, "lon": -72.5, "ts": tsu,
+                  "gen": gen, "load": load, "fuels": fuels, "net_import": (load - gen) if load is not None and gen is not None else None,
+                  "net_import_note": "Computed: demand minus production.",
+                  "load_note": "Hydro-Québec total demand in Québec.", "gen_note": "Hydro-Québec production by source ('thermique' shown as gas). Values re-labelled and summarised by RigMap; not endorsed by Hydro-Québec.",
+                  "source": {"name": "Hydro-Québec open data — production & demand", "url": "https://www.hydroquebec.com/documents-data/open-data/",
+                             "licence": "Hydro-Québec open data licence (CC BY-NC 4.0)"}}, ser)
+
+
+# ---------------------------------------------------------------- keyed: EIA (US Lower 48 + balancing areas without a free live feed)
+EIA_BA = {  # respondent -> (id, name, lat, lon)
+    "US48": ("us-l48", "United States — Lower 48", 39.5, -98.5),
+    "PJM": ("us-pjm", "PJM (Mid-Atlantic & Midwest)", 39.8, -79.0),
+    "SWPP": ("us-swpp", "Southwest Power Pool (SPP)", 37.5, -98.0),
+    "ISNE": ("us-isne", "New England (ISO-NE)", 43.5, -71.5),
+    "SOCO": ("us-soco", "Southern Company", 32.8, -85.5),
+    "TVA": ("us-tva", "Tennessee Valley Authority", 35.8, -86.5),
+    "BPAT": ("us-bpat", "Bonneville Power (Pacific NW)", 45.8, -120.5),
+    "FPL": ("us-fpl", "Florida Power & Light", 27.0, -81.0),
+}
+EIA_FUEL = {"COL": "Coal", "NG": "Gas", "NUC": "Nuclear", "OIL": "Oil", "WAT": "Hydro", "SUN": "Solar", "WND": "Wind", "OTH": "Other",
+            "BAT": "Storage", "PS": "Storage", "GEO": "Geothermal", "SNB": "Solar", "UNK": "Other"}
+
+
 def eia():
     key = os.environ.get("EIA_API_KEY")
     if not key:
         log("  EIA_API_KEY not set — skipping")
         return
     base = "https://api.eia.gov/v2/electricity/rto/"
-    p = {"api_key": key, "frequency": "hourly", "data[0]": "value", "facets[respondent][]": "US48",
-         "sort[0][column]": "period", "sort[0][direction]": "desc", "length": 200}
-    rd = get(base + "region-data/data/", params=p).json()["response"]["data"]
-    by = {}
+    start = (NOW - timedelta(hours=26)).strftime("%Y-%m-%dT%H")
+    def q(path, extra):
+        p = [("api_key", key), ("frequency", "hourly"), ("data[0]", "value"), ("start", start),
+             ("sort[0][column]", "period"), ("sort[0][direction]", "desc"), ("length", "5000")] + extra
+        return get(base + path, params=p, timeout=60).json()["response"]["data"]
+    resp = [("facets[respondent][]", r) for r in EIA_BA]
+    rd = q("region-data/data/", resp)
+    fd = q("fuel-type-data/data/", resp)
+    by, fu = {}, {}
     for r in rd:
-        by.setdefault(r["period"], {})[r["type"]] = num(r["value"])
-    per = next(k for k in sorted(by, reverse=True) if "D" in by[k] and "NG" in by[k])
-    fd = get(base + "fuel-type-data/data/", params={**p, "facets[respondent][]": "US48", "facets[period][]": per}).json()["response"]["data"]
-    m = {"COL": "Coal", "NG": "Gas", "NUC": "Nuclear", "OIL": "Oil", "WAT": "Hydro", "SUN": "Solar", "WND": "Wind", "OTH": "Other", "BAT": "Storage", "PS": "Storage", "GEO": "Geothermal"}
-    fuels = {}
+        by.setdefault(r["respondent"], {}).setdefault(r["period"], {})[r["type"]] = num(r["value"])
     for r in fd:
-        if r.get("period") == per:
-            addf(fuels, m.get(r["fueltype"], "Other"), num(r["value"]))
-    ts = datetime.strptime(per, "%Y-%m-%dT%H").replace(tzinfo=timezone.utc)
-    ser = [(datetime.strptime(k, "%Y-%m-%dT%H").replace(tzinfo=timezone.utc).timestamp(), v.get("D"), v.get("NG")) for k, v in by.items()]
-    put("us-l48", {"ts": iso(ts), "load": by[per]["D"], "gen": by[per]["NG"], "net_import": -(by[per].get("TI") or 0) if by[per].get("TI") is not None else None, "fuels": fuels,
-                   "load_note": "EIA-930 hourly demand, Lower 48 states (hour ending, UTC).", "gen_note": "EIA-930 net generation by energy source.",
-                   "lag_note": "EIA-930 data usually lags real time by 1–2 hours.", "source": SRC["eia"]}, ser)
+        fu.setdefault(r["respondent"], {}).setdefault(r["period"], {}).setdefault(EIA_FUEL.get(r["fueltype"], "Other"), 0)
+        fu[r["respondent"]][r["period"]][EIA_FUEL.get(r["fueltype"], "Other")] += num(r["value"]) or 0
+    for resp_id, (gid, name, lat, lon) in EIA_BA.items():
+        try:
+            b = by.get(resp_id) or {}
+            per = next((k for k in sorted(b, reverse=True) if b[k].get("D") is not None and b[k].get("NG") is not None), None)
+            if not per:
+                raise ValueError("no complete hour")
+            ts = datetime.strptime(per, "%Y-%m-%dT%H").replace(tzinfo=timezone.utc)
+            ti = b[per].get("TI")
+            ser = [(datetime.strptime(k, "%Y-%m-%dT%H").replace(tzinfo=timezone.utc).timestamp(), v.get("D"), v.get("NG")) for k, v in b.items()]
+            put(gid, {"name": name, "country": "United States", "names": ["United States of America", "United States"], "lat": lat, "lon": lon,
+                      "ts": iso(ts), "load": b[per]["D"], "gen": b[per]["NG"], "net_import": -ti if ti is not None else None,
+                      "fuels": (fu.get(resp_id) or {}).get(per, {}),
+                      "load_note": "EIA-930 hourly demand (hour ending, UTC).", "gen_note": "EIA-930 net generation by energy source.",
+                      "net_import_note": "EIA-930 total interchange (sign flipped so + = importing).",
+                      "lag_note": "EIA-930 data usually lags real time by 1–2 hours.", "source": SRC["eia"]}, ser)
+        except Exception as e:  # noqa: BLE001
+            ERR[gid] = f"{type(e).__name__}: {e}"[:200]
+            log(f"  {gid}: FAILED {ERR[gid]}")
 
 
 # ---------------------------------------------------------------- keyed: EMI (New Zealand)
@@ -811,7 +923,9 @@ def main():
     run("AESO", aeso, ["ca-ab"])
     run("ONS", ons, ["br"])
     run("Energinet", energinet, ["dk"])
-    run("EIA", eia, ["us-l48"])
+    run("Taipower", taipower, ["tw"])
+    run("Hydro-Québec", hydroquebec, ["ca-qc"])
+    run("EIA", eia, [v[0] for v in EIA_BA.values()])
     run("EMI", emi, ["nz"])
 
     grids = {}
