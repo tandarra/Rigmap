@@ -252,8 +252,9 @@ for r in prev.get("rows", []):
 for label, box in BOXES.items():
     els = overpass(f"[out:json][timeout:60][bbox:{box}];({BODY});out center tags;", label)
     if els is None:
-        rows += prev_osm.get(label, [])
-        print(f"  {label}: kept {len(prev_osm.get(label, []))} rows from the previous file")
+        old = [r for r in prev_osm.get(label, []) if not SKIP.search(r[2])]
+        rows += old
+        print(f"  {label}: kept {len(old)} rows from the previous file")
         continue
     n = 0
     for e in els:
@@ -287,8 +288,15 @@ try:
     gem = [(x[ix["lat"]], x[ix["lon"]]) for x in g["rows"]]
 except Exception as e:
     print("no gem_lng.json:", e)
+plat = []   # offshore platforms already on the "All platforms (open data)" layer — an OSM platform tagged industrial=oil is not a plant
+try:
+    plat = [(x[0], x[1]) for x in json.loads((ROOT / "data/platforms_open.json").read_text())["platforms"]]
+except Exception as e:
+    print("no platforms_open.json:", e)
 kept = []
 for r in rows:
+    if r[8] == 2 and any(abs(r[0] - la) < 0.01 and km(r[0], r[1], la, lo) < 0.8 for la, lo in plat):
+        continue
     if any(abs(r[0] - la) < 0.03 and km(r[0], r[1], la, lo) < 2 for la, lo in cur):
         continue
     if r[8] == 2 and any(abs(r[0] - la) < 0.05 and km(r[0], r[1], la, lo) < 4 for la, lo in gem):
