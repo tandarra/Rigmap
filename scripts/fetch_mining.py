@@ -259,6 +259,81 @@ def country_at(lat, lon):
     return CC.get(h[0][1][2], h[0][1][2]) if h else ""
 
 
+# ---------- 4. mining railways (run early, before the slow mine queries, so the time budget never squeezes them out) ----------
+RAIL_OPS = "Rio Tinto|BHP|Fortescue|^FMG|Roy Hill|Aurizon|^Vale|^VLI|QNS|Quebec North Shore|Québec North Shore|SNIM|Anglo American|Pilbara|Arc Infrastructure|Hancock|Iron Ore Company|Cartier|ArcelorMittal|Kumba|LKAB|Malmbanan|Sishen|Mineral Resources|Atlas Iron|Whitehaven|Glencore"
+AU_TILES = ["-45,110,-25,130", "-25,110,-9,130", "-45,130,-25,155", "-25,130,-9,155"]
+RAIL_AU_BODY = ('way["railway"~"^(rail|narrow_gauge)$"]["usage"~"industrial|freight"];'
+                'way["railway"~"^(rail|narrow_gauge)$"]["usage"="main"]["operator"~"Aurizon|Arc Infrastructure|ARTC|Australian Rail Track|BHP|Rio Tinto|Fortescue|Roy Hill|Pacific National|Watco|One Rail",i];'
+                f'way["railway"~"^(rail|narrow_gauge)$"]["operator"~"{RAIL_OPS}",i];')
+RAIL_WORLD_BODY = (f'way["railway"="rail"]["operator"~"{RAIL_OPS}",i];'
+                   'way["railway"="rail"]["name"~"Carajás|Vitória a Minas|Sishen|Saldanha|Ofotbanen|Malmbanan|Ore Line|Mauritania|QNS|Chemin de fer Cartier|Bauxite",i];')
+rail_feats = []
+ways = {}
+els_au, fail_au = overpass_tiles(RAIL_AU_BODY, AU_TILES, "rail Australia", out="out geom tags;", force=True)
+els_w, fail_w = overpass_tiles(RAIL_WORLD_BODY, [t for t in WORLD_TILES if not in_tiles(-20, 120, [t])] + ["-30,90,0,135"], "rail world", out="out geom tags;", force=True)
+rail_failed = fail_au + fail_w
+for el in els_au + els_w:
+    if el.get("type") == "way" and el.get("geometry"):
+        ways[el["id"]] = el
+print("rail ways:", len(ways))
+try:
+    from shapely.geometry import LineString, MultiLineString
+    from shapely.ops import linemerge
+    HAVE_SHAPELY = True
+except Exception as e:
+    print("shapely unavailable:", e); HAVE_SHAPELY = False
+
+def norm_op(o):
+    o = (o or "").strip()
+    for k, rx in (("Rio Tinto", r"rio tinto|hamersley|robe river"), ("BHP", r"bhp|mt newman|mount newman"), ("Fortescue", r"fortescue|fmg|the pilbara infrastructure"),
+                  ("Roy Hill", r"roy hill|hancock"), ("Aurizon", r"aurizon|queensland rail national|qr national"), ("Arc Infrastructure", r"arc infrastructure|brookfield rail|westnet"),
+                  ("ARTC", r"artc|australian rail track"), ("Vale", r"^vale|vli|carajás|carajas|vitória a minas"), ("QNS&L", r"qns|quebec north shore|québec north shore"),
+                  ("SNIM", r"snim|mauritan"), ("Cartier", r"cartier|arcelormittal"), ("LKAB", r"lkab"), ("Transnet", r"transnet|sishen|saldanha")):
+        if re.search(rx, o, re.I):
+            return k
+    return o
+total_km = 0.0
+if ways:
+    groups = defaultdict(list)
+    for w in ways.values():
+        t = w.get("tags", {})
+        op = norm_op(t.get("operator", "")) or norm_op(t.get("owner", "")) or norm_op(t.get("name", ""))
+        name = t.get("name", "")
+        groups[(op, name, t.get("usage", ""))].append([(round(p["lon"], 5), round(p["lat"], 5)) for p in w["geometry"]])
+    for (op, name, usage), lines in groups.items():
+        lines = [l for l in lines if len(l) >= 2]
+        if not lines:
+            continue
+        if HAVE_SHAPELY:
+            merged = linemerge(MultiLineString(lines))
+            geoms = list(merged.geoms) if hasattr(merged, "geoms") else [merged]
+            geoms = [g.simplify(0.0005, preserve_topology=False) for g in geoms]
+            parts = [[(round(x, 4), round(y, 4)) for x, y in g.coords] for g in geoms if not g.is_empty]
+        else:
+            parts = [[(round(x, 4), round(y, 4)) for x, y in l] for l in lines]
+        for pts in parts:
+            dedup = [pts[0]] + [p for a, p in zip(pts, pts[1:]) if p != a]
+            if len(dedup) < 2:
+                continue
+            seg = sum(km(a[1], a[0], b[1], b[0]) for a, b in zip(dedup, dedup[1:]))
+            if seg < 0.3:
+                continue
+            total_km += seg
+            props = {"o": op}
+            if name: props["n"] = name
+            if usage: props["u"] = usage
+            rail_feats.append({"type": "Feature", "properties": props, "geometry": {"type": "LineString", "coordinates": dedup}})
+    print(f"rail: {len(rail_feats)} lines, {round(total_km):,} km; by operator", Counter(f['properties']['o'] for f in rail_feats).most_common(20))
+if rail_failed:
+    try:
+        old = json.loads(RAIL_OUT.read_text())
+        back = [f for f in old.get("features", []) if in_tiles(f["geometry"]["coordinates"][0][1], f["geometry"]["coordinates"][0][0], rail_failed)]
+        rail_feats += back
+        print("rail: reused", len(back), "lines from the previous file for tiles that failed")
+    except Exception:
+        pass
+
+
 # ---------- 0. Wikidata mines ----------
 mines = {}      # key -> record dict
 def sparql(q):
@@ -498,81 +573,6 @@ for c in camps:
     if not c.get("country"):
         c["country"] = country_at(c["lat"], c["lon"])
 print("camps kept:", len(camps), Counter(c["country"] for c in camps).most_common(8), "operators", Counter(c["op"] for c in camps if c["op"]).most_common(15))
-
-
-# ---------- 4. mining railways ----------
-RAIL_OPS = "Rio Tinto|BHP|Fortescue|^FMG|Roy Hill|Aurizon|^Vale|^VLI|QNS|Quebec North Shore|Québec North Shore|SNIM|Anglo American|Pilbara|Arc Infrastructure|Hancock|Iron Ore Company|Cartier|ArcelorMittal|Kumba|LKAB|Malmbanan|Sishen|Mineral Resources|Atlas Iron|Whitehaven|Glencore"
-AU_TILES = ["-45,110,-25,130", "-25,110,-9,130", "-45,130,-25,155", "-25,130,-9,155"]
-RAIL_AU_BODY = ('way["railway"~"^(rail|narrow_gauge)$"]["usage"~"industrial|freight"];'
-                'way["railway"~"^(rail|narrow_gauge)$"]["usage"="main"]["operator"~"Aurizon|Arc Infrastructure|ARTC|Australian Rail Track|BHP|Rio Tinto|Fortescue|Roy Hill|Pacific National|Watco|One Rail",i];'
-                f'way["railway"~"^(rail|narrow_gauge)$"]["operator"~"{RAIL_OPS}",i];')
-RAIL_WORLD_BODY = (f'way["railway"="rail"]["operator"~"{RAIL_OPS}",i];'
-                   'way["railway"="rail"]["name"~"Carajás|Vitória a Minas|Sishen|Saldanha|Ofotbanen|Malmbanan|Ore Line|Mauritania|QNS|Chemin de fer Cartier|Bauxite",i];')
-rail_feats = []
-ways = {}
-els_au, fail_au = overpass_tiles(RAIL_AU_BODY, AU_TILES, "rail Australia", out="out geom tags;", force=True)
-els_w, fail_w = overpass_tiles(RAIL_WORLD_BODY, [t for t in WORLD_TILES if not in_tiles(-20, 120, [t])] + ["-30,90,0,135"], "rail world", out="out geom tags;", force=True)
-rail_failed = fail_au + fail_w
-for el in els_au + els_w:
-    if el.get("type") == "way" and el.get("geometry"):
-        ways[el["id"]] = el
-print("rail ways:", len(ways))
-try:
-    from shapely.geometry import LineString, MultiLineString
-    from shapely.ops import linemerge
-    HAVE_SHAPELY = True
-except Exception as e:
-    print("shapely unavailable:", e); HAVE_SHAPELY = False
-
-def norm_op(o):
-    o = (o or "").strip()
-    for k, rx in (("Rio Tinto", r"rio tinto|hamersley|robe river"), ("BHP", r"bhp|mt newman|mount newman"), ("Fortescue", r"fortescue|fmg|the pilbara infrastructure"),
-                  ("Roy Hill", r"roy hill|hancock"), ("Aurizon", r"aurizon|queensland rail national|qr national"), ("Arc Infrastructure", r"arc infrastructure|brookfield rail|westnet"),
-                  ("ARTC", r"artc|australian rail track"), ("Vale", r"^vale|vli|carajás|carajas|vitória a minas"), ("QNS&L", r"qns|quebec north shore|québec north shore"),
-                  ("SNIM", r"snim|mauritan"), ("Cartier", r"cartier|arcelormittal"), ("LKAB", r"lkab"), ("Transnet", r"transnet|sishen|saldanha")):
-        if re.search(rx, o, re.I):
-            return k
-    return o
-total_km = 0.0
-if ways:
-    groups = defaultdict(list)
-    for w in ways.values():
-        t = w.get("tags", {})
-        op = norm_op(t.get("operator", "")) or norm_op(t.get("owner", "")) or norm_op(t.get("name", ""))
-        name = t.get("name", "")
-        groups[(op, name, t.get("usage", ""))].append([(round(p["lon"], 5), round(p["lat"], 5)) for p in w["geometry"]])
-    for (op, name, usage), lines in groups.items():
-        lines = [l for l in lines if len(l) >= 2]
-        if not lines:
-            continue
-        if HAVE_SHAPELY:
-            merged = linemerge(MultiLineString(lines))
-            geoms = list(merged.geoms) if hasattr(merged, "geoms") else [merged]
-            geoms = [g.simplify(0.0005, preserve_topology=False) for g in geoms]
-            parts = [[(round(x, 4), round(y, 4)) for x, y in g.coords] for g in geoms if not g.is_empty]
-        else:
-            parts = [[(round(x, 4), round(y, 4)) for x, y in l] for l in lines]
-        for pts in parts:
-            dedup = [pts[0]] + [p for a, p in zip(pts, pts[1:]) if p != a]
-            if len(dedup) < 2:
-                continue
-            seg = sum(km(a[1], a[0], b[1], b[0]) for a, b in zip(dedup, dedup[1:]))
-            if seg < 0.3:
-                continue
-            total_km += seg
-            props = {"o": op}
-            if name: props["n"] = name
-            if usage: props["u"] = usage
-            rail_feats.append({"type": "Feature", "properties": props, "geometry": {"type": "LineString", "coordinates": dedup}})
-    print(f"rail: {len(rail_feats)} lines, {round(total_km):,} km; by operator", Counter(f['properties']['o'] for f in rail_feats).most_common(20))
-if rail_failed:
-    try:
-        old = json.loads(RAIL_OUT.read_text())
-        back = [f for f in old.get("features", []) if in_tiles(f["geometry"]["coordinates"][0][1], f["geometry"]["coordinates"][0][0], rail_failed)]
-        rail_feats += back
-        print("rail: reused", len(back), "lines from the previous file for tiles that failed")
-    except Exception:
-        pass
 
 
 # ---------- 5. curated ports ----------
