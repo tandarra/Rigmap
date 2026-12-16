@@ -817,10 +817,10 @@ TW_FUEL = [("核能", "Nuclear"), ("燃煤", "Coal"), ("汽電共生", "Other"),
 def taipower():
     url = "https://service.taipower.com.tw/data/opendata/apply/file/d006001/001.json"
     try:
-        raw = get(url, timeout=(15, 90)).content
+        raw = get(url, timeout=(45, 120)).content
     except requests.exceptions.Timeout:
         time.sleep(5)
-        raw = get(url, timeout=(15, 90)).content
+        raw = get(url, timeout=(45, 120)).content
     d = json.loads(raw.decode("utf-8-sig"))
     keys = list(d.keys())
     log("  Taipower keys:", keys[:5], json.dumps(d)[:300])
