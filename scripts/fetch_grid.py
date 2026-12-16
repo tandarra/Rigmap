@@ -935,11 +935,10 @@ def main():
     run("EMI", emi, ["nz"])
 
     grids = {}
-    for gid, g in prev.items():          # keep everything we had; mark stale
+    for gid, g in prev.items():          # keep everything we had; a failed fetch marks the old reading stale
         if gid not in OUT:
-            g = {**g, "stale": True}
             if gid in ERR:
-                g["error"] = ERR[gid]
+                g = {**g, "stale": True, "error": ERR[gid]}
             grids[gid] = g
     for gid, g in OUT.items():
         g.pop("stale", None); g.pop("error", None)
