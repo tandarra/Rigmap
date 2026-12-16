@@ -7,6 +7,7 @@
    "image_page": "https://commons.wikimedia.org/wiki/File:Aasta_Hansteen.jpg",
    "wiki": "https://en.wikipedia.org/wiki/Aasta_Hansteen_spar"
   },
+  "abkatun-pol-chuc": {},
   "adriatic-lng": {},
   "agbami": {},
   "agogo-fpso": {},
@@ -22,7 +23,12 @@
    "image_page": "https://commons.wikimedia.org/wiki/File:Cruzador_Almirante_Barroso_1.jpg"
   },
   "almirante-tamandar": {},
-  "anchor": {},
+  "anchor": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Liebherr_drilling_LB_36_rig_ANCHOR.jpg/1280px-Liebherr_drilling_LB_36_rig_ANCHOR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "PvOberstein",
+   "image_license": "CC0",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Liebherr_drilling_LB_36_rig_ANCHOR.jpg"
+  },
   "angel": {},
   "angola-lng": {},
   "aplng-plant": {},
@@ -37,6 +43,7 @@
   "arctic-lng-2": {},
   "argo-cassiopea": {},
   "argos": {},
+  "ashdod-onshore-terminal": {},
   "assaluyeh-gas-refineries": {},
   "atlantic-lng": {},
   "atlantis-pq": {},
@@ -61,6 +68,7 @@
    "wiki": "https://en.wikipedia.org/wiki/Buzzard_oil_field"
   },
   "bw-opal": {},
+  "carina-aries": {},
   "central-azeri": {},
   "cheal-a-production-station": {},
   "chirag": {},
@@ -94,6 +102,7 @@
   "egina": {},
   "egyptian-lng-idku": {},
   "ekofisk-complex": {},
+  "enap-magallanes": {},
   "energean-power": {},
   "erawan": {},
   "erha": {},
@@ -101,6 +110,7 @@
   "eurombah-creek-gpf": {},
   "fahud": {},
   "fairview-gpf": {},
+  "fenix-platform": {},
   "flounder": {},
   "fortescue": {},
   "forties-alpha": {},
@@ -114,6 +124,8 @@
   },
   "glen-lyon": {},
   "glng-plant": {},
+  "gnl-mejillones": {},
+  "gnl-quintero": {},
   "goliat": {
    "image": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Goliat_FPSO.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
    "image_credit": "T3n60",
@@ -178,6 +190,8 @@
    "image_license": "Public domain",
    "image_page": "https://commons.wikimedia.org/wiki/File:Hibernia_(Cunard).jpg"
   },
+  "hides-gcp": {},
+  "hidra": {},
   "hilli-episeyo": {},
   "ichthys-explorer": {},
   "ichthys-lng-plant": {},
@@ -244,6 +258,7 @@
   "liuhua-11-1-fpso": {},
   "liza-destiny": {},
   "liza-unity": {},
+  "loma-campana": {},
   "longford-gas-plants": {},
   "lufeng-oilfields": {},
   "lunskoye-a": {},
@@ -267,6 +282,7 @@
   "malampaya-platform": {},
   "malaysia-lng-bintulu": {},
   "malikai-tlp": {},
+  "malvinas-gas-plant": {},
   "mangala-processing-terminal": {},
   "marechal-duque-de-caxias": {},
   "mariner-a": {},
@@ -342,6 +358,7 @@
    "image_license": "CC BY 2.0",
    "image_page": "https://commons.wikimedia.org/wiki/File:Oseberg_A_-_Waves_I.jpg"
   },
+  "osman-gazi-fpu": {},
   "otway-gas-plant": {},
   "p-66": {},
   "p-67": {},
@@ -361,6 +378,7 @@
    "wiki": "https://en.wikipedia.org/wiki/Perdido_%28oil_platform%29"
   },
   "peregrino-a": {},
+  "peru-lng": {},
   "pflng-dua": {
    "image": "https://upload.wikimedia.org/wikipedia/commons/3/34/PFLNG2_hull_during_construction.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "image_credit": "Roo mate",
@@ -368,6 +386,7 @@
    "image_page": "https://commons.wikimedia.org/wiki/File:PFLNG2_hull_during_construction.jpg"
   },
   "pflng-satu": {},
+  "pisco-fractionation": {},
   "pluto-a": {},
   "pluto-lng": {},
   "pohokura-platform": {},
@@ -403,6 +422,7 @@
   "rubyjo-cpp": {},
   "safaniya": {},
   "saih-rawl-gas-plant": {},
+  "sakarya-filyos-plant": {},
   "sangachal-terminal": {
    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/TANAP_%281%29.jpg/1280px-TANAP_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "image_credit": "Official website the President of Azerbaijan",
@@ -521,6 +541,7 @@
    "image_page": "https://commons.wikimedia.org/wiki/File:Valhall_A_oljeplatform.jpg",
    "wiki": "https://en.wikipedia.org/wiki/Valhall_oil_field"
   },
+  "vega-pleyade": {},
   "venus-fpso": {},
   "vito": {},
   "waihapa-production-station": {},
@@ -543,7 +564,13 @@
    "wiki": "https://en.wikipedia.org/wiki/Yamal_LNG"
   },
   "yibal": {},
-  "yolla-a": {}
+  "yolla-a": {},
+  "zama": {
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Zama_Philippines.jpg/1280px-Zama_Philippines.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image_credit": "Larissa1995",
+   "image_license": "Public domain",
+   "image_page": "https://commons.wikimedia.org/wiki/File:Zama_Philippines.jpg"
+  }
  },
  "operators": {
   "ades": {
@@ -609,6 +636,7 @@
  },
  "rigs": {
   "admarine-11": {},
+  "admarine-502": {},
   "admarine-511": {},
   "adriatic-i": {
    "spec_url": "https://www.shelfdrilling.com/rig/adriatic-i/"
@@ -1307,5 +1335,5 @@
   "yas": {},
   "zirku": {}
  },
- "updated": "2026-12-15T23:14:32Z"
+ "updated": "2026-12-16T16:59:43Z"
 }
