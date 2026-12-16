@@ -117,12 +117,14 @@
   function render() {
     VIS = P.filter(visible);
     draw();
-    const gw = VIS.reduce((s, p) => s + p.mw, 0) / 1000, byFuel = {};
-    VIS.forEach((p) => (byFuel[p.fuel] = (byFuel[p.fuel] || 0) + p.mw));
-    const top = Object.entries(byFuel).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([f, m]) => `${f} ${Math.round((m / (gw * 1000 || 1)) * 100)}%`).join(" · ");
+    const op = VIS.filter((p) => p.status === "o"), gw = op.reduce((s, p) => s + p.mw, 0) / 1000, byFuel = {};
+    const pipe = VIS.filter((p) => p.status === "c" || p.status === "p").reduce((s, p) => s + p.mw, 0) / 1000;
+    op.forEach((p) => (byFuel[p.fuel] = (byFuel[p.fuel] || 0) + p.mw));
+    const top = Object.entries(byFuel).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([f, m]) => `${f} ${Math.round((m / (gw * 1000 || 1)) * 100)}%`).join("<br>");
+    const g = (x) => (x >= 100 ? Math.round(x).toLocaleString() : x.toFixed(1));
     $("#stats").innerHTML = `<div class="stat"><b>${VIS.length.toLocaleString()}</b><span>power stations</span></div>
-      <div class="stat"><b>${gw >= 100 ? Math.round(gw).toLocaleString() : gw.toFixed(1)}</b><span>GW capacity</span></div>
-      <div class="stat"><b style="font-size:14px;line-height:1.3">${esc(top || "—")}</b><span>capacity mix</span></div>`;
+      <div class="stat"><b>${g(gw)}</b><span>GW operating${pipe ? ` · +${g(pipe)} GW building / planned` : ""}</span></div>
+      <div class="stat"><b style="font-size:13px;line-height:1.35">${top || "—"}</b><span>operating mix</span></div>`;
     $("#count-badge").textContent = VIS.length > 999 ? Math.round(VIS.length / 1000) + "k" : VIS.length;
   }
   function draw() {
@@ -147,8 +149,11 @@
   map.on("moveend", () => VIS.length && draw());
   $("#list").addEventListener("click", (e) => { const li = e.target.closest("li"); if (li) { openPlant(+li.dataset.i, true); $("#panel").classList.remove("open"); } });
   function fit() {
-    const pts = VIS.map((p) => [p.lat, p.lon]);
-    if ((F.country || F.owners) && pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 9 });
+    if (!(F.country || F.owners) || !VIS.length) return;
+    // ignore far-flung outliers (overseas territories, offshore points) so the view frames the bulk of the plants
+    const q = (arr, f) => arr[Math.min(arr.length - 1, Math.max(0, Math.floor(f * (arr.length - 1))))];
+    const la = VIS.map((p) => p.lat).sort((a, b) => a - b), lo = VIS.map((p) => p.lon).sort((a, b) => a - b), k = VIS.length > 50 ? 0.01 : 0;
+    map.fitBounds([[q(la, k), q(lo, k)], [q(la, 1 - k), q(lo, 1 - k)]], { padding: [40, 40], maxZoom: 9 });
   }
 
   // ---------- detail ----------

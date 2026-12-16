@@ -55,18 +55,27 @@ rows = []
 grid = {}
 def cell(lat, lon):
     return (round(lat / 0.02), round(lon / 0.02))
-def find_near(lat, lon, fuel, km=2.0):
-    cx, cy = cell(lat, lon)
-    best, bd = None, km
+STOP = set("power station plant wind farm solar park pv energy project offshore onshore hydro hydroelectric electric generating facility centre center "
+           "ltd limited the of and de la del phase extension unit units gas ccgt ocgt combined cycle storage battery bess substation site community".split())
+def toks(name):
+    return {t for t in re.findall(r"[a-z0-9]+", (name or "").lower()) if len(t) > 2 and t not in STOP}
+def find_near(lat, lon, fuel, name="", km=2.0, name_km=20.0):
+    """Same plant if: same fuel within 2 km, or same fuel within 20 km and the names share their distinctive words
+    (offshore wind farms and big hydro schemes are often placed kilometres apart by different registers)."""
     fi = T["fuels"].get(fuel, 14)
-    for dx in (-1, 0, 1):
-        for dy in (-1, 0, 1):
+    nt = toks(name)
+    cx, cy = cell(lat, lon)
+    reach = int(name_km / 2.2) + 1 if nt else 1
+    best, bd = None, 1e9
+    for dx in range(-reach, reach + 1):
+        for dy in range(-reach, reach + 1):
             for r in grid.get((cx + dx, cy + dy), []):
                 if r[3] != fi:
                     continue
                 d = math.hypot((r[0] - lat) * 111, (r[1] - lon) * 111 * math.cos(math.radians(lat)))
-                if d < bd:
-                    best, bd = r, d
+                if d <= km or (d <= name_km and nt and (lambda o: o and len(nt & o) / len(nt | o) >= 0.5)(toks(r[2]))):
+                    if d < bd:
+                        best, bd = r, d
     return best
 def add(lat, lon, name, fuel, mw, owner, year, iso3, country, gen, gy, url, pid, other, status, src, wiki=""):
     try:
@@ -79,7 +88,7 @@ def add(lat, lon, name, fuel, mw, owner, year, iso3, country, gen, gy, url, pid,
     grid.setdefault(cell(lat, lon), []).append(r)
     return r
 def merge_or_add(lat, lon, name, fuel, mw, owner, year, iso3, country, url, pid, status, src, wiki=""):
-    hit = find_near(lat, lon, fuel)
+    hit = find_near(lat, lon, fuel, name)
     if hit:
         if wiki and not hit[15]:
             hit[15] = wiki.replace("https://en.wikipedia.org/wiki/", "")
