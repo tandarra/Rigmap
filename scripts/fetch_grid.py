@@ -752,7 +752,7 @@ TW_FUEL = [(r"nuclear", "Nuclear"), (r"coal", "Coal"), (r"lng|gas", "Gas"), (r"c
 
 
 def taipower():
-    d = get("https://service.taipower.com.tw/data/opendata/apply/file/d006001/001.json").json()
+    d = json.loads(get("https://service.taipower.com.tw/data/opendata/apply/file/d006001/001.json").content.decode("utf-8-sig"))
     keys = list(d.keys())
     log("  Taipower keys:", keys[:5], json.dumps(d)[:300])
     when = next((v for k, v in d.items() if isinstance(v, str) and re.match(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}", v)), None)
@@ -808,7 +808,11 @@ def hydroquebec():
     fuels = {}
     for k, f in (("hydraulique", "Hydro"), ("eolien", "Wind"), ("solaire", "Solar"), ("thermique", "Gas"), ("autres", "Other")):
         addf(fuels, f, num(v.get(k)))
-    load = num((q or {}).get("valeurs", {}).get("demandeTotal")) if q else None
+    # production is published later than demand; use the demand for the same time so the two line up
+    dby = {x.get("date"): num((x.get("valeurs") or {}).get("demandeTotal")) for x in (dm.get("details") or [])}
+    load = dby.get(p.get("date"))
+    if load is None and q:
+        load = num(q["valeurs"].get("demandeTotal"))
     ts = p.get("date")
     try:
         tsu = iso(datetime.fromisoformat(ts) if "+" in ts[10:] or ts.endswith("Z") else datetime.fromisoformat(ts).replace(tzinfo=ZoneInfo("America/Toronto")))
@@ -819,7 +823,7 @@ def hydroquebec():
     for x in (pr.get("details") or []):
         try:
             t = datetime.fromisoformat(x["date"]).replace(tzinfo=ZoneInfo("America/Toronto")).timestamp()
-            ser.append((t, None, num((x.get("valeurs") or {}).get("total"))))
+            ser.append((t, dby.get(x["date"]), num((x.get("valeurs") or {}).get("total"))))
         except Exception:  # noqa: BLE001
             pass
     put("ca-qc", {"name": "Québec (Hydro-Québec)", "country": "Canada", "names": ["Canada"], "lat": 49.5, "lon": -72.5, "ts": tsu,
