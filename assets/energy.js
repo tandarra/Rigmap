@@ -1,0 +1,191 @@
+/* RigMap — energy map: power stations worldwide (WRI Global Power Plant Database, CC BY 4.0) */
+(() => {
+  "use strict";
+  const FUEL = {
+    Coal: "#a8a29e", Gas: "#f59e0b", Oil: "#ef4444", Hydro: "#38bdf8", Nuclear: "#a78bfa", Geothermal: "#f97316", Solar: "#facc15", Wind: "#2dd4bf",
+    Biomass: "#84cc16", Waste: "#a16207", "Wave and Tidal": "#0ea5e9", Storage: "#e879f9", Cogeneration: "#fb7185", Petcoke: "#57534e", Other: "#94a3b8",
+  };
+  const ORDER = ["Coal", "Gas", "Oil", "Hydro", "Nuclear", "Geothermal", "Solar", "Wind", "Biomass", "Waste", "Wave and Tidal", "Storage", "Cogeneration", "Petcoke", "Other"];
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmtMW = (mw) => (mw >= 1000 ? `${(mw / 1000).toFixed(mw >= 10000 ? 0 : 1)} GW` : `${Math.round(mw).toLocaleString()} MW`);
+  const toggle = (set, k) => (set.has(k) ? set.delete(k) : set.add(k));
+
+  // ---------- map ----------
+  const map = L.map("map", { worldCopyJump: true, zoomControl: false, minZoom: 2, maxZoom: 18, preferCanvas: true }).setView([20, 20], 3);
+  L.control.zoom({ position: "topright" }).addTo(map);
+  const base = {
+    Dark: L.layerGroup([
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxNativeZoom: 16, maxZoom: 19, attribution: "Esri, HERE, Garmin, &copy; OpenStreetMap contributors" }),
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxNativeZoom: 16, maxZoom: 19 }),
+    ]),
+    Satellite: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Esri, Maxar, Earthstar" }),
+  };
+  base.Dark.addTo(map);
+  L.control.layers(base, {}, { position: "topright" }).addTo(map);
+  const canvas = L.canvas({ padding: 0.3 }), dots = L.layerGroup().addTo(map), labels = L.layerGroup().addTo(map);
+
+  // ---------- data ----------
+  let D = null, P = [], OWN = [];
+  const F = { fuels: new Set(ORDER), mw: 0, country: "", owners: null, ownerQ: "", q: "" };
+  fetch("data/power_plants.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
+    D = d;
+    P = d.rows.map(([lat, lon, name, fi, mw, oi, year, ci, gen, gy, ui, id, other], i) => {
+      const fuel = d.fuels[fi], owner = d.owners[oi] || "", [iso3, country] = d.countries[ci];
+      return { i, lat, lon, name, fuel, mw, owner, year, iso3, country, gen, gy, url: d.urls[ui] || "", id, other,
+        search: `${name} ${owner} ${country} ${fuel}`.toLowerCase() };
+    });
+    buildFilters(); render(); openFromHash();
+  });
+
+  const visible = (p) => F.fuels.has(p.fuel in FUEL ? p.fuel : "Other") && p.mw >= F.mw && (!F.country || p.country === F.country) &&
+    (!F.owners || F.owners.has(p.owner)) && (!F.q || F.q.split(/\s+/).every((t) => p.search.includes(t)));
+
+  // ---------- filters ----------
+  function chip(label, pressed, html, onClick, count) {
+    const b = document.createElement("button");
+    b.className = "chip"; b.setAttribute("aria-pressed", pressed);
+    b.innerHTML = `${html}${esc(label)}${count != null ? ` <small>${count.toLocaleString()}</small>` : ""}`;
+    b.onclick = (ev) => onClick(ev, b);
+    return b;
+  }
+  function buildFilters() {
+    const ff = $("#f-fuel"), counts = {};
+    P.forEach((p) => (counts[p.fuel] = (counts[p.fuel] || 0) + 1));
+    ORDER.filter((k) => counts[k]).forEach((k) => ff.append(chip(k, true, `<span class="dot" style="background:${FUEL[k]}"></span>`, (ev, b) => {
+      if (ev.detail === 2) { F.fuels = new Set([k]); ff.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", x === b)); }
+      else { toggle(F.fuels, k); b.setAttribute("aria-pressed", F.fuels.has(k)); }
+      render(); drawOwners();
+    }, counts[k])));
+    $("#f-mw").onchange = (e) => { F.mw = +e.target.value; render(); };
+    const cc = {}; P.forEach((p) => (cc[p.country] = (cc[p.country] || 0) + 1));
+    const fc = $("#f-country");
+    fc.innerHTML = `<option value="">All countries (${P.length.toLocaleString()})</option>` + Object.keys(cc).sort().map((c) => `<option value="${esc(c)}">${esc(c)} (${cc[c].toLocaleString()})</option>`).join("");
+    fc.onchange = () => { F.country = fc.value; render(); fit(); drawOwners(); history.replaceState(null, "", F.country ? "#country=" + encodeURIComponent(F.country) : location.pathname); };
+    $("#q").addEventListener("input", (e) => { F.q = e.target.value.trim().toLowerCase(); render(); });
+    $("#f-op-q").addEventListener("input", (e) => { F.ownerQ = e.target.value.trim().toLowerCase(); drawOwners(); });
+    $("#toggle-panel").onclick = () => $("#panel").classList.toggle("open");
+    $("#reset").onclick = () => {
+      Object.assign(F, { fuels: new Set(ORDER), mw: 0, country: "", owners: null, ownerQ: "", q: "" });
+      $("#f-mw").value = "0"; fc.value = ""; $("#q").value = ""; $("#f-op-q").value = "";
+      ff.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", "true"));
+      render(); drawOwners(); map.setView([20, 20], 3); closeDetail();
+    };
+    drawOwners(); buildLegend();
+    $("#sources").innerHTML = `<b>About this data:</b> ${esc(D.source.name)} (<a href="${esc(D.source.url)}" target="_blank" rel="noopener">${esc(D.source.license)}</a>) — ${esc(D.source.note)}
+      Many owners are not recorded in the source. Weather: Open-Meteo. <a href="https://github.com/tandarra/rigmap" target="_blank" rel="noopener">Source &amp; data</a>`;
+  }
+  let SHOW_ALL = false;
+  const hue = (t) => { let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) % 360; return `hsl(${h} 45% 38%)`; };
+  const badge = (name, cls = "") => `<span class="logo-fallback ${cls}" style="background:${hue(name)}">${esc(name.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase())}</span>`;
+  function drawOwners() {
+    const mw = {}, n = {};
+    P.filter((p) => p.owner && F.fuels.has(p.fuel) && (!F.country || p.country === F.country)).forEach((p) => { mw[p.owner] = (mw[p.owner] || 0) + p.mw; n[p.owner] = (n[p.owner] || 0) + 1; });
+    let keys = Object.keys(mw).sort((a, b) => mw[b] - mw[a]);
+    if (F.ownerQ) keys = keys.filter((k) => k.toLowerCase().includes(F.ownerQ));
+    const lim = SHOW_ALL || F.ownerQ ? Math.min(keys.length, 300) : 14, fo = $("#f-op");
+    fo.innerHTML = "";
+    keys.slice(0, lim).forEach((k) => {
+      const b = document.createElement("button"), on = !F.owners || F.owners.has(k);
+      b.className = "op"; b.setAttribute("aria-pressed", on); b.title = `${k} — ${fmtMW(mw[k])} in ${n[k]} plants`;
+      b.innerHTML = `${badge(k)}<span>${esc(k)}</span><small>${fmtMW(mw[k])}</small>`;
+      b.onclick = () => {
+        if (!F.owners) F.owners = new Set([k]); else { toggle(F.owners, k); if (!F.owners.size) F.owners = null; }
+        drawOwners(); render(); fit();
+      };
+      fo.append(b);
+    });
+    const more = $("#f-op-more");
+    more.innerHTML = (keys.length > lim ? `<button class="linkbtn" data-a="more">Show more owners</button>` : SHOW_ALL && !F.ownerQ ? `<button class="linkbtn" data-a="more">Show fewer</button>` : "") +
+      (F.owners ? ` <button class="linkbtn" data-a="all">Show every owner</button>` : "");
+    more.querySelectorAll("button").forEach((b) => (b.onclick = () => { if (b.dataset.a === "all") { F.owners = null; render(); } else SHOW_ALL = !SHOW_ALL; drawOwners(); }));
+  }
+  function buildLegend() {
+    $("#legend").innerHTML = ORDER.slice(0, 9).map((k) => `<span><i style="background:${FUEL[k]}"></i>${k}</span>`).join("") + `<span><i style="background:transparent;border:1px dashed #94a3b8"></i>size = capacity</span>`;
+  }
+
+  // ---------- render ----------
+  let VIS = [];
+  const radius = (mw, z) => Math.max(1.6, Math.min(26, Math.sqrt(mw) * (z <= 3 ? 0.18 : z <= 5 ? 0.3 : z <= 7 ? 0.45 : 0.6)));
+  function render() {
+    VIS = P.filter(visible);
+    draw();
+    const gw = VIS.reduce((s, p) => s + p.mw, 0) / 1000, byFuel = {};
+    VIS.forEach((p) => (byFuel[p.fuel] = (byFuel[p.fuel] || 0) + p.mw));
+    const top = Object.entries(byFuel).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([f, m]) => `${f} ${Math.round((m / (gw * 1000 || 1)) * 100)}%`).join(" · ");
+    $("#stats").innerHTML = `<div class="stat"><b>${VIS.length.toLocaleString()}</b><span>power stations</span></div>
+      <div class="stat"><b>${gw >= 100 ? Math.round(gw).toLocaleString() : gw.toFixed(1)}</b><span>GW capacity</span></div>
+      <div class="stat"><b style="font-size:14px;line-height:1.3">${esc(top || "—")}</b><span>capacity mix</span></div>`;
+    $("#count-badge").textContent = VIS.length > 999 ? Math.round(VIS.length / 1000) + "k" : VIS.length;
+  }
+  function draw() {
+    dots.clearLayers(); labels.clearLayers();
+    const z = map.getZoom(), v = map.getBounds().pad(0.2);
+    const inView = VIS.filter((p) => v.contains([p.lat, p.lon])).sort((a, b) => b.mw - a.mw);
+    // big plants last so they sit on top
+    inView.slice().reverse().forEach((p) => {
+      L.circleMarker([p.lat, p.lon], { renderer: canvas, radius: radius(p.mw, z), weight: 0.8, color: "#0b1220", fillColor: FUEL[p.fuel] || FUEL.Other, fillOpacity: 0.8 })
+        .bindTooltip(`<b>${esc(p.name)}</b><br><span style="color:#8a9ab5">${esc(p.fuel)} · ${fmtMW(p.mw)}${p.owner ? " · " + esc(p.owner) : ""}</span>`, { className: "rig-tip", direction: "top" })
+        .on("click", () => openPlant(p.i, false)).addTo(dots);
+    });
+    if (z >= 7) inView.slice(0, 80).forEach((p) => L.tooltip({ permanent: true, direction: "right", className: "wd-label", offset: [radius(p.mw, z) + 2, 0], interactive: false })
+      .setLatLng([p.lat, p.lon]).setContent(esc(p.name)).addTo(labels));
+    $("#list-count").textContent = `(${inView.length.toLocaleString()} in view)`;
+    $("#list").innerHTML = inView.slice(0, 150).map((p) => `<li data-i="${p.i}"><span class="glyph"><span class="dot" style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${FUEL[p.fuel] || FUEL.Other}"></span></span>
+      <span class="ln"><b>${esc(p.name)}</b><span>${esc(p.fuel)} · ${esc(p.owner || "owner not recorded")} · ${esc(p.country)}</span></span><span class="rate">${fmtMW(p.mw)}</span></li>`).join("");
+  }
+  map.on("moveend", () => VIS.length && draw());
+  $("#list").addEventListener("click", (e) => { const li = e.target.closest("li"); if (li) { openPlant(+li.dataset.i, true); $("#panel").classList.remove("open"); } });
+  function fit() {
+    const pts = VIS.map((p) => [p.lat, p.lon]);
+    if ((F.country || F.owners) && pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 9 });
+  }
+
+  // ---------- detail ----------
+  const link = (href, icon, title, sub) => href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${icon}<span>${esc(title)}<small>${esc(sub)}</small></span></a>` : "";
+  function openPlant(i, fly) {
+    const p = P[i]; if (!p) return;
+    history.replaceState(null, "", "#plant=" + encodeURIComponent(p.id));
+    const q = encodeURIComponent(p.name), col = FUEL[p.fuel] || FUEL.Other;
+    const d = $("#detail");
+    d.innerHTML = `<div class="hero" style="height:150px"><span class="ph" style="width:auto;height:auto;opacity:1;font:700 40px var(--display);color:${col}">${esc(fmtMW(p.mw))}</span>
+        <button class="close" aria-label="Close">×</button></div>
+      <div class="dbody">
+        <div class="dop">${p.owner ? badge(p.owner) : ""}<span>${esc(p.owner || "Owner not recorded")}</span></div>
+        <div class="dname">${esc(p.name)}</div>
+        <div class="tags"><span class="tag status" style="background:${col};color:#04121f">${esc(p.fuel)}</span>${p.other ? `<span class="tag">also ${esc(p.other.replace(/\//g, ", "))}</span>` : ""}</div>
+        <div class="facts">
+          <div class="fact"><span>Capacity</span><b class="mono">${esc(fmtMW(p.mw))}</b></div>
+          <div class="fact"><span>Commissioned</span><b>${esc(p.year || "—")}</b></div>
+          <div class="fact"><span>Country</span><b>${esc(p.country)}</b></div>
+          <div class="fact"><span>Generation</span><b>${p.gen !== "" ? `${Number(p.gen).toLocaleString()} GWh <span class="muted">(${esc(p.gy)})</span>` : "—"}</b></div>
+          ${p.gen !== "" && p.mw ? `<div class="fact full"><span>Capacity factor</span><b>${Math.round((p.gen * 1000) / (p.mw * 8760) * 100)}% <span class="muted">— share of the year at full output</span></b></div>` : ""}
+        </div>
+        <p class="note">Data from the ${esc(D.source.name)} (record ${esc(p.id)}); capacity and owner as reported up to 2021 — check the links below for anything newer.</p>
+        <h4 class="sec">Weather now</h4><div id="wx"></div>
+        <h4 class="sec">Verify &amp; explore</h4>
+        <div class="links">
+          ${link(p.url, "📄", "Source record", p.url ? new URL(p.url, location.href).hostname : "")}
+          ${link(`https://en.wikipedia.org/w/index.php?search=${q}`, "📚", "Wikipedia", "search")}
+          ${link(`https://www.gem.wiki/index.php?search=${q}`, "🌐", "GEM.wiki", "Global Energy Monitor")}
+          ${link(`https://www.google.com/search?q=${encodeURIComponent(`"${p.name}" power station ${p.owner || ""}`)}`, "🔎", "Web search", "news & owner")}
+          ${link(`https://www.google.com/maps/@${p.lat},${p.lon},2000m/data=!3m1!1e3`, "🛰️", "Satellite view", "check the site")}
+          ${link(`https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=15/${p.lat}/${p.lon}`, "🗺️", "OpenStreetMap", "site & grid")}
+          <a href="#plant=${esc(encodeURIComponent(p.id))}" data-copy>🔗<span>Copy link<small>share this plant</small></span></a>
+        </div>
+      </div>`;
+    d.classList.add("open"); d.setAttribute("aria-hidden", "false"); d.scrollTop = 0;
+    d.querySelector(".close").onclick = closeDetail;
+    d.querySelector("[data-copy]").onclick = (e) => { e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(location.href); e.currentTarget.querySelector("small").textContent = "copied"; };
+    window.RigWeather && RigWeather.render($("#wx"), p.lat, p.lon, false);
+    if (fly) map.flyTo([p.lat, p.lon], Math.max(map.getZoom(), 9), { duration: 0.8 });
+  }
+  function closeDetail() { $("#detail").classList.remove("open"); history.replaceState(null, "", location.pathname); }
+  function openFromHash() {
+    const m = location.hash.match(/(plant|country)=([^&]+)/);
+    if (!m) return;
+    const v = decodeURIComponent(m[2]);
+    if (m[1] === "plant") { const p = P.find((x) => x.id === v); if (p) openPlant(p.i, true); }
+    else { F.country = v; $("#f-country").value = v; render(); fit(); drawOwners(); }
+  }
+})();

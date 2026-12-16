@@ -1,0 +1,35 @@
+name: Power plants (WRI database)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 8 5 * *"   # monthly
+  push:
+    paths: ["scripts/fetch_power.py"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: power-commit
+  cancel-in-progress: false
+
+jobs:
+  power:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python scripts/fetch_power.py
+      - name: Commit if changed
+        run: |
+          git config user.name "rigmap-bot"
+          git config user.email "rigmap-bot@users.noreply.github.com"
+          git add data/power_plants.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Power plants update $(date -u +%Y-%m-%d)"
+          git pull --rebase && git push
