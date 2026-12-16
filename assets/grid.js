@@ -117,7 +117,20 @@
 
   // ---------- render ----------
   const matches = (g) => country && (g.names || []).includes(country);
+  function inView(g) {
+    const map = window.RigEnergy && window.RigEnergy.map;
+    if (!map || g.lat == null) return false;
+    try { return map.getBounds().contains([g.lat, g.lon]); } catch (e) { return false; }
+  }
+  let mvT = null, hooked = false;
+  function hookMap() {
+    const map = window.RigEnergy && window.RigEnergy.map;
+    if (hooked || !map) return;
+    hooked = true;
+    map.on("moveend", () => { clearTimeout(mvT); mvT = setTimeout(() => { if (!G.some(matches)) render(); }, 250); });
+  }
   function render() {
+    hookMap();
     if (!G.length) { box.innerHTML = ""; return; }
     const sel = G.filter(matches);
     const newest = Math.min(...G.map(ageMin));
@@ -129,10 +142,14 @@
       if (ss.length > 1) html += `<ul class="gl-list">${ss.slice(1).map((g) => (open.has(g.id) ? `<li class="gl-open">${card(g)}</li>` : row(g, mx))).join("")}</ul>`;
       html += `<button class="linkbtn gl-all" data-a="clear">See all ${G.length} live grids</button>`;
     } else {
-      const list = G.slice().sort((a, b) => (b.load ?? b.gen ?? 0) - (a.load ?? a.gen ?? 0));
+      // grids on screen first (biggest first), then the rest; re-ordered as the map moves
+      const big = (a, b) => (b.load ?? b.gen ?? 0) - (a.load ?? a.gen ?? 0);
+      const vis = G.filter(inView).sort(big), rest = G.filter((g) => !inView(g)).sort(big), list = vis.concat(rest);
       const maxLoad = Math.max(...list.map((g) => g.load ?? g.gen ?? 0)) || 1;
       const lim = showAll ? list.length : 8;
-      html += `<ul class="gl-list">${list.slice(0, lim).map((g) => (open.has(g.id) ? `<li class="gl-open">${card(g)}</li>` : row(g, maxLoad))).join("")}</ul>`;
+      const li = (g) => (open.has(g.id) ? `<li class="gl-open">${card(g)}</li>` : row(g, maxLoad));
+      html += `<div class="gl-src">${vis.length ? `${vis.length} in view` : "None in view"}${vis.length < G.length ? " · then the largest elsewhere" : ""}</div>`;
+      html += `<ul class="gl-list">${vis.slice(0, lim).map(li).join("")}${vis.length && rest.length && lim > vis.length ? `<li class="gl-sep">Elsewhere</li>` : ""}${rest.slice(0, Math.max(0, lim - vis.length)).map(li).join("")}</ul>`;
       if (list.length > 8) html += `<button class="linkbtn gl-all" data-a="more">${showAll ? "Show fewer" : `Show all ${list.length} grids`}</button>`;
       if (country) html += `<div class="gl-src">No live feed for ${esc(country)} yet.</div>`;
     }

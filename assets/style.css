@@ -260,3 +260,4 @@ details summary{cursor:pointer;color:var(--accent2);margin:6px 0}
 .gl-badge.stale{opacity:.55;border-style:dashed}
 .gl-badge::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#22c55e;margin-right:5px;vertical-align:1px;box-shadow:0 0 0 2px rgba(34,197,94,.25)}
 .gl-badge.stale::before{background:#f59e0b}
+.gl-list .gl-sep{list-style:none;font:600 10px/1 var(--display,inherit);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:10px 2px 4px;border:0;background:none;cursor:default}
