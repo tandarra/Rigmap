@@ -1,0 +1,665 @@
+{
+ "_note": "Mining-map companies (mine owners/operators, camp operators). 'aliases' match the start of a record's operator or owner (case-insensitive, after removing brackets). Logos come from each company's website icon.",
+ "bhp": {
+  "name": "BHP",
+  "domain": "bhp.com",
+  "aliases": [
+   "BHP",
+   "BHP Billiton",
+   "BHP Group",
+   "BHP Iron Ore",
+   "BHP Mitsubishi Alliance",
+   "BMA",
+   "Broken Hill Proprietary",
+   "BHP Western Australia Iron Ore",
+   "Mt Newman"
+  ]
+ },
+ "rio-tinto": {
+  "name": "Rio Tinto",
+  "domain": "riotinto.com",
+  "aliases": [
+   "Rio Tinto",
+   "Rio Tinto Iron Ore",
+   "Hamersley Iron",
+   "Robe River",
+   "Iron Ore Company of Canada",
+   "IOC",
+   "Kennecott",
+   "Rio Tinto Alcan",
+   "Energy Resources of Australia",
+   "Oyu Tolgoi",
+   "Rio Tinto Group"
+  ]
+ },
+ "fortescue": {
+  "name": "Fortescue",
+  "domain": "fortescue.com",
+  "aliases": [
+   "Fortescue",
+   "Fortescue Metals Group",
+   "FMG",
+   "Fortescue Ltd",
+   "Chichester Metals"
+  ]
+ },
+ "roy-hill": {
+  "name": "Roy Hill (Hancock)",
+  "domain": "royhill.com.au",
+  "aliases": [
+   "Roy Hill",
+   "Roy Hill Holdings",
+   "Roy Hill Iron Ore"
+  ]
+ },
+ "hancock": {
+  "name": "Hancock Prospecting",
+  "domain": "hancockprospecting.com.au",
+  "aliases": [
+   "Hancock Prospecting",
+   "Hancock",
+   "Hope Downs Iron Ore",
+   "Atlas Iron"
+  ]
+ },
+ "mineral-resources": {
+  "name": "Mineral Resources",
+  "domain": "mrl.com.au",
+  "aliases": [
+   "Mineral Resources",
+   "MinRes",
+   "Mineral Resources Limited"
+  ]
+ },
+ "vale": {
+  "name": "Vale",
+  "domain": "vale.com",
+  "aliases": [
+   "Vale",
+   "Vale S.A.",
+   "Vale SA",
+   "Companhia Vale do Rio Doce",
+   "CVRD",
+   "Vale Inco",
+   "Vale Base Metals"
+  ]
+ },
+ "anglo-american": {
+  "name": "Anglo American",
+  "domain": "angloamerican.com",
+  "aliases": [
+   "Anglo American",
+   "Anglo American plc",
+   "Kumba Iron Ore",
+   "Anglo American Platinum",
+   "Anglo Platinum",
+   "Valterra",
+   "De Beers",
+   "Anglo American Coal"
+  ]
+ },
+ "glencore": {
+  "name": "Glencore",
+  "domain": "glencore.com",
+  "aliases": [
+   "Glencore",
+   "Glencore plc",
+   "Xstrata",
+   "Mount Isa Mines",
+   "Glencore Coal"
+  ]
+ },
+ "newmont": {
+  "name": "Newmont",
+  "domain": "newmont.com",
+  "aliases": [
+   "Newmont",
+   "Newmont Corporation",
+   "Newmont Mining",
+   "Newcrest",
+   "Newcrest Mining",
+   "Goldcorp"
+  ]
+ },
+ "barrick": {
+  "name": "Barrick",
+  "domain": "barrick.com",
+  "aliases": [
+   "Barrick",
+   "Barrick Gold",
+   "Barrick Mining",
+   "Randgold"
+  ]
+ },
+ "northern-star": {
+  "name": "Northern Star",
+  "domain": "nsrltd.com",
+  "aliases": [
+   "Northern Star",
+   "Northern Star Resources",
+   "Kalgoorlie Consolidated Gold Mines",
+   "KCGM",
+   "Saracen"
+  ]
+ },
+ "evolution": {
+  "name": "Evolution Mining",
+  "domain": "evolutionmining.com.au",
+  "aliases": [
+   "Evolution Mining",
+   "Evolution"
+  ]
+ },
+ "south32": {
+  "name": "South32",
+  "domain": "south32.net",
+  "aliases": [
+   "South32",
+   "South32 Limited",
+   "Illawarra Coal",
+   "Worsley Alumina",
+   "Cannington"
+  ]
+ },
+ "pilbara-minerals": {
+  "name": "PLS (Pilbara Minerals)",
+  "domain": "pls.com",
+  "aliases": [
+   "Pilbara Minerals",
+   "PLS"
+  ]
+ },
+ "igo": {
+  "name": "IGO",
+  "domain": "igo.com.au",
+  "aliases": [
+   "IGO",
+   "IGO Limited",
+   "Independence Group",
+   "Tianqi Lithium Energy Australia"
+  ]
+ },
+ "albemarle": {
+  "name": "Albemarle",
+  "domain": "albemarle.com",
+  "aliases": [
+   "Albemarle",
+   "Albemarle Corporation",
+   "Talison Lithium",
+   "Talison"
+  ]
+ },
+ "freeport": {
+  "name": "Freeport-McMoRan",
+  "domain": "fcx.com",
+  "aliases": [
+   "Freeport-McMoRan",
+   "Freeport",
+   "Freeport Indonesia",
+   "PT Freeport Indonesia",
+   "Phelps Dodge"
+  ]
+ },
+ "codelco": {
+  "name": "Codelco",
+  "domain": "codelco.com",
+  "aliases": [
+   "Codelco",
+   "Corporación Nacional del Cobre de Chile",
+   "Corporacion Nacional del Cobre"
+  ]
+ },
+ "antofagasta": {
+  "name": "Antofagasta Minerals",
+  "domain": "aminerals.cl",
+  "aliases": [
+   "Antofagasta",
+   "Antofagasta plc",
+   "Antofagasta Minerals",
+   "Minera Los Pelambres",
+   "Minera Centinela"
+  ]
+ },
+ "teck": {
+  "name": "Teck",
+  "domain": "teck.com",
+  "aliases": [
+   "Teck",
+   "Teck Resources",
+   "Teck Cominco",
+   "Cominco"
+  ]
+ },
+ "zijin": {
+  "name": "Zijin Mining",
+  "domain": "zijinmining.com",
+  "aliases": [
+   "Zijin",
+   "Zijin Mining",
+   "Zijin Mining Group"
+  ]
+ },
+ "whitehaven": {
+  "name": "Whitehaven Coal",
+  "domain": "whitehavencoal.com.au",
+  "aliases": [
+   "Whitehaven",
+   "Whitehaven Coal"
+  ]
+ },
+ "yancoal": {
+  "name": "Yancoal",
+  "domain": "yancoal.com.au",
+  "aliases": [
+   "Yancoal",
+   "Yancoal Australia",
+   "Yankuang",
+   "Yanzhou Coal"
+  ]
+ },
+ "peabody": {
+  "name": "Peabody",
+  "domain": "peabodyenergy.com",
+  "aliases": [
+   "Peabody",
+   "Peabody Energy",
+   "Peabody Coal"
+  ]
+ },
+ "coronado": {
+  "name": "Coronado Global Resources",
+  "domain": "coronadoglobal.com",
+  "aliases": [
+   "Coronado",
+   "Coronado Global Resources"
+  ]
+ },
+ "alcoa": {
+  "name": "Alcoa",
+  "domain": "alcoa.com",
+  "aliases": [
+   "Alcoa",
+   "Alcoa Corporation",
+   "Alcoa World Alumina",
+   "Alcoa of Australia"
+  ]
+ },
+ "lynas": {
+  "name": "Lynas Rare Earths",
+  "domain": "lynasrareearths.com",
+  "aliases": [
+   "Lynas",
+   "Lynas Rare Earths",
+   "Lynas Corporation"
+  ]
+ },
+ "iluka": {
+  "name": "Iluka Resources",
+  "domain": "iluka.com",
+  "aliases": [
+   "Iluka",
+   "Iluka Resources"
+  ]
+ },
+ "mmg": {
+  "name": "MMG",
+  "domain": "mmg.com",
+  "aliases": [
+   "MMG",
+   "MMG Limited",
+   "Minerals and Metals Group"
+  ]
+ },
+ "cameco": {
+  "name": "Cameco",
+  "domain": "cameco.com",
+  "aliases": [
+   "Cameco",
+   "Cameco Corporation"
+  ]
+ },
+ "kazatomprom": {
+  "name": "Kazatomprom",
+  "domain": "kazatomprom.kz",
+  "aliases": [
+   "Kazatomprom"
+  ]
+ },
+ "orano": {
+  "name": "Orano",
+  "domain": "orano.group",
+  "aliases": [
+   "Orano",
+   "Areva"
+  ]
+ },
+ "agnico-eagle": {
+  "name": "Agnico Eagle",
+  "domain": "agnicoeagle.com",
+  "aliases": [
+   "Agnico Eagle",
+   "Agnico-Eagle",
+   "Agnico Eagle Mines",
+   "Kirkland Lake Gold"
+  ]
+ },
+ "kinross": {
+  "name": "Kinross Gold",
+  "domain": "kinross.com",
+  "aliases": [
+   "Kinross",
+   "Kinross Gold"
+  ]
+ },
+ "gold-fields": {
+  "name": "Gold Fields",
+  "domain": "goldfields.com",
+  "aliases": [
+   "Gold Fields",
+   "Gold Fields Limited",
+   "St Ives Gold Mining",
+   "Gruyere"
+  ]
+ },
+ "anglogold": {
+  "name": "AngloGold Ashanti",
+  "domain": "anglogoldashanti.com",
+  "aliases": [
+   "AngloGold Ashanti",
+   "AngloGold",
+   "Ashanti Goldfields"
+  ]
+ },
+ "polyus": {
+  "name": "Polyus",
+  "domain": "polyus.com",
+  "aliases": [
+   "Polyus",
+   "Polyus Gold"
+  ]
+ },
+ "nornickel": {
+  "name": "Nornickel",
+  "domain": "nornickel.com",
+  "aliases": [
+   "Nornickel",
+   "Norilsk Nickel",
+   "MMC Norilsk Nickel",
+   "Norilsk"
+  ]
+ },
+ "southern-copper": {
+  "name": "Southern Copper (Grupo México)",
+  "domain": "southerncoppercorp.com",
+  "aliases": [
+   "Southern Copper",
+   "Grupo México",
+   "Grupo Mexico",
+   "Southern Peru Copper",
+   "Asarco",
+   "Minera México"
+  ]
+ },
+ "first-quantum": {
+  "name": "First Quantum Minerals",
+  "domain": "first-quantum.com",
+  "aliases": [
+   "First Quantum",
+   "First Quantum Minerals",
+   "Kansanshi Mining",
+   "Cobre Panamá"
+  ]
+ },
+ "ivanhoe": {
+  "name": "Ivanhoe Mines",
+  "domain": "ivanhoemines.com",
+  "aliases": [
+   "Ivanhoe",
+   "Ivanhoe Mines",
+   "Kamoa Copper"
+  ]
+ },
+ "lkab": {
+  "name": "LKAB",
+  "domain": "lkab.com",
+  "aliases": [
+   "LKAB",
+   "Luossavaara-Kiirunavaara"
+  ]
+ },
+ "arcelormittal": {
+  "name": "ArcelorMittal",
+  "domain": "arcelormittal.com",
+  "aliases": [
+   "ArcelorMittal",
+   "ArcelorMittal Mining",
+   "ArcelorMittal Mines Canada",
+   "Mittal"
+  ]
+ },
+ "cmoc": {
+  "name": "CMOC",
+  "domain": "cmoc.com",
+  "aliases": [
+   "CMOC",
+   "China Molybdenum",
+   "CMOC Group"
+  ]
+ },
+ "sqm": {
+  "name": "SQM",
+  "domain": "sqm.com",
+  "aliases": [
+   "SQM",
+   "Sociedad Química y Minera",
+   "Sociedad Quimica y Minera"
+  ]
+ },
+ "ganfeng": {
+  "name": "Ganfeng Lithium",
+  "domain": "ganfenglithium.com",
+  "aliases": [
+   "Ganfeng",
+   "Ganfeng Lithium"
+  ]
+ },
+ "tianqi": {
+  "name": "Tianqi Lithium",
+  "domain": "tianqilithium.com",
+  "aliases": [
+   "Tianqi",
+   "Tianqi Lithium"
+  ]
+ },
+ "liontown": {
+  "name": "Liontown Resources",
+  "domain": "ltresources.com.au",
+  "aliases": [
+   "Liontown",
+   "Liontown Resources"
+  ]
+ },
+ "perseus": {
+  "name": "Perseus Mining",
+  "domain": "perseusmining.com",
+  "aliases": [
+   "Perseus",
+   "Perseus Mining"
+  ]
+ },
+ "regis": {
+  "name": "Regis Resources",
+  "domain": "regisresources.com.au",
+  "aliases": [
+   "Regis",
+   "Regis Resources"
+  ]
+ },
+ "ramelius": {
+  "name": "Ramelius Resources",
+  "domain": "rameliusresources.com.au",
+  "aliases": [
+   "Ramelius",
+   "Ramelius Resources"
+  ]
+ },
+ "de-grey": {
+  "name": "De Grey Mining",
+  "domain": "degreymining.com.au",
+  "aliases": [
+   "De Grey",
+   "De Grey Mining"
+  ]
+ },
+ "sandfire": {
+  "name": "Sandfire Resources",
+  "domain": "sandfire.com.au",
+  "aliases": [
+   "Sandfire",
+   "Sandfire Resources"
+  ]
+ },
+ "champion-iron": {
+  "name": "Champion Iron",
+  "domain": "championiron.com",
+  "aliases": [
+   "Champion Iron",
+   "Quebec Iron Ore"
+  ]
+ },
+ "cmrl": {
+  "name": "CITIC Pacific Mining",
+  "domain": "citicpacificmining.com",
+  "aliases": [
+   "CITIC Pacific Mining",
+   "CITIC Pacific",
+   "Sino Iron"
+  ]
+ },
+ "grange": {
+  "name": "Grange Resources",
+  "domain": "grangeresources.com.au",
+  "aliases": [
+   "Grange",
+   "Grange Resources"
+  ]
+ },
+ "coal-india": {
+  "name": "Coal India",
+  "domain": "coalindia.in",
+  "aliases": [
+   "Coal India",
+   "Coal India Limited",
+   "Northern Coalfields",
+   "South Eastern Coalfields",
+   "Mahanadi Coalfields",
+   "Bharat Coking Coal",
+   "Central Coalfields",
+   "Western Coalfields",
+   "Eastern Coalfields"
+  ]
+ },
+ "china-shenhua": {
+  "name": "China Energy (Shenhua)",
+  "domain": "ceic.com",
+  "aliases": [
+   "China Shenhua",
+   "Shenhua",
+   "Shenhua Group",
+   "China Energy Investment"
+  ]
+ },
+ "adani": {
+  "name": "Adani (Bravus)",
+  "domain": "bravusmining.com.au",
+  "aliases": [
+   "Adani",
+   "Bravus",
+   "Bravus Mining",
+   "Adani Mining"
+  ]
+ },
+ "stanmore": {
+  "name": "Stanmore Resources",
+  "domain": "stanmore.net.au",
+  "aliases": [
+   "Stanmore",
+   "Stanmore Resources"
+  ]
+ },
+ "new-hope": {
+  "name": "New Hope Group",
+  "domain": "newhopegroup.com.au",
+  "aliases": [
+   "New Hope",
+   "New Hope Group",
+   "New Acland Coal"
+  ]
+ },
+ "arch": {
+  "name": "Arch Resources (Core Natural)",
+  "domain": "corenaturalresources.com",
+  "aliases": [
+   "Arch Coal",
+   "Arch Resources",
+   "CONSOL",
+   "Core Natural Resources"
+  ]
+ },
+ "thiess": {
+  "name": "Thiess",
+  "domain": "thiess.com",
+  "aliases": [
+   "Thiess"
+  ]
+ },
+ "civeo": {
+  "name": "Civeo",
+  "domain": "civeo.com",
+  "aliases": [
+   "Civeo",
+   "Civeo Australia",
+   "Civeo Corporation"
+  ]
+ },
+ "ess": {
+  "name": "ESS (Compass Group)",
+  "domain": "compass-group.com.au",
+  "aliases": [
+   "ESS",
+   "ESS Support Services",
+   "Compass Group",
+   "Compass"
+  ]
+ },
+ "sodexo": {
+  "name": "Sodexo",
+  "domain": "sodexo.com",
+  "aliases": [
+   "Sodexo"
+  ]
+ },
+ "aurizon": {
+  "name": "Aurizon",
+  "domain": "aurizon.com.au",
+  "aliases": [
+   "Aurizon",
+   "QR National"
+  ]
+ },
+ "arc-infrastructure": {
+  "name": "Arc Infrastructure",
+  "domain": "arcinfra.com",
+  "aliases": [
+   "Arc Infrastructure",
+   "Brookfield Rail"
+  ]
+ },
+ "wa-gov": {
+  "name": "Western Australian Government",
+  "domain": "wa.gov.au",
+  "aliases": [
+   "Government of Western Australia"
+  ]
+ }
+}

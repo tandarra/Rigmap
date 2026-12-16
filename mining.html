@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mining Map — Mines, FIFO Camps, Airports &amp; Rail | Tandarra RigMap</title>
+<meta name="description" content="Mines worldwide — iron ore, coal, gold, copper, lithium and more — with FIFO camps, the closest airports for fly-in fly-out workers, mining railways and export ports.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261216m">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 9 29h3l1.6-6h4.8l1.6 6h3L16 3Zm-1.6 17L16 11l1.6 9h-3.2Z" fill="currentColor"/><rect x="5" y="26" width="22" height="2" rx="1" fill="currentColor"/></svg>
+    <div><div class="brand-name">RIGMAP</div><div class="brand-sub">Tandarra · mining &amp; FIFO</div></div>
+  </div>
+  <nav class="tabs"><a href="index.html">Drilling</a><a href="production.html">Production</a><a href="energy.html">Energy</a><a href="mining.html" class="on">Mining</a></nav>
+  <div class="search"><input id="q" type="search" placeholder="Search mine, camp, company, country…" autocomplete="off" aria-label="Search mines and camps"></div>
+  <button id="toggle-panel" class="icon-btn" aria-label="Filters and list">
+    <svg viewBox="0 0 24 24"><path d="M3 5h18M6 12h12M10 19h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    <span id="count-badge">0</span>
+  </button>
+</header>
+
+<aside id="panel" class="panel">
+  <section class="stats" id="stats"></section>
+  <button id="reset" class="reset">Reset all filters</button>
+  <section>
+    <h3>Show</h3>
+    <div class="chips" id="f-layers"></div>
+  </section>
+  <section>
+    <h3>Status</h3>
+    <div class="chips" id="f-status"></div>
+  </section>
+  <section>
+    <h3>Commodity <span class="hint">tap to toggle · double-tap for only that one</span></h3>
+    <div class="chips" id="f-comm"></div>
+  </section>
+  <section>
+    <h3>Country</h3>
+    <select id="f-country" class="country" aria-label="Filter by country"></select>
+  </section>
+  <section>
+    <h3>Owner / operator <span class="hint">tap for only that one · tap more to add</span></h3>
+    <input id="f-op-q" class="opq" type="search" placeholder="Search companies…" aria-label="Search companies" autocomplete="off">
+    <div class="ops" id="f-op"></div>
+    <div class="op-more" id="f-op-more"></div>
+  </section>
+  <section class="list-wrap">
+    <h3>Notable mines in view <span class="muted" id="list-count"></span></h3>
+    <ul id="list" class="list"></ul>
+  </section>
+  <footer class="panel-foot" id="sources"></footer>
+</aside>
+
+<main id="map"></main>
+<article id="detail" class="detail" aria-hidden="true"></article>
+<div class="legend" id="legend"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="assets/weather.js?v=20261216m"></script>
+<script src="assets/mining.js?v=20261216m"></script>
+</body>
+</html>
