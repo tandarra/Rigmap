@@ -328,6 +328,50 @@ NEM_IC = {"N-Q-MNSP1": "Terranora (NSW–QLD)", "NSW1-QLD1": "QNI (NSW–QLD)", 
           "V-S-MNSP1": "Murraylink (VIC–SA)", "NSW1-SA1": "EnergyConnect (NSW–SA)", "T-V-MNSP1": "Basslink (TAS–VIC)"}
 
 
+NEM_SRC_FUEL = [(r"black coal|brown coal|coal", "Coal"), (r"natural gas|coal seam|gas|ethane|methane", "Gas"), (r"diesel|fuel oil|kerosene|oil", "Oil"),
+                (r"hydro|water", "Hydro"), (r"wind", "Wind"), (r"solar", "Solar"), (r"battery|storage", "Storage"),
+                (r"bagasse|biomass|wood|landfill|sewage|biogas|bio", "Biomass")]
+
+
+def nem_fuel_mix():
+    """Unit SCADA output from the latest Dispatch_SCADA file, grouped by each unit's energy source in AEMO's CDEII generator list."""
+    idx = get("https://nemweb.com.au/Reports/Current/CDEII/").text
+    files = sorted(set(re.findall(r"CO2EII_AVAILABLE_GENERATORS[^\"<>]*?\.(?:CSV|csv|zip|ZIP)", idx)))
+    if not files:
+        raise ValueError("no CDEII generator list")
+    raw = get("https://nemweb.com.au/Reports/Current/CDEII/" + files[-1]).content
+    if raw[:2] == b"PK":
+        import zipfile
+        z = zipfile.ZipFile(io.BytesIO(raw))
+        raw = z.read(z.namelist()[0])
+    t = mms_tables(raw.decode("utf-8", "replace"))
+    gens = next(iter(t.values()), [])
+    src = {}
+    for r in gens:
+        duid = r.get("DUID") or r.get("GENSETID")
+        es = r.get("CO2E_ENERGY_SOURCE") or ""
+        if duid:
+            src[duid] = (next((f for pat, f in NEM_SRC_FUEL if re.search(pat, es, re.I)), "Other"), r.get("REGIONID", ""))
+    log(f"  CDEII {files[-1]}: {len(src)} units; sample {list(src.items())[:3]}")
+    name, text = nemweb_latest("Dispatch_SCADA", r"PUBLIC_DISPATCHSCADA_\d{12}_\d+\.zip")
+    scada = mms_tables(text).get("DISPATCH.UNIT_SCADA", [])
+    fuels, unmapped, n = {}, 0.0, 0
+    for r in scada:
+        v = num(r.get("SCADAVALUE"))
+        if v is None:
+            continue
+        f = src.get(r.get("DUID"))
+        if f:
+            addf(fuels, f[0], v)
+            n += 1
+        else:
+            unmapped += v
+    log(f"  SCADA {name}: {len(scada)} rows, {n} mapped, unmapped {unmapped:.0f} MW")
+    if unmapped > 0.5:
+        addf(fuels, "Other", unmapped)
+    return fuels, unmapped
+
+
 def aemo_nem():
     name, text = nemweb_latest("DispatchIS_Reports", r"PUBLIC_DISPATCHIS_\d{12}_\d+\.zip")
     t = mms_tables(text)
@@ -348,9 +392,18 @@ def aemo_nem():
              for r in t.get("DISPATCH.INTERCONNECTORRES", []) if r.get("INTERVENTION", "0") == "0"]
     g = {"ts": iso(ts), "load": L, "gen": G, "net_import": 0, "islanded": True, "fuels": {}, "regions": regions, "price_unit": "A$/MWh",
          "load_note": "Operational demand (TOTALDEMAND) summed over the five NEM regions. Rooftop solar is behind the meter and not counted, so midday demand looks low.",
-         "gen_note": "Dispatchable (scheduled + semi-scheduled) generation from AEMO's 5-minute dispatch. This feed has no fuel split.",
+         "gen_note": "Dispatchable (scheduled + semi-scheduled) generation from AEMO's 5-minute dispatch.",
          "net_import_note": "The NEM has no links to other grids; regional net flows are shown per region (+ = importing from neighbours).",
          "source": {**SRC["aemo"], "url": "https://nemweb.com.au/Reports/Current/DispatchIS_Reports/"}}
+    try:
+        fuels, unm = nem_fuel_mix()
+        if sum(v for v in fuels.values() if v > 0) > 0.5 * G:
+            g["fuels"] = fuels
+            g["fuel_note"] = ("Fuel split: each unit's 5-minute SCADA output grouped by its energy source in AEMO's CDEII generator list. "
+                              + (f"{round(unm)} MW from units not in that list is shown as Other. " if unm > 0.5 else "")
+                              + "Totals can differ a little from dispatch generation.")
+    except Exception as e:  # noqa: BLE001
+        log("  NEM fuel mix failed:", e)
     if links:
         g["internal_links"] = [{**l, "mw": rnd(l["mw"])} for l in links if l["mw"] is not None]
     put("au-nem", g)
