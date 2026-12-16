@@ -8,13 +8,15 @@
     cpf: ["Production semi / CPF", "floating"], semi: ["Production semi", "floating"], tlp: ["TLP", "floating"], spar: ["Spar", "floating"],
     platform: ["Fixed platform", "fixed"], lng_plant: ["LNG plant", "onshore"], gas_plant: ["Gas plant", "onshore"],
     cpp: ["Compressor / CPP", "onshore"], terminal: ["Terminal", "onshore"], hub: ["Gas hub", "onshore"],
-    petrochem: ["Petrochemical / refinery", "onshore"], storage: ["Gas storage", "onshore"],
+    petrochem: ["Petrochemical / refinery", "onshore"], storage: ["Gas storage", "onshore"], regas: ["LNG import terminal", "onshore"],
   };
   const STATUS = {
     producing: { label: "Operating", hex: "#22c55e" }, construction: { label: "Under construction", hex: "#38bdf8" },
     planned: { label: "Planned / pre-FID", hex: "#f59e0b" }, decommissioning: { label: "Decommissioning", hex: "#f97316" },
     decommissioned: { label: "Decommissioned", hex: "#94a3b8" }, idle: { label: "Idle / mothballed", hex: "#eab308" }, unknown: { label: "Unverified", hex: "#a78bfa" },
+    cancelled: { label: "Cancelled / shelved", hex: "#475569" },
   };
+  const DEFAULT_STATUS = () => new Set(Object.keys(STATUS).filter((k) => k !== "cancelled"));   // cancelled / shelved projects: off until asked for
   const PRODUCT = { gas: "#f59e0b", condensate: "#f472b6", oil: "#a3e635", products: "#60a5fa" };
 
   const G = {
@@ -28,7 +30,7 @@
     hub: (f, s) => `<path d="M16 4l12 12-12 12L4 16z" fill="${f}" stroke="${s}" stroke-width="1.8"/>`,
   };
   const SHAPE = { fpso: "ship", fso: "ship", flng: "lngship", fsru: "lngship", cpf: "semi", semi: "semi", tlp: "semi", spar: "spar",
-    platform: "platform", lng_plant: "plant", gas_plant: "plant", terminal: "plant", cpp: "cpp", hub: "hub", petrochem: "plant", storage: "cpp" };
+    platform: "platform", lng_plant: "plant", gas_plant: "plant", terminal: "plant", cpp: "cpp", hub: "hub", petrochem: "plant", storage: "cpp", regas: "plant" };
   const glyph = (type, fill, stroke = "#0b1220", size = 28) => `<svg viewBox="0 0 32 32" width="${size}" height="${size}" aria-hidden="true">${G[SHAPE[type] || "platform"](fill, stroke)}</svg>`;
 
   const $ = (s) => document.querySelector(s);
@@ -49,10 +51,13 @@
   const ago = (ts) => { const d = (Date.now() - Date.parse(ts)) / 36e5; return !isFinite(d) ? "" : d < 1 ? `${Math.max(1, Math.round(d * 60))} min ago` : d < 48 ? `${Math.round(d)} h ago` : `${Math.round(d / 24)} days ago`; };
   const loadCSV = (url) => new Promise((res, rej) => Papa.parse(url, { download: true, header: true, skipEmptyLines: true, complete: (r) => res(r.data), error: rej }));
 
-  let COMPANIES = {}, COMP = {}, FAC = [], PROJ = {}, PIPES = null, AIS = {}, OFF = {}, ENR = { facilities: {} }, WELLS = null, OPEN = null;
-  const F = { comps: null, compQ: "", types: new Set(Object.keys(TYPES)), status: new Set(Object.keys(STATUS)), country: "", project: "", q: "",
-    layers: new Set(["facilities", "pipelines", "fields"]) };
+  let COMPANIES = {}, COMP = {}, FAC = [], PROJ = {}, PIPES = null, AIS = {}, OFF = {}, ENR = { facilities: {} }, WELLS = null, OPEN = null, GEMLNG = null, GASP = null, RF = null;
+  const F = { comps: null, compQ: "", types: new Set(Object.keys(TYPES)), status: DEFAULT_STATUS(), country: "", project: "", q: "",
+    layers: new Set(["facilities", "pipelines", "fields", "gemlng", "gasplants", "gemfields"]) };
+  // where each facility comes from: hand-curated country folders, or one of the open datasets merged in below
+  const LAYER_OF = { gem: "gemlng", gp: "gasplants" };
   const markers = {};
+  const GEMF_COUNT = () => null;
 
   // ---------- map ----------
   const map = L.map("map", { worldCopyJump: true, zoomControl: false, minZoom: 2, maxZoom: 18, preferCanvas: true }).setView([0, 125], 3);
@@ -71,22 +76,55 @@
     };
     base.Dark.addTo(map);
     const layersCtl = L.control.layers(base, { "Sea marks": L.tileLayer("https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "OpenSeaMap" }) }, { position: "topright" }).addTo(map);
-    if (window.RigFields) RigFields.attach(map, layersCtl, { esc, basesOn: true });
+    if (window.RigFields) RF = RigFields.attach(map, layersCtl, { esc, basesOn: true, gemOn: true });
   }
   const cluster = L.markerClusterGroup({ maxClusterRadius: 30, showCoverageOnHover: false, disableClusteringAtZoom: 8 });
   const fieldLayer = L.layerGroup(), pipeLayer = L.layerGroup(), wellLayer = L.layerGroup(), openLayer = L.layerGroup();
   map.addLayer(fieldLayer); map.addLayer(cluster); map.addLayer(pipeLayer);
 
   // ---------- data ----------
-  const src = EMBED ? Promise.resolve([EMBED.facilities, EMBED.projects, EMBED.pipelines, EMBED.ais, EMBED.offloading, EMBED.enrich, EMBED.companies])
+  const src = EMBED ? Promise.resolve([EMBED.facilities, EMBED.projects, EMBED.pipelines, EMBED.ais, EMBED.offloading, EMBED.enrich, EMBED.companies, EMBED.gemLng, EMBED.gasPlants])
     : Promise.all([loadCSV("data/facilities.csv?" + Date.now()), getJSON("data/projects.json"), getJSON("data/pipelines.geojson"),
-                   getJSON("data/ais.json"), getJSON("data/offloading.json"), getJSON("data/enrich.json"), getJSON("data/companies.json")]);
-  src.then(([fac, proj, pipes, ais, off, enr, comps]) => {
+                   getJSON("data/ais.json"), getJSON("data/offloading.json"), getJSON("data/enrich.json"), getJSON("data/companies.json"),
+                   getJSON("data/gem_lng.json"), getJSON("data/gas_plants.json")]);
+  // GEM LNG terminals -> facility rows (one per terminal per status; trains rolled up)
+  function gemRows(g) {
+    if (!g || !g.rows) return [];
+    const ix = Object.fromEntries(g.columns.map((c, i) => [c, i]));
+    return g.rows.map((a) => {
+      const v = (k) => a[ix[k]], kind = v("kind"), cap = v("cap_mtpa"), fsru = kind === "fsru";
+      return { id: v("id"), name: v("name"), type: kind, status: v("status"), operator: v("operator") || "", owner: v("owner") || "", field: "",
+        country: v("country"), lat: v("lat"), lon: v("lon"), start_year: v("start") || "", water_depth_m: "",
+        capacity: cap ? `${cap} Mtpa ${kind === "lng_plant" || kind === "flng" ? "liquefaction" : "regasification"}` : "",
+        notes: [fsru ? `Floating storage & regasification unit${v("vessel") ? " (" + v("vessel") + ")" : ""}` : kind === "flng" ? `Floating LNG${v("vessel") ? " (" + v("vessel") + ")" : ""}` : "",
+          [v("location"), v("state")].filter(Boolean).join(", "), v("parent") ? "Parents: " + v("parent") : "", v("fid") ? "FID: " + v("fid") : "",
+          v("cost_usd") ? `Cost ~US$${(v("cost_usd") / 1e9).toFixed(1)} bn` : "", v("other_names") ? "Also: " + v("other_names") : "",
+          v("accuracy") === "approximate" ? "Position approximate (GEM)" : ""].filter(Boolean).join(" · "),
+        src: "gem", gem: { wiki: [v("wiki")], units: v("units"), release: g.release }, srcInfo: g.source };
+    });
+  }
+  // gas processing plants & production facilities (EIA, NRCan/NACEI, OpenStreetMap)
+  const GP_TYPE = { gas_plant: "gas_plant", cpf: "cpp", compressor: "cpp", terminal: "terminal", refinery: "petrochem", platform: "platform" };
+  function gasRows(g) {
+    if (!g || !g.rows) return [];
+    return g.rows.map(([lat, lon, name, op, status, cap, country, state, si, ref, kind], i) => {
+      const s = g.sources[si] || {}, osm = /^[nwr]\d+$/.test(ref || "");
+      return { id: "gp-" + (osm ? ref : i), name, type: GP_TYPE[kind] || "gas_plant", status: status || "producing", operator: op || "", owner: "", field: "",
+        country, lat, lon, start_year: "", water_depth_m: "", capacity: cap || "", notes: [state, osm ? "" : ref ? "Data: " + ref : ""].filter(Boolean).join(" · "),
+        src: "gp", srcInfo: { ...s, href: osm ? OSM_URL(ref) : s.url } };
+    });
+  }
+  src.then(([fac, proj, pipes, ais, off, enr, comps, gemLng, gasP]) => {
+    GEMLNG = gemLng; GASP = gasP;
     COMPANIES = Object.fromEntries(Object.entries(comps || {}).filter(([k]) => !k.startsWith("_")));
     (proj || []).forEach((p) => (PROJ[p.id] = p));
     PIPES = pipes || { features: [] }; AIS = (ais && ais.positions) || {}; OFF = off || {};
     ENR = { facilities: {}, ...(enr || {}) };
-    FAC = fac.map((r) => {
+    const cur = (GEMLNG && GEMLNG.curated) || {};
+    fac.forEach((r) => { if (cur[r.id]) { r.gem = { ...cur[r.id], release: GEMLNG.release }; if (!r.capacity && cur[r.id].cap_mtpa) r.capacity = `${cur[r.id].cap_mtpa} Mtpa (Global Energy Monitor)`; } });
+    if (GEMLNG) map.attributionControl.addAttribution("LNG terminals &amp; fields: Global Energy Monitor (CC BY 4.0)");
+    if (GASP && GASP.rows) map.attributionControl.addAttribution("Gas plants: US EIA, NRCan/NACEI, © OpenStreetMap");
+    FAC = fac.concat(gemRows(GEMLNG), gasRows(GASP)).map((r) => {
       const live = AIS[r.id];
       const lat = live ? live.lat : parseFloat(r.lat), lon = live ? live.lon : parseFloat(r.lon);
       const e = (ENR.facilities || {})[r.id] || {};
@@ -125,7 +163,7 @@
       onerror="this.outerHTML='${fb.replace(/"/g, "&quot;")}'">`;
   }
 
-  const visible = (r) => F.layers.has("facilities") && (!F.comps || F.comps.has(r.company)) && F.types.has(r.type) && F.status.has(r.status || "unknown") &&
+  const visible = (r) => F.layers.has(LAYER_OF[r.src] || "facilities") && (!F.comps || F.comps.has(r.company)) && F.types.has(r.type) && F.status.has(r.status || "unknown") &&
     (!F.country || r.country === F.country) && (!F.project || r.project === F.project) && (!F.q || F.q.split(/\s+/).every((t) => r.search.includes(t)));
 
   // ---------- filters ----------
@@ -139,9 +177,10 @@
   const toggle = (set, k) => (set.has(k) ? set.delete(k) : set.add(k));
   function buildFilters() {
     const fl = $("#f-layer");
-    [["facilities", "Catalogued assets", FAC.length], ["pipelines", "Pipelines", PIPES.features.length], ["fields", "Field outlines", null], ["hcfields", "Oil & gas reservoirs (open data)", null], ["open", "All platforms (open data)", null], ["opendc", "Decommissioned & removed (open data)", null], ["owells", "Oil & gas wells (open data)", null], ["wells", "QLD CSG wells", null]].forEach(([k, l, n]) => {
-      const b = chip(l, F.layers.has(k), `<span class="dot" style="background:${k === "pipelines" ? PRODUCT.gas : k === "wells" ? "#fde68a" : k === "open" ? "#94a3b8" : k === "opendc" ? "#f97316" : k === "fields" ? "transparent;border:1.5px dashed #7dd3fc" : k === "hcfields" ? "linear-gradient(90deg,#a3e635 50%,#f59e0b 50%)" : k === "owells" ? "#e2e8f0" : "var(--accent)"}"></span>`,
-        () => { toggle(F.layers, k); if (k === "pipelines") drawPipes(); if (k === "wells") toggleWells(); if (k === "open" || k === "opendc") toggleOpen(); if (k === "fields") render(); if (k === "hcfields") toggleHcFields(); if (k === "owells") drawWells(true); }, n);
+    [["facilities", "Catalogued assets", FAC.filter((r) => !r.src).length], ["gemlng", "LNG terminals (Global Energy Monitor)", FAC.filter((r) => r.src === "gem").length],
+     ["gasplants", "Gas plants & processing (EIA · NRCan · OSM)", FAC.filter((r) => r.src === "gp").length], ["gemfields", "Oil & gas fields (Global Energy Monitor)", GEMF_COUNT()], ["pipelines", "Pipelines", PIPES.features.length], ["fields", "Field outlines", null], ["hcfields", "Oil & gas reservoirs (open data)", null], ["open", "All platforms (open data)", null], ["opendc", "Decommissioned & removed (open data)", null], ["owells", "Oil & gas wells (open data)", null], ["wells", "QLD CSG wells", null]].forEach(([k, l, n]) => {
+      const b = chip(l, F.layers.has(k), `<span class="dot" style="background:${k === "pipelines" ? PRODUCT.gas : k === "wells" ? "#fde68a" : k === "open" ? "#94a3b8" : k === "opendc" ? "#f97316" : k === "fields" ? "transparent;border:1.5px dashed #7dd3fc" : k === "hcfields" ? "linear-gradient(90deg,#a3e635 50%,#f59e0b 50%)" : k === "owells" ? "#e2e8f0" : k === "gemlng" ? "#38bdf8" : k === "gasplants" ? "#fbbf24" : k === "gemfields" ? "linear-gradient(90deg,#a3e635 33%,#2dd4bf 33% 66%,#f59e0b 66%)" : "var(--accent)"}"></span>`,
+        () => { toggle(F.layers, k); if (k === "gemfields" && RF) F.layers.has(k) ? RF.gem.addTo(map) : map.removeLayer(RF.gem); if (k === "pipelines") drawPipes(); if (k === "wells") toggleWells(); if (k === "open" || k === "opendc") toggleOpen(); if (k === "fields") render(); if (k === "hcfields") toggleHcFields(); if (k === "owells") drawWells(true); }, n);
       fl.append(b);
     });
     Object.entries(TYPES).forEach(([k, [label]]) => {
@@ -150,7 +189,7 @@
     });
     Object.entries(STATUS).forEach(([k, s]) => {
       const n = FAC.filter((r) => (r.status || "unknown") === k).length;
-      if (n) $("#f-status").append(chip(s.label, true, `<span class="dot" style="background:${s.hex}"></span>`, () => toggle(F.status, k), n));
+      if (n) $("#f-status").append(chip(s.label, F.status.has(k), `<span class="dot" style="background:${s.hex}"></span>`, () => toggle(F.status, k), n));
     });
     buildCompanies();
     const counts = {}; FAC.forEach((r) => (counts[r.country] = (counts[r.country] || 0) + 1));
@@ -164,9 +203,10 @@
     $("#toggle-panel").onclick = () => $("#panel").classList.toggle("open");
     $("#reset").onclick = () => {
       F.comps = null; F.compQ = ""; $("#f-op-q").value = ""; drawCompanies();
-      F.types = new Set(Object.keys(TYPES)); F.status = new Set(Object.keys(STATUS)); F.country = ""; F.project = ""; F.q = "";
+      F.types = new Set(Object.keys(TYPES)); F.status = DEFAULT_STATUS(); F.country = ""; F.project = ""; F.q = "";
       fc.value = ""; fp.value = ""; $("#q").value = "";
-      document.querySelectorAll("#f-type .chip,#f-status .chip").forEach((b) => b.setAttribute("aria-pressed", "true"));
+      document.querySelectorAll("#f-type .chip").forEach((b) => b.setAttribute("aria-pressed", "true"));
+      document.querySelectorAll("#f-status .chip").forEach((b) => b.setAttribute("aria-pressed", b.textContent.startsWith(STATUS.cancelled.label) ? "false" : "true"));
       render(); drawPipes(); map.setView([0, 125], 3); closeDetail();
     };
   }
@@ -207,6 +247,8 @@
   }
   function buildSources() {
     $("#sources").innerHTML = `<b>About this data:</b> facility positions are approximate (field or site location) unless marked LIVE AIS; pipeline routes are schematic.
+      LNG terminals and oil &amp; gas fields: <a href="https://globalenergymonitor.org/" target="_blank" rel="noopener">Global Energy Monitor</a> (CC BY 4.0).
+      Gas processing plants: US EIA (public domain), NRCan / NACEI (Open Government Licence – Canada), © OpenStreetMap contributors (ODbL).
       Project figures cite their sources on each project card. Tanker activity is inferred from AIS (see each facility). Weather: Open-Meteo.
       Not affiliated with any operator. <a href="https://github.com/tandarra/rigmap" target="_blank" rel="noopener">Source &amp; data</a>`;
   }
@@ -394,6 +436,27 @@
       ${o.history.length ? `<details><summary class="small">Recent visits (${o.history.length})</summary>${o.history.map((c) => row(c, true)).join("")}</details>` : ""}
       <p class="muted small">Inferred from AIS: a tanker/LNG carrier stopped within 2 km (8 km if our facility position is approximate). Loading vs discharging is from reported draught change — crew-entered, so treat as a hint.</p>`;
   }
+  // Global Energy Monitor block: units / trains with their own status, and the GEM wiki page(s)
+  function gemHTML(r) {
+    const g = r.gem; if (!g) return "";
+    const units = (g.units || []).filter(Boolean);
+    return `<h4 class="sec">Global Energy Monitor${r.src ? "" : " (matched terminal)"}</h4>
+      ${g.terminals ? `<p class="muted small">${esc(g.terminals.join(" · "))}${g.cap_mtpa ? ` — operating capacity ${g.cap_mtpa} Mtpa` : ""}</p>` : ""}
+      ${units.length ? `<table class="units small"><tr><th>Unit</th><th>Status</th><th>Mtpa</th><th>Start</th></tr>${units.map(([n, s, c, y]) => `<tr><td>${esc(n)}</td><td>${esc(s)}</td><td>${c ?? "—"}</td><td>${esc(y || "—")}</td></tr>`).join("")}</table>` : ""}
+      <div class="links">${(g.wiki || []).filter(Boolean).map((w) => link("https://www.gem.wiki/" + w, "📘", "GEM wiki", decodeURIComponent(w).replace(/_/g, " "))).join("")}</div>
+      <p class="muted small">Source: Global Energy Monitor, ${esc(g.release || "Global Gas Infrastructure Tracker")} — CC BY 4.0.</p>`;
+  }
+  function srcHTML(r) {
+    if (!r.src) {   // hand-curated row: its own source links, plus the country folder it lives in
+      const urls = String(r.sources || "").split(/\s+/).filter((u) => /^https?:\/\//.test(u)), slugc = slug(r.country || "");
+      const host = (u) => { try { return new URL(u).hostname.replace("www.", ""); } catch (e) { return u; } };
+      return `<h4 class="sec">Source</h4><p class="small">${urls.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join(" · ") || "<span class=\"muted\">No source link yet</span>"}
+        <br><a href="https://github.com/tandarra/Rigmap/tree/main/data/countries/${esc(slugc)}" target="_blank" rel="noopener">RigMap catalogue · ${esc(r.country)}</a> <span class="muted">(CC BY 4.0 — corrections welcome)</span></p>`;
+    }
+    if (r.src !== "gp" || !r.srcInfo) return "";
+    const s = r.srcInfo;
+    return `<h4 class="sec">Source</h4><p class="small"><a href="${esc(s.href || s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a><br><span class="muted">${esc(s.license)} · not yet catalogued by hand — add it to its country folder on GitHub</span></p>`;
+  }
   function projectCard(p, compact) {
     if (!p) return "";
     const comps = FAC.filter((r) => r.project === p.id), pipes = PIPES.features.filter((x) => x.properties.project === p.id);
@@ -452,6 +515,7 @@
         <div class="pos">${pos}</div>
         <h4 class="sec">Weather &amp; sea state now</h4><div id="wx"></div>
         ${tankerHTML(r)}
+        ${gemHTML(r)}${srcHTML(r)}
         <h4 class="sec">Verify &amp; explore</h4>
         ${verifyLinks(r.lat, r.lon, r.name, floating, r.live?.mmsi || r.mmsi, r.imo, r.wiki)}
         ${p ? projectCard(p, true) : ""}

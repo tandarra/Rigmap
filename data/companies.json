@@ -61,6 +61,8 @@
   "name": "bp",
   "domain": "bp.com",
   "aliases": [
+   "BP Berau",
+   "BP Tangguh",
    "bp",
    "bpTT"
   ]
@@ -69,7 +71,9 @@
   "name": "Cenovus",
   "domain": "cenovus.com",
   "aliases": [
-   "Cenovus"
+   "Cenovus",
+   "Husky",
+   "Husky Oil"
   ]
  },
  "channel": {
@@ -97,7 +101,9 @@
   "name": "ConocoPhillips",
   "domain": "conocophillips.com",
   "aliases": [
-   "ConocoPhillips"
+   "ConocoPhillips",
+   "ConocoPhillips Alaska",
+   "ConocoPhillips Canada"
   ]
  },
  "energean": {
@@ -132,8 +138,12 @@
   "name": "ExxonMobil",
   "domain": "exxonmobil.com",
   "aliases": [
+   "Esso",
+   "Esso PNG",
+   "Exxon",
    "ExxonMobil",
-   "Esso"
+   "ExxonMobil PNG",
+   "XTO"
   ]
  },
  "flexgas": {
@@ -175,7 +185,8 @@
   "name": "INPEX",
   "domain": "inpex.com.au",
   "aliases": [
-   "INPEX"
+   "INPEX",
+   "INPEX Masela"
   ]
  },
  "jadestone": {
@@ -210,7 +221,8 @@
   "name": "Nigeria LNG",
   "domain": "nigerialng.com",
   "aliases": [
-   "NLNG"
+   "NLNG",
+   "Nigeria LNG"
   ]
  },
  "noc-qatar": {
@@ -261,6 +273,7 @@
   "domain": "ovintiv.com",
   "aliases": [
    "Encana",
+   "Encana Corporation",
    "Ovintiv"
   ]
  },
@@ -338,6 +351,7 @@
   "name": "Santos",
   "domain": "santos.com",
   "aliases": [
+   "Oil Search",
    "Santos"
   ]
  },
@@ -353,7 +367,11 @@
   "name": "Shell",
   "domain": "shell.com",
   "aliases": [
-   "Shell"
+   "Brunei Shell",
+   "Sarawak Shell",
+   "Shell",
+   "Shell Canada",
+   "Shell PLC"
   ]
  },
  "snam": {
@@ -431,7 +449,8 @@
   "name": "Woodside",
   "domain": "woodside.com",
   "aliases": [
-   "Woodside"
+   "Woodside",
+   "Woodside Energy"
   ]
  },
  "japex": {
@@ -541,6 +560,413 @@
   "domain": "harbourenergy.com",
   "aliases": [
    "Harbour Energy"
+  ]
+ },
+ "pertamina": {
+  "name": "Pertamina",
+  "domain": "pertamina.com",
+  "aliases": [
+   "Pertamina",
+   "PT Pertamina",
+   "JOB Pertamina"
+  ]
+ },
+ "medco": {
+  "name": "MedcoEnergi",
+  "domain": "medcoenergi.com",
+  "aliases": [
+   "Medco",
+   "MedcoEnergi",
+   "PT Medco"
+  ]
+ },
+ "badak-ngl": {
+  "name": "Badak NGL",
+  "domain": "badaklng.co.id",
+  "aliases": [
+   "PT Badak NGL",
+   "Badak NGL"
+  ]
+ },
+ "cheniere": {
+  "name": "Cheniere",
+  "domain": "cheniere.com",
+  "aliases": [
+   "Cheniere",
+   "Sabine Pass Liquefaction",
+   "Corpus Christi Liquefaction"
+  ]
+ },
+ "venture-global": {
+  "name": "Venture Global",
+  "domain": "ventureglobal.com",
+  "aliases": [
+   "Venture Global",
+   "Calcasieu Pass",
+   "Plaquemines LNG",
+   "CP2 LNG"
+  ]
+ },
+ "sempra": {
+  "name": "Sempra",
+  "domain": "sempra.com",
+  "aliases": [
+   "Sempra",
+   "Cameron LNG",
+   "Port Arthur LNG",
+   "Energía Costa Azul"
+  ]
+ },
+ "freeport-lng": {
+  "name": "Freeport LNG",
+  "domain": "freeportlng.com",
+  "aliases": [
+   "Freeport LNG"
+  ]
+ },
+ "kinder-morgan": {
+  "name": "Kinder Morgan",
+  "domain": "kindermorgan.com",
+  "aliases": [
+   "Kinder Morgan",
+   "Southern LNG",
+   "Elba Liquefaction"
+  ]
+ },
+ "golden-pass": {
+  "name": "Golden Pass LNG",
+  "domain": "goldenpasslng.com",
+  "aliases": [
+   "Golden Pass"
+  ]
+ },
+ "dominion": {
+  "name": "Cove Point LNG (BHE)",
+  "domain": "brkenergy.com",
+  "aliases": [
+   "Cove Point",
+   "Dominion"
+  ]
+ },
+ "nextdecade": {
+  "name": "NextDecade",
+  "domain": "next-decade.com",
+  "aliases": [
+   "NextDecade",
+   "Rio Grande LNG"
+  ]
+ },
+ "excelerate": {
+  "name": "Excelerate Energy",
+  "domain": "excelerateenergy.com",
+  "aliases": [
+   "Excelerate"
+  ]
+ },
+ "new-fortress": {
+  "name": "New Fortress Energy",
+  "domain": "newfortressenergy.com",
+  "aliases": [
+   "New Fortress"
+  ]
+ },
+ "hoegh": {
+  "name": "Höegh LNG",
+  "domain": "hoeghlng.com",
+  "aliases": [
+   "Höegh",
+   "Hoegh"
+  ]
+ },
+ "golar": {
+  "name": "Golar LNG",
+  "domain": "golarlng.com",
+  "aliases": [
+   "Golar"
+  ]
+ },
+ "hilcorp": {
+  "name": "Hilcorp",
+  "domain": "hilcorp.com",
+  "aliases": [
+   "Hilcorp",
+   "Harvest Alaska"
+  ]
+ },
+ "agdc": {
+  "name": "Alaska Gasline Development Corp",
+  "domain": "agdc.us",
+  "aliases": [
+   "Alaska Gasline Development",
+   "AGDC"
+  ]
+ },
+ "glenfarne": {
+  "name": "Glenfarne",
+  "domain": "glenfarne.com",
+  "aliases": [
+   "Glenfarne",
+   "Texas LNG",
+   "Magnolia LNG"
+  ]
+ },
+ "lng-canada": {
+  "name": "LNG Canada",
+  "domain": "lngcanada.ca",
+  "aliases": [
+   "LNG Canada"
+  ]
+ },
+ "woodfibre": {
+  "name": "Woodfibre LNG",
+  "domain": "woodfibrelng.ca",
+  "aliases": [
+   "Woodfibre"
+  ]
+ },
+ "cedar-lng": {
+  "name": "Cedar LNG",
+  "domain": "cedarlng.com",
+  "aliases": [
+   "Cedar LNG"
+  ]
+ },
+ "fortisbc": {
+  "name": "FortisBC",
+  "domain": "fortisbc.com",
+  "aliases": [
+   "FortisBC"
+  ]
+ },
+ "enbridge": {
+  "name": "Enbridge",
+  "domain": "enbridge.com",
+  "aliases": [
+   "Enbridge",
+   "Spectra Energy",
+   "Westcoast Energy"
+  ]
+ },
+ "tc-energy": {
+  "name": "TC Energy",
+  "domain": "tcenergy.com",
+  "aliases": [
+   "TC Energy",
+   "TransCanada"
+  ]
+ },
+ "williams": {
+  "name": "Williams",
+  "domain": "williams.com",
+  "aliases": [
+   "Williams",
+   "Williams Field Services",
+   "Williams Partners"
+  ]
+ },
+ "enterprise": {
+  "name": "Enterprise Products",
+  "domain": "enterpriseproducts.com",
+  "aliases": [
+   "Enterprise Products",
+   "Enterprise Gas Processing"
+  ]
+ },
+ "targa": {
+  "name": "Targa Resources",
+  "domain": "targaresources.com",
+  "aliases": [
+   "Targa"
+  ]
+ },
+ "dcp": {
+  "name": "DCP Midstream",
+  "domain": "dcpmidstream.com",
+  "aliases": [
+   "DCP",
+   "DCP Midstream"
+  ]
+ },
+ "kinetik": {
+  "name": "Kinetik",
+  "domain": "kinetik.com",
+  "aliases": [
+   "Kinetik",
+   "EagleClaw",
+   "Altus Midstream"
+  ]
+ },
+ "energy-transfer": {
+  "name": "Energy Transfer",
+  "domain": "energytransfer.com",
+  "aliases": [
+   "Energy Transfer",
+   "Regency Field Services",
+   "Lake Charles LNG",
+   "ETC Texas",
+   "Enable"
+  ]
+ },
+ "oneok": {
+  "name": "ONEOK",
+  "domain": "oneok.com",
+  "aliases": [
+   "ONEOK"
+  ]
+ },
+ "mplx": {
+  "name": "MPLX (MarkWest)",
+  "domain": "mplx.com",
+  "aliases": [
+   "MPLX",
+   "MarkWest"
+  ]
+ },
+ "western-midstream": {
+  "name": "Western Midstream",
+  "domain": "westernmidstream.com",
+  "aliases": [
+   "Western Midstream",
+   "Western Gas"
+  ]
+ },
+ "enlink": {
+  "name": "EnLink Midstream",
+  "domain": "enlink.com",
+  "aliases": [
+   "EnLink"
+  ]
+ },
+ "keyera": {
+  "name": "Keyera",
+  "domain": "keyera.com",
+  "aliases": [
+   "Keyera"
+  ]
+ },
+ "pembina": {
+  "name": "Pembina",
+  "domain": "pembina.com",
+  "aliases": [
+   "Pembina"
+  ]
+ },
+ "altagas": {
+  "name": "AltaGas",
+  "domain": "altagas.ca",
+  "aliases": [
+   "AltaGas"
+  ]
+ },
+ "tidewater": {
+  "name": "Tidewater Midstream",
+  "domain": "tidewatermidstream.com",
+  "aliases": [
+   "Tidewater Midstream"
+  ]
+ },
+ "cnrl": {
+  "name": "Canadian Natural",
+  "domain": "cnrl.com",
+  "aliases": [
+   "Canadian Natural",
+   "CNRL"
+  ]
+ },
+ "tourmaline": {
+  "name": "Tourmaline Oil",
+  "domain": "tourmalineoil.com",
+  "aliases": [
+   "Tourmaline"
+  ]
+ },
+ "arc": {
+  "name": "ARC Resources",
+  "domain": "arcresources.com",
+  "aliases": [
+   "ARC Resources"
+  ]
+ },
+ "taqa": {
+  "name": "TAQA",
+  "domain": "taqa.com",
+  "aliases": [
+   "TAQA"
+  ]
+ },
+ "kogas": {
+  "name": "KOGAS",
+  "domain": "kogas.or.kr",
+  "aliases": [
+   "Korea Gas"
+  ]
+ },
+ "sinopec": {
+  "name": "Sinopec",
+  "domain": "sinopec.com",
+  "aliases": [
+   "China Petrochemical",
+   "Sinopec"
+  ]
+ },
+ "pipechina": {
+  "name": "PipeChina",
+  "domain": "pipechina.com.cn",
+  "aliases": [
+   "National Petroleum and Natural Gas Pipeline Network"
+  ]
+ },
+ "petrochina": {
+  "name": "PetroChina / CNPC",
+  "domain": "petrochina.com.cn",
+  "aliases": [
+   "PetroChina",
+   "China National Petroleum",
+   "Kunlun Energy"
+  ]
+ },
+ "sonatrach": {
+  "name": "Sonatrach",
+  "domain": "sonatrach.com",
+  "aliases": [
+   "Sonatrach"
+  ]
+ },
+ "enagas": {
+  "name": "Enagás",
+  "domain": "enagas.es",
+  "aliases": [
+   "Enagás",
+   "Enagas"
+  ]
+ },
+ "tokyo-gas": {
+  "name": "Tokyo Gas",
+  "domain": "tokyo-gas.co.jp",
+  "aliases": [
+   "Tokyo Gas"
+  ]
+ },
+ "jera": {
+  "name": "JERA",
+  "domain": "jera.co.jp",
+  "aliases": [
+   "JERA",
+   "Chubu Electric"
+  ]
+ },
+ "petronet": {
+  "name": "Petronet LNG",
+  "domain": "petronetlng.in",
+  "aliases": [
+   "Petronet"
+  ]
+ },
+ "cpc-taiwan": {
+  "name": "CPC Corporation",
+  "domain": "cpc.com.tw",
+  "aliases": [
+   "CPC Corporation"
   ]
  }
 }

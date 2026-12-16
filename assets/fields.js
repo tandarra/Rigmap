@@ -3,7 +3,9 @@
    - "Oil & gas fields (Wikidata)": ~6,600 fields, gas fields, refineries, LNG terminals and platforms worldwide (CC0),
      labelled by name once zoomed in, so you can see which field a rig or platform sits on.
    - "Field outlines from government registers": reservoir polygons from data/fields_open.geojson.
-   Both load lazily the first time they are switched on. */
+   - "Oil & gas fields (Global Energy Monitor)": ~7,400 GOGET field points + ~1,100 simplified outlines (CC BY 4.0),
+     data/gem_fields.json and data/gem_field_outlines.json (outlines load once zoomed in to 5+).
+   All load lazily the first time they are switched on. */
 (() => {
   "use strict";
   const KIND = {
@@ -52,6 +54,56 @@
     });
     wdGroup.on("remove", () => { wdOn = false; wd.clearLayers(); wdLabels.clearLayers(); });
     map.on("moveend", draw);
+
+
+    // ---- Global Energy Monitor oil & gas fields (GOGET, CC BY 4.0): points + simplified outlines, lazy-loaded ----
+    const GF = { o: ["Oil field", "#a3e635"], g: ["Gas field", "#f59e0b"], og: ["Oil & gas field", "#2dd4bf"], gc: ["Gas / condensate field", "#f472b6"] };
+    const GST = { operating: "Producing", discovered: "Discovered (undeveloped)", "in-development": "In development", mothballed: "Mothballed / shut in",
+      abandoned: "Abandoned", decommissioning: "Decommissioning", cancelled: "Cancelled", exploration: "Exploration", "underground gas storage": "Underground gas storage", "": "Status not stated" };
+    // "Prudhoe Bay Oil and Gas Field" -> "Prudhoe Bay" for map labels (full name stays in the popup)
+    const shortName = (n) => String(n).replace(/^\[[^\]]*\]\s*-\s*/, "").replace(/\s+(?:(?:oil|gas|condensate|and|&|non-associated|associated)\s+)*(?:field|fields|asset|project|unit)$/i, "") || n;
+    const gemG = L.layerGroup(), gemPts = L.layerGroup(), gemOl = L.layerGroup(), gemLbl = L.layerGroup();
+    let GEMF = null, GEMO = null, gemOn = false, gemOlLoading = false;
+    const gemPopup = (i) => {
+      const [lat, lon, name, fuel, st, onoff, op, start, country, sub, prod, wiki, kind] = GEMF.rows[i], f = GF[fuel] || ["Field", "#94a3b8"], src = GEMF.source || {};
+      return `<b>${esc(name)}</b>${kind === "p" ? " <small>(project)</small>" : ""}<br><span style="color:${f[1]}">● ${esc(f[0])}</span> · ${esc(GST[st] ?? st)}
+        <br>${onoff === "off" ? "Offshore" : onoff === "on" ? "Onshore" : "On/offshore not stated"} · ${esc(sub ? sub + ", " : "")}${esc(country)}
+        ${op ? "<br>Operator: " + esc(op) : ""}${start ? "<br>Production start: " + esc(start) : ""}${prod ? `<br><span class="small">Production: ${esc(prod)}</span>` : ""}
+        <br>${wiki ? `<a href="${esc(/^https?:/.test(wiki) ? wiki : (src.wiki || "https://www.gem.wiki/") + wiki)}" target="_blank" rel="noopener">GEM wiki page</a> · ` : ""}<a href="${esc(src.url)}" target="_blank" rel="noopener">Source: Global Energy Monitor</a>
+        <br><span style="font:11px monospace">CC BY 4.0 — ${esc(GEMF.release || "GOGET")}</span>`;
+    };
+    const drawGem = async () => {
+      gemPts.clearLayers(); gemLbl.clearLayers();
+      if (!gemOn || !GEMF) return;
+      const z = map.getZoom(), v = map.getBounds().pad(0.15);
+      let labels = 0;
+      const inView = GEMF.rows.filter((r) => v.contains([r[0], r[1]])).length, labelOK = z >= 7 && (inView < 220 || z >= 10);
+      GEMF.rows.forEach((r, i) => {
+        const [lat, lon, name, fuel, st] = r;
+        if (!v.contains([lat, lon])) return;
+        const c = (GF[fuel] || ["", "#94a3b8"])[1], dead = /abandon|decommission|cancel|mothball/.test(st), undev = /discover|explor|develop/.test(st);
+        L.circleMarker([lat, lon], { renderer: canvas, pane: "fieldPane", radius: z >= 8 ? 5.5 : z >= 5 ? 3.6 : 2.4, weight: undev || dead ? 1.6 : 0.8,
+          color: undev || dead ? c : "#0b1220", fillColor: c, fillOpacity: dead ? 0 : undev ? 0.25 : 0.85, gi: i })
+          .bindPopup(() => gemPopup(i)).addTo(gemPts);
+        if (labelOK && labels < 140) { labels++; L.tooltip({ permanent: true, direction: "right", className: "wd-label", offset: [6, 0], interactive: false }).setLatLng([lat, lon]).setContent(esc(shortName(name))).addTo(gemLbl); }
+      });
+      if (z >= 5 && !GEMO && !gemOlLoading) {
+        gemOlLoading = true;
+        GEMO = (opts.embed && opts.embed.gemOutlines) || (await get(base + "data/gem_field_outlines.json")) || { outlines: [] };
+        GEMO.outlines.forEach(([i, polys]) => { const c = (GF[GEMF.rows[i]?.[3]] || ["", "#94a3b8"])[1];
+          L.polygon(polys, { pane: "fieldPane", renderer: canvas, color: c, weight: 1, opacity: 0.8, fillColor: c, fillOpacity: 0.12 }).bindPopup(() => gemPopup(i)).addTo(gemOl); });
+      }
+      if (GEMO) { if (z >= 5) gemOl.addTo(gemG); else gemG.removeLayer(gemOl); }
+    };
+    gemG.addLayer(gemPts); gemG.addLayer(gemLbl);
+    gemG.on("add", async () => {
+      gemOn = true;
+      if (!GEMF) GEMF = (opts.embed && opts.embed.gemFields) || (await get(base + "data/gem_fields.json")) || { rows: [] };
+      map.attributionControl.addAttribution("Fields: Global Energy Monitor (CC BY 4.0)");
+      drawGem();
+    });
+    gemG.on("remove", () => { gemOn = false; gemPts.clearLayers(); gemLbl.clearLayers(); });
+    map.on("moveend", () => gemOn && drawGem());
 
     // ---- reservoir outlines ----
     const ol = L.layerGroup(), olLabels = L.layerGroup();
@@ -125,6 +177,7 @@
     bases.on("remove", () => { baseLabels.clearLayers(); map.removeLayer(baseLabels); });
     map.on("zoomend", drawBaseLabels);
 
+    if (opts.gem !== false) ctl.addOverlay(gemG, "Oil & gas fields (Global Energy Monitor)");
     if (opts.wikidata !== false) ctl.addOverlay(wdGroup, "Oil & gas fields (Wikidata)");
     if (opts.bases !== false) ctl.addOverlay(bases, "Supply bases & heliports");
     if (opts.basesOn) bases.addTo(map);
@@ -132,7 +185,8 @@
     if (opts.outlines) ctl.addOverlay(ol, "Field outlines (official data)");
     if (opts.wikidataOn) wdGroup.addTo(map);
     if (opts.outlinesOn) ol.addTo(map);
-    return { wikidata: wdGroup, outlines: ol, wells: wl, bases, wellsIndex: () => (WIDX ? Promise.resolve(WIDX) : get(base + "data/wells/index.json").then((x) => (WIDX = x))) };
+    if (opts.gemOn) gemG.addTo(map);
+    return { gem: gemG, wikidata: wdGroup, outlines: ol, wells: wl, bases, wellsIndex: () => (WIDX ? Promise.resolve(WIDX) : get(base + "data/wells/index.json").then((x) => (WIDX = x))) };
   }
   window.RigFields = { attach };
 })();

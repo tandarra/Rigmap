@@ -135,7 +135,7 @@
   function buildMapLayers() {
     const box = $("#f-maplayers");
     if (!box || !FIELDS) { box && box.closest("section").remove(); return; }
-    [["wikidata", "Oil & gas fields", "#a3e635"], ["outlines", "Field outlines (official data)", "#2dd4bf"], ["wells", "Oil & gas wells", "#e2e8f0"], ["bases", "Supply bases & heliports", "#38bdf8"]].forEach(([k, label, col]) => {
+    [["wikidata", "Oil & gas fields", "#a3e635"], ["gem", "Oil & gas fields (Global Energy Monitor)", "#2dd4bf"], ["outlines", "Field outlines (official data)", "#2dd4bf"], ["wells", "Oil & gas wells", "#e2e8f0"], ["bases", "Supply bases & heliports", "#38bdf8"]].forEach(([k, label, col]) => {
       const lay = FIELDS[k], b = document.createElement("button");
       b.className = "chip"; b.setAttribute("aria-pressed", map.hasLayer(lay));
       b.innerHTML = `<span class="dot" style="background:${col}"></span>${label}`;
@@ -151,7 +151,7 @@
       };
       box.append(b);
     });
-    map.on("overlayadd overlayremove", () => box.querySelectorAll(".chip").forEach((b, i) => b.setAttribute("aria-pressed", map.hasLayer(FIELDS[["wikidata", "outlines", "wells", "bases"][i]]))));
+    map.on("overlayadd overlayremove", () => box.querySelectorAll(".chip").forEach((b, i) => b.setAttribute("aria-pressed", map.hasLayer(FIELDS[["wikidata", "gem", "outlines", "wells", "bases"][i]]))));
   }
   function toast(msg) {
     let t = $("#toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; document.body.append(t); }

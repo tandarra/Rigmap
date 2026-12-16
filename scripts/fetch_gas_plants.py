@@ -11,7 +11,7 @@ Sources (each optional — a failing source keeps its rows from the previous fil
 Rows within 2 km of a hand-curated facility (data/countries/) or of an earlier source are dropped (curated wins).
 
 Row format: [lat, lon, name, operator, status, capacity, country, state, source_index, ref, kind]
-  status = producing | idle | decommissioned | unknown ;  kind = gas_plant | cpf | compressor | terminal
+  status = producing | idle | decommissioned | unknown ;  kind = gas_plant | cpf | compressor | terminal | refinery | platform
 """
 import csv, json, math, pathlib, re, sys, time
 import requests
@@ -222,17 +222,29 @@ def overpass(q, label):
 
 def osm_kind(name, tags):
     t = (name + " " + " ".join(f"{k}={v}" for k, v in tags.items())).lower()
-    if re.search(r"compress", t):
+    if tags.get("seamark:type") == "platform" or tags.get("man_made") == "offshore_platform":
+        return "platform"
+    if re.search(r"refiner|kilang", t):
+        return "refinery"
+    if re.search(r"compress|pump(ing)? station", t):
         return "compressor"
     if re.search(r"terminal|tank farm|storage", t):
         return "terminal"
-    if re.search(r"central processing|cpf|production (facility|center|centre)|flow ?station|gathering|oil", t):
-        return "cpf"
-    return "gas_plant"
+    if re.search(r"gas (plant|processing|conditioning|treat)|lng|central gas", t):
+        return "gas_plant"
+    return "cpf"
 
 
-SKIP = re.compile(r"\b(school|camp|airport|airstrip|hotel|office|warehouse|yard|workshop|power station|substation|water|waste|cement|sawmill|timber|"
-                  r"palm|rubber|sugar|brick|quarry|fish|food|garment|textile|rice|coffee|church|clinic|police|market|shop)\b", re.I)
+# keep a feature only if it is clearly oil & gas: an oil/gas industrial tag, or an unambiguous name
+OILGAS_TAG = re.compile(r"^(oil|gas|oil_gas|oil_and_gas|natural_gas|petroleum|lng|gas_processing|wellsite|refinery)$", re.I)
+STRONG = re.compile(r"gas (plant|processing|conditioning|treatment|facilit)|\blng\b|production facilit|processing facilit|central (processing|production|gas|facilit)|"
+                    r"\bcpf\b|gathering (station|center|centre)|flow ?station|oil ?field|ladang minyak|pump(ing)? station|compressor station|oil terminal|"
+                    r"crude|refiner|kilang|terminal bbm|fuel terminal|tank farm", re.I)
+SKIP = re.compile(r"\b(school|camp|airport|airstrip|hotel|office|warehouse|yard|workshop|power station|substation|water|waste|landfill|recycl|cement|sawmill|"
+                  r"timber|palm|rubber|sugar|brick|quarry|fish|food|garment|textile|rice|coffee|church|clinic|police|market|shop|plaza|container|cargo|"
+                  r"peti kemas|pelindo|banjir|bisnis|agrindustri|samator|emporium|sgs|marine terminal|petro marine)\b", re.I)
+
+
 prev_osm = {}
 for r in prev.get("rows", []):
     if r[8] == 2:
@@ -250,10 +262,8 @@ for label, box in BOXES.items():
         c = e.get("center") or e
         if not name or c.get("lat") is None or SKIP.search(name):
             continue
-        if (tg.get("landuse") == "industrial" or tg.get("power") == "plant" or tg.get("man_made") == "works") and not re.search(NAME_RX, name, re.I) \
-                and not re.search(r"oil|gas|petrol|lng", tg.get("industrial", "") + tg.get("product", "") + tg.get("plant:source", ""), re.I):
-            continue
-        if tg.get("power") == "plant" and not re.search(r"gas plant|central gas|production|processing", name, re.I):
+        tagged = bool(OILGAS_TAG.match(tg.get("industrial", ""))) or bool(re.search(r"oil|gas|petrol", tg.get("product", "") + tg.get("substance", ""), re.I))
+        if not (tagged or STRONG.search(name)):
             continue
         status = "decommissioned" if re.search(r"disused|abandoned|demolished", " ".join(tg.keys()) + " " + tg.get("operational_status", ""), re.I) else "producing"
         rows.append([round(c["lat"], 5), round(c["lon"], 5), name, tg.get("operator", ""), status, tg.get("capacity", ""),
@@ -270,9 +280,18 @@ for f in sorted((ROOT / "data/countries").glob("*/facilities.csv")):
             cur.append((float(r["lat"]), float(r["lon"])))
         except (TypeError, ValueError):
             pass
+gem = []   # GEM LNG terminals (data/gem_lng.json) — an OSM "LNG plant" there is the same site
+try:
+    g = json.loads((ROOT / "data/gem_lng.json").read_text())
+    ix = {c: i for i, c in enumerate(g["columns"])}
+    gem = [(x[ix["lat"]], x[ix["lon"]]) for x in g["rows"]]
+except Exception as e:
+    print("no gem_lng.json:", e)
 kept = []
 for r in rows:
     if any(abs(r[0] - la) < 0.03 and km(r[0], r[1], la, lo) < 2 for la, lo in cur):
+        continue
+    if r[8] == 2 and any(abs(r[0] - la) < 0.05 and km(r[0], r[1], la, lo) < 4 for la, lo in gem):
         continue
     if any(abs(r[0] - k[0]) < 0.03 and km(r[0], r[1], k[0], k[1]) < (2 if r[8] == 2 else 0.3) and (r[8] == 2 or k[2] == r[2]) for k in kept):
         continue
