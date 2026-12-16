@@ -190,11 +190,11 @@ for si in (0, 1):
 
 # ---------------- 2. OpenStreetMap
 NAME_RX = r"(gas|lng|plant|processing|production|facility|flow ?station|gathering|cpf|central|compress|conditioning|treat|separat|manifold|terminal|oil|kilang|stasiun|pengumpul|blok|lapangan)"
-BODY = ('nwr["man_made"="works"]["name"];'
-        'nwr["industrial"~"^(oil|gas|oil_gas|natural_gas|petroleum|lng|gas_processing|oil_and_gas)$"]["name"];'
-        'nwr["landuse"="industrial"]["name"~"' + NAME_RX + '",i];'
-        'nwr["man_made"~"^(petroleum_well_cluster|gasometer|pumping_station|compressor_station)$"]["name"];'
-        'nwr["power"="plant"]["name"~"(gas plant|central gas|production)",i];')
+# light query (no regex on the server — the public mirrors are overloaded); names are filtered here instead
+BODY = ('nwr["man_made"~"^(works|petroleum_well_cluster|compressor_station|pumping_station)$"]["name"];'
+        'nwr["industrial"]["name"];'
+        'way["landuse"="industrial"]["name"];'
+        'nwr["power"="plant"]["name"];')
 
 
 def overpass(q, label):
@@ -238,7 +238,7 @@ for r in prev.get("rows", []):
     if r[8] == 2:
         prev_osm.setdefault(r[7], []).append(r)
 for label, box in BOXES.items():
-    els = overpass(f"[out:json][timeout:90][bbox:{box}];({BODY});out center tags;", label)
+    els = overpass(f"[out:json][timeout:60][bbox:{box}];({BODY});out center tags;", label)
     if els is None:
         rows += prev_osm.get(label, [])
         print(f"  {label}: kept {len(prev_osm.get(label, []))} rows from the previous file")
@@ -250,7 +250,10 @@ for label, box in BOXES.items():
         c = e.get("center") or e
         if not name or c.get("lat") is None or SKIP.search(name):
             continue
-        if tg.get("landuse") == "industrial" and not re.search(NAME_RX, name, re.I):
+        if (tg.get("landuse") == "industrial" or tg.get("power") == "plant" or tg.get("man_made") == "works") and not re.search(NAME_RX, name, re.I) \
+                and not re.search(r"oil|gas|petrol|lng", tg.get("industrial", "") + tg.get("product", "") + tg.get("plant:source", ""), re.I):
+            continue
+        if tg.get("power") == "plant" and not re.search(r"gas plant|central gas|production|processing", name, re.I):
             continue
         status = "decommissioned" if re.search(r"disused|abandoned|demolished", " ".join(tg.keys()) + " " + tg.get("operational_status", ""), re.I) else "producing"
         rows.append([round(c["lat"], 5), round(c["lon"], 5), name, tg.get("operator", ""), status, tg.get("capacity", ""),
