@@ -1,0 +1,42 @@
+# Onshore gas processing plants & production facilities (EIA, NRCan/NACEI, OpenStreetMap) -> data/gas_plants.json
+# and the Global Energy Monitor oil & gas trackers (LNG terminals, GOGET fields) -> data/gem_*.json
+name: Gas plants, LNG terminals & GEM fields
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 3 8 * *"   # monthly
+  push:
+    branches: [main]
+    paths: ["scripts/fetch_gas_plants.py", "scripts/fetch_gem_oilgas.py", "data/gem-oilgas/*.xlsx", ".github/workflows/gas-plants.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gas-plants-commit
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pandas openpyxl shapely
+      - name: GEM trackers (LNG terminals, oil & gas fields)
+        run: python scripts/fetch_gem_oilgas.py
+      - name: Gas processing plants (EIA, NACEI, OSM)
+        run: python scripts/fetch_gas_plants.py
+        continue-on-error: true
+      - name: Commit if changed
+        run: |
+          git config user.name "rigmap-bot"
+          git config user.email "rigmap-bot@users.noreply.github.com"
+          git add data/gas_plants.json data/gem_lng.json data/gem_fields.json data/gem_field_outlines.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Gas plants / GEM oil & gas update $(date -u +%Y-%m-%d)"
+          git pull --rebase && git push
