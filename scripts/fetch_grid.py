@@ -112,7 +112,7 @@ EC = {
     "se": ("Sweden", ["Sweden"], 62.0, 15.5), "no": ("Norway", ["Norway"], 61.5, 9.0), "fi": ("Finland", ["Finland"], 63.5, 26.5),
     "ee": ("Estonia", ["Estonia"], 58.7, 25.5), "lv": ("Latvia", ["Latvia"], 56.9, 24.9), "lt": ("Lithuania", ["Lithuania"], 55.3, 23.9),
     "si": ("Slovenia", ["Slovenia"], 46.1, 14.8), "hr": ("Croatia", ["Croatia"], 45.3, 16.0), "rs": ("Serbia", ["Serbia"], 44.0, 20.9),
-    "ba": ("Bosnia and Herzegovina", ["Bosnia and Herzegovina"], 44.2, 17.8), "me": ("Montenegro", ["Montenegro"], 42.8, 19.3),
+    "ba": ("Bosnia and Herzegovina", ["Bosnia and Herzegovina"], 44.2, 17.8), 
     "mk": ("North Macedonia", ["North Macedonia", "Macedonia"], 41.6, 21.7), "al": ("Albania", ["Albania"], 41.1, 20.1),
     "xk": ("Kosovo", ["Kosovo"], 42.6, 20.9), "lu": ("Luxembourg", ["Luxembourg"], 49.8, 6.1), "cy": ("Cyprus", ["Cyprus"], 35.0, 33.2),
     "ua": ("Ukraine", ["Ukraine"], 49.0, 31.4), "md": ("Moldova", ["Moldova"], 47.2, 28.5), "ge": ("Georgia", ["Georgia"], 42.2, 43.5),
@@ -349,7 +349,7 @@ def aemo_nem():
     links = [{"name": NEM_IC.get(r["INTERCONNECTORID"], r["INTERCONNECTORID"]), "mw": num(r.get("METEREDMWFLOW") or r.get("MWFLOW")),
               "note": "positive = flow from the first-named region to the second"}
              for r in t.get("DISPATCH.INTERCONNECTORRES", []) if r.get("INTERVENTION", "0") == "0"]
-    g = {"ts": iso(ts), "load": L, "gen": G, "net_import": 0, "fuels": {}, "regions": regions,
+    g = {"ts": iso(ts), "load": L, "gen": G, "net_import": 0, "fuels": {}, "regions": regions, "price_unit": "A$/MWh",
          "load_note": "Operational demand (TOTALDEMAND) summed over the five NEM regions. Rooftop solar is behind the meter and not counted, so midday demand looks low.",
          "gen_note": "Dispatchable (scheduled + semi-scheduled) generation from AEMO's 5-minute dispatch. This feed has no fuel split.",
          "net_import_note": "The NEM has no links to other grids; regional net flows are shown per region (+ = importing from neighbours).",
@@ -454,6 +454,8 @@ def ercot():
     log("  ERCOT last interval:", tlast, json.dumps(ivs[tlast])[:400])
     fuels = {}
     for k, v in ivs[tlast].items():
+        if "charging" in k.lower():   # 'Power Storage' is already the net of charging and discharging
+            continue
         addf(fuels, ER_FUEL.get(k.lower().strip(), "Other"), num(v.get("gen") if isinstance(v, dict) else v))
     ts = datetime.fromisoformat(tlast)
     load = None
@@ -577,7 +579,20 @@ def ieso():
     t0 = datetime.fromisoformat(date).replace(tzinfo=timezone(timedelta(hours=-5))) + timedelta(hours=hr)
     load = None
     try:
-        dm = get("https://reports-public.ieso.ca/public/Demand/PUB_Demand.csv").text.splitlines()
+        rz = get("https://reports-public.ieso.ca/public/RealtimeDemandZonal/PUB_RealtimeDemandZonal.csv").text.splitlines()
+        log("  IESO realtime zonal head:", rz[:4], rz[-2:])
+        hdr = next((l.split(",") for l in rz if l.lower().startswith("date,")), None)
+        rows = [l.split(",") for l in rz if re.match(r"^\d{4}-\d{2}-\d{2},", l)]
+        if hdr and rows:
+            col = next(i for i, h in enumerate(hdr) if "ontario" in h.lower())
+            hcol = next(i for i, h in enumerate(hdr) if h.strip().lower() == "hour")
+            hour_rows = [r for r in rows if r[0] == date and int(r[hcol]) == hr and num(r[col]) is not None]
+            if hour_rows:
+                load = sum(num(r[col]) for r in hour_rows) / len(hour_rows)
+    except Exception as e:  # noqa: BLE001
+        log("  IESO realtime zonal failed:", e)
+    try:
+        dm = [] if load is not None else get("https://reports-public.ieso.ca/public/Demand/PUB_Demand.csv").text.splitlines()
         rows = [l.split(",") for l in dm if re.match(r"^\d{4}-\d{2}-\d{2},", l)]
         log("  IESO demand last rows:", rows[-2:])
         for r in rows:
@@ -612,19 +627,22 @@ def aeso():
             ts = iso(datetime.strptime(m.group(1).strip(), "%b %d, %Y %H:%M").replace(tzinfo=ZoneInfo("America/Edmonton")))
         except ValueError:
             log("  AESO time parse:", m.group(1))
-    fuels = {}
-    sec = re.search(r"GENERATION\s*\|(.*?)\|\s*INTERCHANGE", txt, re.S | re.I)
-    if sec:
-        for f, tng in re.findall(r"\|\s*(GAS|HYDRO|ENERGY STORAGE|SOLAR|WIND|OTHER|DUAL FUEL|COAL)\s*\|\s*-?[\d,]+\s*\|\s*(-?[\d,]+)", "|" + sec.group(1), re.I):
-            addf(fuels, {"GAS": "Gas", "HYDRO": "Hydro", "ENERGY STORAGE": "Storage", "SOLAR": "Solar", "WIND": "Wind", "OTHER": "Other",
-                         "DUAL FUEL": "Gas", "COAL": "Coal"}[f.upper()], num(tng))
+    fuels, seen = {}, set()
+    AB = {"WIND": "Wind", "SOLAR": "Solar", "HYDRO": "Hydro", "ENERGY STORAGE": "Storage", "COMBINED CYCLE": "Gas", "SIMPLE CYCLE": "Gas",
+          "GAS FIRED STEAM": "Gas", "COGENERATION": "Gas", "DUAL FUEL": "Gas", "GAS": "Gas", "COAL": "Coal", "BIOMASS AND OTHER": "Biomass", "OTHER": "Other"}
+    for f, tng in re.findall(r"\|\s*([A-Z][A-Z &]+?)\s*\|\s*-?[\d,]+\s*\|\s*(-?[\d,]+)\s*\|", txt):
+        if f in AB and f not in seen:
+            seen.add(f)
+            addf(fuels, AB[f], num(tng))
+    sec = None
     links = []
     for name in ("British Columbia", "Montana", "Saskatchewan"):
         v = val(name)
         if v is not None:
             links.append({"name": name, "mw": -v})  # AESO: positive = export
     log(f"  AESO parsed load={load} gen={gen} ni={ni} fuels={fuels} links={links}")
-    log("  AESO generation section:", (sec.group(1) if sec else txt)[:900])
+    if len(seen) < 4:
+        log("  AESO text sample:", txt[:2500])
     if load is None:
         log("  AESO text sample:", txt[:1500])
         raise ValueError("could not read AIL")
