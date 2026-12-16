@@ -31,6 +31,7 @@ SOURCES = [
     {"name": "OpenStreetMap (railways)", "license": "ODbL — © OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright"},
     {"name": "RigMap curated ports (approximate)", "license": "CC0", "url": "https://github.com/tandarra/rigmap"},
     {"name": "RigMap curated mines (data/mines_curated.csv)", "license": "CC0", "url": "https://github.com/tandarra/rigmap/blob/main/data/mines_curated.csv"},
+    {"name": "Global Energy Monitor — Global Iron Ore Mines Tracker and Global Coal Mine Tracker", "license": "CC BY 4.0", "url": "https://globalenergymonitor.org/"},
 ]
 COMMS = ["Iron ore", "Coal", "Gold", "Copper", "Lithium", "Nickel", "Bauxite", "Uranium", "Rare earths", "Zinc / lead", "Silver", "Diamonds", "Mineral sands", "Other"]
 # order matters: first match wins for the primary commodity
@@ -598,9 +599,64 @@ PORTS = [
 ports = [[la, lo, n, c, 1] for la, lo, n, c in PORTS]
 
 
-# ---------- 6. curated mines (fills gaps in Wikidata/OSM; replaces near-duplicates) ----------
 def _tok(n):
-    return set(re.findall(r"[a-z]{3,}", n.lower())) - {"mine", "mines", "mining", "the", "and", "project", "opencast", "pit"}
+    return set(re.findall(r"[a-z]{3,}", (n or "").lower())) - {"mine", "mines", "mining", "the", "and", "project", "opencast", "pit", "coal", "iron", "ore"}
+
+
+# ---------- 7. Global Energy Monitor mine trackers (data/gem-mining/*.xlsx; CC BY 4.0) ----------
+def _gem_status(st):
+    st = (st or "").lower()
+    return "o" if st.startswith("operat") else "p" if re.search(r"propos|develop|construct|permit|explor", st) else "c" if re.search(r"mothball|retired|closed|idle", st) else None
+def _owner(x):
+    return re.sub(r"\s*\[[\d.]+%\]", "", (x or "").split(";")[0]).strip()
+try:
+    import openpyxl, glob
+    gem_n = gem_m = 0
+    for path in sorted(glob.glob(str(ROOT / "data/gem-mining/*.xlsx"))):
+        wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+        for ws in wb.worksheets:
+            it = ws.iter_rows(values_only=True)
+            hdr = [str(h or "").strip() for h in (next(it, None) or [])]
+            if not ({"Coordinates", "Latitude"} & set(hdr)):
+                continue
+            iron = "Coordinates" in hdr
+            for row in it:
+                r = dict(zip(hdr, row))
+                try:
+                    if iron:
+                        la, lo = [float(x) for x in str(r["Coordinates"]).split(",")[:2]]
+                    else:
+                        la, lo = float(r["Latitude"]), float(r["Longitude"])
+                except (TypeError, ValueError, KeyError):
+                    continue
+                st = _gem_status(r.get("Operating status") if iron else (r.get("Status") or ("closed" if ws.title.lower().startswith("closed") else "")))
+                if not st:
+                    continue
+                name = (r.get("Asset name (English)") if iron else r.get("Mine Name")) or ""
+                comm = "Iron ore" if iron else "Coal"
+                prods = "" if iron else (r.get("Coal Type") or "")
+                op = _owner(r.get("Owner (English)") if iron else r.get("Owners"))
+                par = _owner(r.get("Parent (English)") if iron else r.get("Parent Company"))
+                start = str(r.get("Start date") if iron else r.get("Opening Year") or "")[:4]
+                end = str(r.get("Stop date") if iron else r.get("Closing Year") or "")[:4]
+                gid = str(r.get("GEM asset ID") or r.get("GEM Mine ID") or name)
+                wiki = r.get("GEM wiki page") or r.get("GEM Wiki Page (ENG)") or ""
+                rec = {"lat": round(la, 4), "lon": round(lo, 4), "name": name, "comm": comm, "prods": prods, "status": st,
+                       "country": r.get("Country/area") or r.get("Country / Area") or "", "op": op, "own": par if par != op else "",
+                       "start": start if start.isdigit() else "", "end": end if end.isdigit() else "", "id": "gem-" + gid, "wiki": "", "image": "", "src": 7,
+                       "note": wiki}
+                # replace the same mine from Wikidata/OSM (same commodity within 3 km, or shared name words within 10 km); keep its article and photo
+                for k in [k for k, m in mines.items() if m["src"] in (0, 1) and m["comm"] in (comm, "Other") and
+                          (km(la, lo, m["lat"], m["lon"]) < 3 or (km(la, lo, m["lat"], m["lon"]) < 10 and _tok(m["name"]) & _tok(name)))]:
+                    rec["wiki"] = rec["wiki"] or mines[k]["wiki"]; rec["image"] = rec["image"] or mines[k]["image"]
+                    del mines[k]; gem_m += 1
+                mines[rec["id"]] = rec
+                gem_n += 1
+    print(f"GEM mines: {gem_n} added, replacing {gem_m} Wikidata/OSM duplicates")
+except Exception as e:
+    print("GEM mines failed:", e)
+
+# ---------- 6. curated mines (fills gaps in Wikidata/OSM; replaces near-duplicates) ----------
 for c in csv.DictReader(open(ROOT / "data/mines_curated.csv", encoding="utf-8")):
     la, lo = float(c["lat"]), float(c["lon"])
     for k in [k for k, m in mines.items() if km(la, lo, m["lat"], m["lon"]) < 5 and _tok(m["name"]) & _tok(c["name"])]:

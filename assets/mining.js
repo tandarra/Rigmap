@@ -6,7 +6,7 @@
     "Rare earths": "#f0abfc", "Zinc / lead": "#60a5fa", Silver: "#e2e8f0", Diamonds: "#67e8f9", "Mineral sands": "#fde68a", Other: "#64748b",
   };
   const ORDER = Object.keys(COMM);
-  const STATUS = { o: "Operating", c: "Closed" };
+  const STATUS = { o: "Operating", p: "Proposed / developing", c: "Closed / mothballed" };
   const CAMP = "#fb7185", AIR = "#38bdf8", PORT = "#22d3ee";
   const RAIL = { "Rio Tinto": "#e11d48", BHP: "#f97316", Fortescue: "#3b82f6", "Roy Hill": "#22c55e", Aurizon: "#fbbf24", "Arc Infrastructure": "#a78bfa", ARTC: "#94a3b8",
     Vale: "#14b8a6", "QNS&L": "#f472b6", SNIM: "#eab308", Cartier: "#fb923c", LKAB: "#38bdf8", Transnet: "#ef4444" };
@@ -116,7 +116,7 @@
     (ev, b) => { toggle(F.layers, k); b.setAttribute("aria-pressed", F.layers.has(k)); render(); drawRail(); }, lc[k])));
     const fs = $("#f-status"), sc = {};
     M.forEach((m) => (sc[m.status] = (sc[m.status] || 0) + 1));
-    Object.entries(STATUS).forEach(([k, label]) => fs.append(chip(label, F.status.has(k), sw(k === "o" ? "#22c55e" : "#64748b"),
+    Object.entries(STATUS).forEach(([k, label]) => fs.append(chip(label, F.status.has(k), sw(k === "o" ? "#22c55e" : k === "p" ? "#fbbf24" : "#64748b"),
       (ev, b) => { toggle(F.status, k); b.setAttribute("aria-pressed", F.status.has(k)); render(); drawComps(); }, sc[k] || 0)));
     const fc = $("#f-comm"), counts = {};
     M.forEach((m) => (counts[m.comm] = (counts[m.comm] || 0) + 1));
@@ -307,7 +307,7 @@
     const m = M[i]; if (!m) return;
     const col = COMM[m.comm] || COMM.Other, ck = m.cop || m.cown, q = encodeURIComponent(m.name);
     const commons = m.image ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(m.image)}?width=900` : "";
-    const camps = nearest(C, m.lat, m.lon, 3, 250), rec = recordURL(m.id);
+    const camps = nearest(C, m.lat, m.lon, 3, 250), gemUrl = /^https?:/.test(m.note) ? m.note : "", rec = gemUrl || recordURL(m.id);
     const yrs = m.start ? (m.end ? `${m.start}–${m.end}` : m.start) : m.end ? `closed ${m.end}` : "—";
     show(`<div class="hero" id="m-hero">${commons ? photoHTML(commons, `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(m.image)}`, "Wikimedia Commons") :
         `${bigWord(m.comm === "Other" && m.prods ? m.prods.split(",")[0] : m.comm, col)}${photoFinder(m.name, "mine")}`}
@@ -315,24 +315,24 @@
       <div class="dbody">
         <div class="dop">${ck ? logo(ck) : ""}<span>${esc(m.op ? COMP[m.cop]?.name || m.op : "Operator not recorded")}${m.own && m.cown !== m.cop ? ` · owner ${esc(COMP[m.cown]?.name || m.own)}` : ""}</span></div>
         <div class="dname">${esc(m.name)}</div>
-        <div class="tags"><span class="tag status" style="background:${m.status === "o" ? "#22c55e" : "#64748b"}">${esc(STATUS[m.status])}</span><span class="tag" style="border-color:${col}">${esc(m.comm)}</span>${m.prods ? `<span class="tag">${esc(m.prods)}</span>` : ""}</div>
+        <div class="tags"><span class="tag status" style="background:${m.status === "o" ? "#22c55e" : m.status === "p" ? "#b45309" : "#64748b"}">${esc(STATUS[m.status])}</span><span class="tag" style="border-color:${col}">${esc(m.comm)}</span>${m.prods ? `<span class="tag">${esc(m.prods)}</span>` : ""}</div>
         <div class="facts">
           <div class="fact"><span>Commodity</span><b>${esc(m.prods || m.comm)}</b></div>
           <div class="fact"><span>Country</span><b>${esc(m.country || "—")}</b></div>
           <div class="fact"><span>Operator</span><b>${esc(m.op || "—")}</b></div>
           <div class="fact"><span>Owner</span><b>${esc(m.own || "—")}</b></div>
           <div class="fact"><span>Opened</span><b>${esc(yrs)}</b></div>
-          <div class="fact"><span>Status</span><b>${m.status === "o" ? "Operating <span class='muted'>(no closure recorded)</span>" : "Closed"}</b></div>
+          <div class="fact"><span>Status</span><b>${m.status === "o" ? (m.src >= 6 ? "Operating" : "Operating <span class='muted'>(no closure recorded)</span>") : esc(STATUS[m.status])}</b></div>
           <div class="fact full"><span>Closest airport for FIFO</span><b>${airLine(m.ap, m.apkm)}</b></div>
         </div>
-        ${m.note ? `<p class="note">${esc(m.note)}</p>` : ""}
-        <p class="note">Source: ${m.src === 0 ? `<a href="${esc(rec)}" target="_blank" rel="noopener">Wikidata</a> (CC0)` : m.src === 6 ? `<a href="${esc(rec)}" target="_blank" rel="noopener">RigMap curated list</a> — corrections welcome` : `<a href="${esc(rec)}" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL)`}, record ${esc(m.id)}.${m.src === 6 ? "" : " Volunteer-maintained — operator, owner and status may be out of date."}</p>
+        ${m.note && !gemUrl ? `<p class="note">${esc(m.note)}</p>` : ""}
+        <p class="note">Source: ${m.src === 0 ? `<a href="${esc(rec)}" target="_blank" rel="noopener">Wikidata</a> (CC0)` : m.src === 6 ? `<a href="${esc(rec)}" target="_blank" rel="noopener">RigMap curated list</a> — corrections welcome` : m.src === 7 ? `<a href="${esc(rec)}" target="_blank" rel="noopener">Global Energy Monitor</a> (CC BY 4.0)` : `<a href="${esc(rec)}" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL)`}, record ${esc(m.id)}.${m.src >= 6 ? "" : " Volunteer-maintained — operator, owner and status may be out of date."}</p>
         <h4 class="sec">Nearest FIFO camps</h4>${navList(camps, "data-gc", (c) => c.op ? COMP[c.cop]?.name || c.op : "")}
         <h4 class="sec">Weather now</h4><div id="wx"></div>
         <h4 class="sec">Verify &amp; explore</h4>
         <div class="links">
           ${link(m.wiki ? `https://en.wikipedia.org/wiki/${encodeURIComponent(m.wiki).replace(/%2F/g, "/")}` : `https://en.wikipedia.org/w/index.php?search=${q}`, "📚", "Wikipedia", m.wiki ? "article" : "search")}
-          ${link(rec, "📄", m.src === 0 ? "Wikidata" : m.src === 6 ? "RigMap list" : "OpenStreetMap", "source record")}
+          ${link(rec, "📄", m.src === 0 ? "Wikidata" : m.src === 6 ? "RigMap list" : m.src === 7 ? "GEM wiki" : "OpenStreetMap", "source record")}
           ${commonLinks(m.name, m.lat, m.lon, `mine ${COMP[ck]?.name || m.op || ""}`)}
           ${m.ap ? `<a href="#" data-ga="${m.ap.i}" class="mn-go">✈️<span>${esc(m.ap.iata || m.ap.icao)} airport<small>${fmtKm(m.apkm)} away</small></span></a>` : ""}
           <a href="#mine=${esc(encodeURIComponent(m.id))}" data-copy>🔗<span>Copy link<small>share this mine</small></span></a>
