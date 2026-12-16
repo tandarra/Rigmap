@@ -25,10 +25,12 @@ SOURCES = [
      "url": "https://open.canada.ca/data/en/dataset/636b9550-3700-4e66-8259-5cfc8159a784"},
     {"name": "OpenStreetMap — oil & gas facilities", "license": "ODbL — © OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright"},
 ]
-EIA = ["https://services7.arcgis.com/FGr1D95XCGALKXqM/ArcGIS/rest/services/NaturalGas_ProcessingPlants_US_EIA/FeatureServer/0",
-       "https://maps.nccs.nasa.gov/mapping/rest/services/hifld_open/energy/FeatureServer/9"]
+# EIA's ArcGIS FeatureServer for this layer now answers "Token Required" — we don't work around that; the public
+# shapefile download from EIA's map-data page is used instead (skipped if EIA refuses it too).
+EIA_ZIP = ["https://www.eia.gov/maps/map_data/NaturalGas_ProcessingPlants_US_EIA.zip"]
 NACEI = ["https://geoappext.nrcan.gc.ca/arcgis/rest/services/NACEI/energy_infrastructure_of_north_america_en/MapServer/4"]
-OVERPASS = ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter")
+OVERPASS = ("https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+            "https://overpass.kumi.systems/api/interpreter")
 # small boxes (S,W,N,E) where official registers don't cover production facilities
 BOXES = {
     "Alaska North Slope": "69.9,-152.6,70.6,-146.4",
@@ -45,7 +47,7 @@ BOXES = {
     "Indonesia South Sumatra": "-3.8,103.4,-2.0,104.6",
     "Kitimat": "53.8,-129.0,54.2,-128.4",
 }
-OVERPASS_BUDGET = 8 * 60
+OVERPASS_BUDGET = 14 * 60
 COUNTRY_OF = lambda label: ("United States" if label.startswith("Alaska") else "Papua New Guinea" if label.startswith("PNG")
                             else "Indonesia" if label.startswith("Indonesia") else "Canada")
 T0 = time.time()
@@ -108,14 +110,38 @@ def cap_text(v, unit="MMcf/d"):
     return f"{n:,.0f} {unit}" if n else ""
 
 
-# ---------------- 0. EIA (USA)
-for url in EIA:
+# ---------------- 0. EIA (USA) — shapefile from EIA's map-data page
+def eia_rows(zbytes):
+    import io, zipfile, shapefile
+    z = zipfile.ZipFile(io.BytesIO(zbytes))
+    base = [n for n in z.namelist() if n.lower().endswith(".shp")][0][:-4]
+    prj = z.read(base + ".prj").decode(errors="ignore") if base + ".prj" in z.namelist() else ""
+    sf = shapefile.Reader(shp=io.BytesIO(z.read(base + ".shp")), dbf=io.BytesIO(z.read(base + ".dbf")))
+    tf = None
+    if prj and "PROJCS" in prj:
+        from pyproj import CRS, Transformer
+        tf = Transformer.from_crs(CRS.from_wkt(prj), "EPSG:4326", always_xy=True)
+    print(" EIA fields:", [f[0] for f in sf.fields[1:]], "| projected:", bool(tf))
+    for sr in sf.iterShapeRecords():
+        if not sr.shape.points:
+            continue
+        x, y = sr.shape.points[0]
+        if tf:
+            x, y = tf.transform(x, y)
+        yield y, x, sr.record.as_dict()
+
+
+for url in EIA_ZIP:
     try:
         print("EIA:", url)
+        r = requests.get(url, headers=UA, timeout=300)
+        r.raise_for_status()
         n = 0
-        for lat, lon, a in arcgis(url):
+        for lat, lon, a in eia_rows(r.content):
+            if n == 0:
+                print(" sample:", a)
             name = pick(a, "Plant_Name", "PLANT_NAME", "NAME", "Plant")
-            if not name:
+            if not name or not (-90 <= lat <= 90 and -180 <= lon <= 180):
                 continue
             cap = pick(a, "Plant_Capa", "PLANT_CAPA", "CAPACITY", "Capacity_MMcfd", "PLANTCAP", "Capacity")
             flow = pick(a, "Plant_Flow", "PLANT_FLOW", "FLOW", "AVG_FLOW")
@@ -123,7 +149,7 @@ for url in EIA:
             rows.append([round(lat, 5), round(lon, 5), name.title() if name.isupper() else name, pick(a, "Company", "COMPANY", "OPERATOR", "Owner", "OWNER"),
                          "idle" if re.search(r"idle|inactive|shut", status) else "producing",
                          " · ".join(x for x in (cap_text(cap) and f"capacity {cap_text(cap)}", cap_text(flow) and f"avg flow {cap_text(flow)}") if x),
-                         "United States", pick(a, "State", "STATE"), 0, pick(a, "SOURCE", "Source", "SOURCEDATE", "Source_Date"), "gas_plant"])
+                         "United States", pick(a, "State", "STATE"), 0, " ".join(x for x in (pick(a, "Source", "SOURCE"), pick(a, "Period", "SOURCEDATE", "Source_Dat")) if x), "gas_plant"])
             n += 1
         print(f"EIA rows: {n}")
         if n:
@@ -144,10 +170,11 @@ try:
             name = pick(a, "Facility", "Facility_Name", "FacilityName", "Plant_Name", "Name", "NAME")
             if not name:
                 continue
-            cap = pick(a, "Capacity_Mmcfd", "Capacity_MMcfd", "Capacity", "Total_Capacity", "Capacity_mmcf_d")
+            cap = pick(a, "Capa_MMcfd", "Capacity_Mmcfd", "Capacity_MMcfd", "Capacity", "Total_Capacity", "Capacity_mmcf_d")
             rows.append([round(lat, 5), round(lon, 5), name, pick(a, "Owner", "Operator", "Company", "OWNER", "Owner_Name", "Operator_Name"), "producing",
                          cap_text(cap) and f"capacity {cap_text(cap)}", {"USA": "United States", "US": "United States"}.get(country, country) or "Canada",
-                         pick(a, "StateProv", "State_Prov", "Province", "State", "StateProvince", "Prov_State"), 1, pick(a, "Source", "Data_Source", "Year", "Period"), "gas_plant"])
+                         pick(a, "StateProv", "State_Prov", "Province", "State", "StateProvince", "Prov_State"), 1,
+                         " ".join(x for x in (pick(a, "Source", "Data_Source"), re.sub(r"^(\d{4})(\d{2})$", r"\1-\2", pick(a, "Period", "Year"))) if x), "gas_plant"])
             n += 1
         print(f"NACEI rows: {n}")
         ok[1] = n > 0
