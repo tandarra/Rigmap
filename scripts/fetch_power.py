@@ -405,25 +405,53 @@ for path in sorted(glob.glob(str(ROOT / "data/gem/*.xlsx")) + glob.glob(str(ROOT
                 hdr = [str(h or "").strip() for h in hdr]
                 recs += [dict(zip(hdr, row)) for row in it if row and any(row)]
         print("gem", pathlib.Path(path).name, len(recs), "rows; columns:", list(recs[0].keys())[:40] if recs else [])
-        added = merged = 0
+        stem_fuel = fuel_of(re.sub(r"oil.?(and|&)?.?gas", "gas", pathlib.Path(path).stem.replace("bioenergy", "biomass")))
+        # GEM lists units/phases: roll them up to one point per site and status, so a plant isn't drawn once per unit
+        groups = {}
         for r in recs:
             try:
                 lat, lon = float(g(r, "Latitude")), float(g(r, "Longitude"))
             except ValueError:
                 continue
             st = g(r, "Status").lower()
-            status = "o" if st.startswith("operat") else "c" if "construction" in st else "p" if re.search(r"pre-permit|permitted|announced|planned", st) else \
-                     "r" if re.search(r"retired|mothball", st) else None
+            status = "p" if re.search(r"pre-construction|pre-permit|permitted|announced|planned|proposed", st) else "c" if "construction" in st else \
+                     "o" if st.startswith("operat") else "r" if re.search(r"retired|mothball", st) else None
             if not status:
                 continue   # cancelled / shelved
-            name = " ".join(x for x in (g(r, "Plant / Project name", "Project Name", "Plant name", "Name"), g(r, "Unit / Phase name", "Unit name", "Phase Name")) if x)
-            fuel = fuel_of(g(r, "Type", "Fuel", "Technology", "Fuel type") + " " + pathlib.Path(path).stem)
-            if merge_or_add(lat, lon, name, fuel, g(r, "Capacity (MW)", "Capacity"), g(r, "Owner(s)", "Owner", "Parent(s)", "Parent"), g(r, "Start year", "Start Year")[:4],
-                            "", g(r, "Country/Area", "Country/area", "Country"), g(r, "Wiki URL", "GEM wiki URL", "Wiki page"),
-                            g(r, "GEM unit/phase ID", "GEM location ID", "GEM unit ID") or name, status, 5):
-                added += 1
-            else:
+            ft = g(r, "Fuel", "Type", "Technology Type", "Technology", "Fuel type")
+            fuel = fuel_of(ft) if ft and fuel_of(ft) != "Other" else stem_fuel
+            name = g(r, "Plant name", "Project Name", "Plant / Project name", "Name")
+            loc = g(r, "GEM location ID") or f"{name}|{lat:.3f}|{lon:.3f}"
+            k = (loc, status, fuel)
+            try:
+                mw = float(g(r, "Capacity (MW)", "Unit Capacity (MW)", "Capacity") or 0)
+            except ValueError:
+                mw = 0
+            grp = groups.setdefault(k, {"lat": lat, "lon": lon, "name": name, "fuel": fuel, "mw": 0.0, "status": status, "years": [],
+                                        "owner": g(r, "Owner(s)", "Owner", "Parent(s)", "Parent", "Operator(s)", "Operator"),
+                                        "country": g(r, "Country/Area", "Country/area", "Country/Area 1", "Country"), "wiki": g(r, "Wiki URL"), "id": loc})
+            grp["mw"] += mw
+            y = g(r, "Start year", "Start Year")[:4]
+            if y.isdigit():
+                grp["years"].append(y)
+        added = merged = 0
+        for grp in groups.values():
+            mw = round(grp["mw"], 1) or ""
+            year = min(grp["years"]) if grp["years"] else ""
+            hit = find_near(grp["lat"], grp["lon"], grp["fuel"], grp["name"])
+            if hit and not (grp["status"] in ("c", "p") and hit[13] == "o"):
+                # GEM is newer than GPPD/Wikidata: take its capacity, status and owner for the matched plant
+                if mw:
+                    hit[4] = mw
+                hit[13] = grp["status"]
+                if grp["owner"]:
+                    hit[5] = ix("owners", grp["owner"])
+                if not hit[6] and year:
+                    hit[6] = year
                 merged += 1
+                continue
+            add(grp["lat"], grp["lon"], grp["name"], grp["fuel"], mw, grp["owner"], year, "", grp["country"], "", "", grp["wiki"], f"gem-{grp['id']}", "", grp["status"], 5, "", "")
+            added += 1
         print(f"gem {pathlib.Path(path).name}: {added} new, {merged} matched existing")
     except Exception as e:
         print("gem failed:", path, e)
