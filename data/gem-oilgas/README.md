@@ -1,0 +1,1 @@
+Global Energy Monitor oil & gas trackers (CC BY 4.0, https://globalenergymonitor.org): extraction (fields/projects with coordinates and outlines, Mar 2026), LNG terminals (Oct 2026), gas pipelines (Oct 2026), oil/NGL pipelines (Jun 2026). Pipeline route geometry is in GEM's zip downloads (too big for the Drive connector).
