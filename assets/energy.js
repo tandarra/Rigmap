@@ -24,6 +24,7 @@
   };
   base.Dark.addTo(map);
   L.control.layers(base, {}, { position: "topright" }).addTo(map);
+  window.RigEnergy = { map };   // used by assets/grid.js (live grid badges)
   const canvas = L.canvas({ padding: 0.3 }), dots = L.layerGroup().addTo(map), labels = L.layerGroup().addTo(map);
 
   // ---------- data ----------

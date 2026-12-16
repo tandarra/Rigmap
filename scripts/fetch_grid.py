@@ -87,8 +87,8 @@ def finish(g):
 
 # Map centroid for the on-map badge, and the names the energy map's country filter uses.
 META = {
-    "au-nem": ("National Electricity Market (eastern & southern Australia)", "Australia", ["Australia"], -33.0, 147.0),
-    "au-wem": ("Wholesale Electricity Market (south-west WA)", "Australia", ["Australia"], -31.9, 116.2),
+    "au-nem": ("NEM — eastern & southern Australia", "Australia", ["Australia"], -33.0, 147.0),
+    "au-wem": ("WEM — south-west Western Australia", "Australia", ["Australia"], -31.9, 116.2),
     "gb": ("Great Britain", "United Kingdom", ["United Kingdom", "Wales"], 53.5, -1.8),
     "nz": ("New Zealand", "New Zealand", ["New Zealand"], -40.5, 175.0),
     "us-ciso": ("California (CAISO)", "United States", ["United States of America", "United States"], 37.0, -119.5),
@@ -113,10 +113,8 @@ EC = {
     "ee": ("Estonia", ["Estonia"], 58.7, 25.5), "lv": ("Latvia", ["Latvia"], 56.9, 24.9), "lt": ("Lithuania", ["Lithuania"], 55.3, 23.9),
     "si": ("Slovenia", ["Slovenia"], 46.1, 14.8), "hr": ("Croatia", ["Croatia"], 45.3, 16.0), "rs": ("Serbia", ["Serbia"], 44.0, 20.9),
     "ba": ("Bosnia and Herzegovina", ["Bosnia and Herzegovina"], 44.2, 17.8), 
-    "mk": ("North Macedonia", ["North Macedonia", "Macedonia"], 41.6, 21.7), "al": ("Albania", ["Albania"], 41.1, 20.1),
     "xk": ("Kosovo", ["Kosovo"], 42.6, 20.9), "lu": ("Luxembourg", ["Luxembourg"], 49.8, 6.1), "cy": ("Cyprus", ["Cyprus"], 35.0, 33.2),
-    "ua": ("Ukraine", ["Ukraine"], 49.0, 31.4), "md": ("Moldova", ["Moldova"], 47.2, 28.5), "ge": ("Georgia", ["Georgia"], 42.2, 43.5),
-    "tr": ("Turkey", ["Turkey", "Türkiye"], 39.0, 35.2), "mt": ("Malta", ["Malta"], 35.9, 14.4),
+    "md": ("Moldova", ["Moldova"], 47.2, 28.5), "ge": ("Georgia", ["Georgia"], 42.2, 43.5),
 }
 SRC = {
     "ec": {"name": "Energy-Charts (Fraunhofer ISE), from ENTSO-E and national TSOs", "url": "https://www.energy-charts.info/", "licence": "CC BY 4.0"},
@@ -328,7 +326,7 @@ def nemweb_latest(folder, pattern):
 
 
 NEM_IC = {"N-Q-MNSP1": "Terranora (NSW–QLD)", "NSW1-QLD1": "QNI (NSW–QLD)", "VIC1-NSW1": "VIC–NSW", "V-SA": "Heywood (VIC–SA)",
-          "V-S-MNSP1": "Murraylink (VIC–SA)", "T-V-MNSP1": "Basslink (TAS–VIC)"}
+          "V-S-MNSP1": "Murraylink (VIC–SA)", "NSW1-SA1": "EnergyConnect (NSW–SA)", "T-V-MNSP1": "Basslink (TAS–VIC)"}
 
 
 def aemo_nem():
@@ -349,7 +347,7 @@ def aemo_nem():
     links = [{"name": NEM_IC.get(r["INTERCONNECTORID"], r["INTERCONNECTORID"]), "mw": num(r.get("METEREDMWFLOW") or r.get("MWFLOW")),
               "note": "positive = flow from the first-named region to the second"}
              for r in t.get("DISPATCH.INTERCONNECTORRES", []) if r.get("INTERVENTION", "0") == "0"]
-    g = {"ts": iso(ts), "load": L, "gen": G, "net_import": 0, "fuels": {}, "regions": regions, "price_unit": "A$/MWh",
+    g = {"ts": iso(ts), "load": L, "gen": G, "net_import": 0, "islanded": True, "fuels": {}, "regions": regions, "price_unit": "A$/MWh",
          "load_note": "Operational demand (TOTALDEMAND) summed over the five NEM regions. Rooftop solar is behind the meter and not counted, so midday demand looks low.",
          "gen_note": "Dispatchable (scheduled + semi-scheduled) generation from AEMO's 5-minute dispatch. This feed has no fuel split.",
          "net_import_note": "The NEM has no links to other grids; regional net flows are shown per region (+ = importing from neighbours).",
@@ -393,7 +391,7 @@ def aemo_wem():
             nsg = pick(last, "ACTUAL_NSG", "NON_SCHEDULED_GENERATION", "ACTUAL_NON_SCHEDULED_GENERATION")
             sg = pick(last, "ACTUAL_SG", "SCHEDULED_GENERATION", "ACTUAL_SCHEDULED_GENERATION")
             ser = [(when(x).timestamp(), None, pick(x, "ACTUAL_TOTAL_GENERATION", "TOTAL_GENERATION")) for x in act]
-            g = {"ts": iso(when(last)), "load": gen, "interval_min": 30, "gen": gen, "net_import": 0, "fuels": {},
+            g = {"ts": iso(when(last)), "load": gen, "interval_min": 30, "islanded": True, "gen": gen, "net_import": 0, "fuels": {},
                  "load_note": "The WEM is an islanded grid with no interconnectors, so load equals generation (excluding rooftop solar, which is behind the meter).",
                  "gen_note": "Total sent-out generation from AEMO WA's near-real-time feed. No fuel split in this feed.",
                  "source": SRC["aemowa"]}
@@ -577,9 +575,24 @@ def ieso():
         addf(fuels, m.get(k, "Other"), v)
     # IESO hours are Eastern Standard Time all year (hour ending)
     t0 = datetime.fromisoformat(date).replace(tzinfo=timezone(timedelta(hours=-5))) + timedelta(hours=hr)
+    t_rt = None
     load = None
+    try:   # 5-minute real-time totals (current hour)
+        rt = strip(ET.fromstring(get("https://reports-public.ieso.ca/public/RealtimeTotals/PUB_RealtimeTotals.xml").content))
+        dd, hh = rt.findtext(".//DeliveryDate"), num(rt.findtext(".//DeliveryHour"))
+        vals = []
+        for iv in rt.iter("IntervalEnergy"):
+            for mq in iv.iter("MQ"):
+                if re.search(r"ontario demand|total load", mq.findtext("MarketQuantity") or "", re.I):
+                    vals.append((num(iv.findtext("Interval")), num(mq.findtext("EnergyMW"))))
+        log("  IESO RealtimeTotals:", dd, hh, vals[-3:], "" if vals else ET.tostring(rt)[:800])
+        if vals and dd and hh:
+            load = vals[-1][1]
+            t_rt = datetime.fromisoformat(dd).replace(tzinfo=timezone(timedelta(hours=-5))) + timedelta(hours=hh - 1, minutes=5 * (vals[-1][0] or 12))
+    except Exception as e:  # noqa: BLE001
+        log("  IESO RealtimeTotals failed:", e)
     try:
-        rz = get("https://reports-public.ieso.ca/public/RealtimeDemandZonal/PUB_RealtimeDemandZonal.csv").text.splitlines()
+        rz = [] if load is not None else get("https://reports-public.ieso.ca/public/RealtimeDemandZonal/PUB_RealtimeDemandZonal.csv").text.splitlines()
         log("  IESO realtime zonal head:", rz[:4], rz[-2:])
         hdr = next((l.split(",") for l in rz if l.lower().startswith("date,")), None)
         rows = [l.split(",") for l in rz if re.match(r"^\d{4}-\d{2}-\d{2},", l)]
@@ -602,10 +615,10 @@ def ieso():
         log("  IESO demand failed:", e)
     ser = [((datetime.fromisoformat(date).replace(tzinfo=timezone(timedelta(hours=-5))) + timedelta(hours=h)).timestamp(), None,
             sum(v for v in totals[h].values() if v > 0)) for h in sorted(totals)]
-    put("ca-on", {"ts": iso(t0), "load": load, "fuels": fuels,
+    put("ca-on", {"ts": iso(t_rt or t0), "load": load, "fuels": fuels, "gen_ts": iso(t0),
                   "net_import": (load - sum(v for v in fuels.values() if v > 0)) if load else None,
-                  "net_import_note": "Computed: Ontario demand minus transmission-connected generation (includes losses and embedded generation effects).",
-                  "load_note": "IESO hourly Ontario demand (hour ending).", "gen_note": "Transmission-connected generator output for the latest completed hour.",
+                  "net_import_note": "Computed: Ontario demand minus transmission-connected generation — approximate (includes losses, embedded generation, and the time gap between the two figures).",
+                  "load_note": "IESO Ontario demand — latest 5-minute real-time value (hourly value if the real-time report is unavailable).", "gen_note": "Transmission-connected generator output for the latest completed hour; IESO publishes generator output hourly, so it can be up to an hour older than the load figure.",
                   "source": SRC["ieso"]}, ser)
 
 
@@ -652,7 +665,7 @@ def aeso():
 
 # ---------------------------------------------------------------- ONS (Brazil)
 ONS_SUB = {"sudesteECentroOeste": "SE/CO", "sul": "S", "nordeste": "NE", "norte": "N"}
-ONS_FUEL = {"hidraulica": "Hydro", "termica": "Other", "eolica": "Wind", "nuclear": "Nuclear", "solar": "Solar", "mmgd": "Solar",
+ONS_FUEL = {"hidraulica": "Hydro", "termica": "Thermal", "eolica": "Wind", "nuclear": "Nuclear", "solar": "Solar", "mmgd": "Solar",
             "itaipu50HzBrasil": "Hydro", "itaipu60Hz": "Hydro"}
 
 
@@ -685,7 +698,7 @@ def ons():
         tsu = iso(NOW)
     put("br", {"ts": tsu, "load": load or None, "gen": gen or None, "fuels": fuels, "regions": regions, "links": links,
                "net_import": sum(l["mw"] for l in links) if links else None,
-               "fuel_note": f"ONS reports thermal as one total (gas, coal, oil, biomass), shown here as 'Other'. Solar includes {fmt_mw(dist)} of estimated distributed (rooftop) solar (MMGD). Hydro includes Brazil's share of Itaipu.",
+               "fuel_note": f"ONS reports thermal as one total (gas, coal, oil, biomass), shown here as 'Thermal'. Solar includes {fmt_mw(dist)} of estimated distributed (rooftop) solar (MMGD). Hydro includes Brazil's share of Itaipu.",
                "net_import_note": "International exchanges as published by ONS (sign as published: + = into Brazil).",
                "load_note": "ONS verified load (carga verificada) for the National Interconnected System (SIN), summed over the four subsystems.",
                "gen_note": "SIN generation by source, including estimated distributed solar.",
@@ -708,7 +721,7 @@ def energinet():
     addf(fuels, "Solar", num(r.get("SolarPower")))
     addf(fuels, "Wind", (num(r.get("OffshoreWindPower")) or 0) + (num(r.get("OnshoreWindPower")) or 0))
     therm = (num(r.get("ProductionGe100MW")) or 0) + (num(r.get("ProductionLt100MW")) or 0)
-    addf(fuels, "Other", therm)
+    addf(fuels, "Thermal", therm)
     links = []
     for k, v in r.items():
         if k.startswith("Exchange_") and k != "Exchange_Sum" and "DK1_DK2" not in k and v is not None:
@@ -722,7 +735,7 @@ def energinet():
         ser.append((datetime.fromisoformat(x["Minutes1UTC"]).replace(tzinfo=timezone.utc).timestamp(), gx + nx if nx is not None else None, gx))
     put("dk", {"ts": iso(datetime.fromisoformat(r["Minutes1UTC"]).replace(tzinfo=timezone.utc)), "gen": gen,
                "load": gen + ni if ni is not None else None, "net_import": ni, "fuels": fuels, "links": links,
-               "fuel_note": "Energinet splits only solar, wind and other ('other' = central and local thermal plants, mostly biomass, waste and gas).",
+               "fuel_note": "Energinet splits only solar, wind and thermal ('thermal' = central and local thermal plants, mostly biomass, waste and gas).",
                "load_note": "Computed: production + net exchange.", "gen_note": "Energinet real-time production.",
                "source": SRC["eds"]}, ser)
 
