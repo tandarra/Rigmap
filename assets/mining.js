@@ -226,7 +226,7 @@
     if (F.layers.has("ports")) PO.forEach((p) => L.marker([p.lat, p.lon], { icon: portIcon, zIndexOffset: 400, keyboard: false })
       .bindTooltip(`<b>${esc(p.name)}</b><br><span style="color:#8a9ab5">${esc(p.what)}</span>`, { className: "rig-tip", direction: "top" })
       .on("click", () => openPort(p.i)).addTo(icons));
-    if (z >= 7) inM.slice(0, 80).forEach((m) => L.tooltip({ permanent: true, direction: "right", className: "wd-label", offset: [radius(z, m) + 2, 0], interactive: false })
+    if (z >= 7) inM.filter((m) => z >= 8 || m.score >= 5).slice(0, z >= 8 ? 80 : 40).forEach((m) => L.tooltip({ permanent: true, direction: "right", className: "wd-label", offset: [radius(z, m) + 2, 0], interactive: false })
       .setLatLng([m.lat, m.lon]).setContent(esc(m.name)).addTo(labels));
     if (z >= 9) inC.slice(0, 60).forEach((c) => L.tooltip({ permanent: true, direction: "right", className: "wd-label mn-camp-l", offset: [7, 0], interactive: false })
       .setLatLng([c.lat, c.lon]).setContent(esc(c.name)).addTo(labels));
@@ -425,6 +425,6 @@
     if (m[1] === "mine") { const x = M.find((r) => r.id === v); if (x) { if (!F.status.has(x.status)) { F.status.add(x.status); $("#f-status").querySelectorAll(".chip").forEach((b, k) => b.setAttribute("aria-pressed", F.status.has(Object.keys(STATUS)[k]))); render(); } openMine(x.i, true); } }
     else if (m[1] === "camp") { const x = C.find((r) => r.id === v); if (x) openCamp(x.i, true); }
     else if (m[1] === "airport") { const x = A.find((r) => r.iata === v || r.icao === v); if (x) openAirport(x.i, true); }
-    else { F.country = v; $("#f-country").value = v; render(); fit(); drawComps(); }
+    else { $("#detail").classList.remove("open"); F.country = v; $("#f-country").value = v; render(); fit(); drawComps(); }
   }
 })();
