@@ -5,6 +5,7 @@
     Coal: "#a8a29e", Gas: "#f59e0b", Oil: "#ef4444", Hydro: "#38bdf8", Nuclear: "#a78bfa", Geothermal: "#f97316", Solar: "#facc15", Wind: "#2dd4bf",
     Biomass: "#84cc16", Waste: "#a16207", "Wave and Tidal": "#0ea5e9", Storage: "#e879f9", Cogeneration: "#fb7185", Petcoke: "#57534e", Other: "#94a3b8",
   };
+  const STATUS = { o: ["Operating", 1], c: ["Under construction", 1], p: ["Planned / consented", 1], r: ["Retired", 0] };
   const ORDER = ["Coal", "Gas", "Oil", "Hydro", "Nuclear", "Geothermal", "Solar", "Wind", "Biomass", "Waste", "Wave and Tidal", "Storage", "Cogeneration", "Petcoke", "Other"];
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -27,18 +28,18 @@
 
   // ---------- data ----------
   let D = null, P = [], OWN = [];
-  const F = { fuels: new Set(ORDER), mw: 0, country: "", owners: null, ownerQ: "", q: "" };
+  const F = { status: new Set(["o", "c", "p"]), fuels: new Set(ORDER), mw: 0, country: "", owners: null, ownerQ: "", q: "" };
   fetch("data/power_plants.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
     D = d;
-    P = d.rows.map(([lat, lon, name, fi, mw, oi, year, ci, gen, gy, ui, id, other], i) => {
-      const fuel = d.fuels[fi], owner = d.owners[oi] || "", [iso3, country] = d.countries[ci];
-      return { i, lat, lon, name, fuel, mw, owner, year, iso3, country, gen, gy, url: d.urls[ui] || "", id, other,
+    P = d.rows.map(([lat, lon, name, fi, mw, oi, year, ci, gen, gy, ui, id, other, status = "o", src = 0, wiki = ""], i) => {
+      const fuel = d.fuels[fi], owner = d.owners[oi] || "", [iso3, country] = d.countries[ci] || ["", ""];
+      return { i, lat, lon, name, fuel, mw, owner, year, iso3, country, gen, gy, url: d.urls[ui] || "", id, other, status, src, wiki,
         search: `${name} ${owner} ${country} ${fuel}`.toLowerCase() };
     });
     buildFilters(); render(); openFromHash();
   });
 
-  const visible = (p) => F.fuels.has(p.fuel in FUEL ? p.fuel : "Other") && p.mw >= F.mw && (!F.country || p.country === F.country) &&
+  const visible = (p) => F.status.has(p.status) && F.fuels.has(p.fuel in FUEL ? p.fuel : "Other") && p.mw >= F.mw && (!F.country || p.country === F.country) &&
     (!F.owners || F.owners.has(p.owner)) && (!F.q || F.q.split(/\s+/).every((t) => p.search.includes(t)));
 
   // ---------- filters ----------
@@ -50,6 +51,11 @@
     return b;
   }
   function buildFilters() {
+    const fs = $("#f-status"), sc = {};
+    P.forEach((p) => (sc[p.status] = (sc[p.status] || 0) + 1));
+    Object.entries(STATUS).filter(([k]) => sc[k]).forEach(([k, [label]]) => fs.append(chip(label, F.status.has(k),
+      `<span class="dot" style="background:${k === "o" ? "#22c55e" : k === "c" ? "transparent;border:2px dashed #38bdf8" : k === "p" ? "transparent;border:2px dotted #f59e0b" : "#64748b"}"></span>`,
+      (ev, b) => { toggle(F.status, k); b.setAttribute("aria-pressed", F.status.has(k)); render(); drawOwners(); }, sc[k])));
     const ff = $("#f-fuel"), counts = {};
     P.forEach((p) => (counts[p.fuel] = (counts[p.fuel] || 0) + 1));
     ORDER.filter((k) => counts[k]).forEach((k) => ff.append(chip(k, true, `<span class="dot" style="background:${FUEL[k]}"></span>`, (ev, b) => {
@@ -66,9 +72,10 @@
     $("#f-op-q").addEventListener("input", (e) => { F.ownerQ = e.target.value.trim().toLowerCase(); drawOwners(); });
     $("#toggle-panel").onclick = () => $("#panel").classList.toggle("open");
     $("#reset").onclick = () => {
-      Object.assign(F, { fuels: new Set(ORDER), mw: 0, country: "", owners: null, ownerQ: "", q: "" });
+      Object.assign(F, { status: new Set(["o", "c", "p"]), fuels: new Set(ORDER), mw: 0, country: "", owners: null, ownerQ: "", q: "" });
       $("#f-mw").value = "0"; fc.value = ""; $("#q").value = ""; $("#f-op-q").value = "";
       ff.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", "true"));
+      fs.querySelectorAll(".chip").forEach((b, i) => b.setAttribute("aria-pressed", Object.keys(STATUS).filter((k) => sc[k])[i] !== "r"));
       render(); drawOwners(); map.setView([20, 20], 3); closeDetail();
     };
     drawOwners(); buildLegend();
@@ -80,7 +87,7 @@
   const badge = (name, cls = "") => `<span class="logo-fallback ${cls}" style="background:${hue(name)}">${esc(name.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase())}</span>`;
   function drawOwners() {
     const mw = {}, n = {};
-    P.filter((p) => p.owner && F.fuels.has(p.fuel) && (!F.country || p.country === F.country)).forEach((p) => { mw[p.owner] = (mw[p.owner] || 0) + p.mw; n[p.owner] = (n[p.owner] || 0) + 1; });
+    P.filter((p) => p.owner && F.status.has(p.status) && F.fuels.has(p.fuel) && (!F.country || p.country === F.country)).forEach((p) => { mw[p.owner] = (mw[p.owner] || 0) + p.mw; n[p.owner] = (n[p.owner] || 0) + 1; });
     let keys = Object.keys(mw).sort((a, b) => mw[b] - mw[a]);
     if (F.ownerQ) keys = keys.filter((k) => k.toLowerCase().includes(F.ownerQ));
     const lim = SHOW_ALL || F.ownerQ ? Math.min(keys.length, 300) : 14, fo = $("#f-op");
@@ -124,15 +131,18 @@
     const inView = VIS.filter((p) => v.contains([p.lat, p.lon])).sort((a, b) => b.mw - a.mw);
     // big plants last so they sit on top
     inView.slice().reverse().forEach((p) => {
-      L.circleMarker([p.lat, p.lon], { renderer: canvas, radius: radius(p.mw, z), weight: 0.8, color: "#0b1220", fillColor: FUEL[p.fuel] || FUEL.Other, fillOpacity: 0.8 })
-        .bindTooltip(`<b>${esc(p.name)}</b><br><span style="color:#8a9ab5">${esc(p.fuel)} · ${fmtMW(p.mw)}${p.owner ? " · " + esc(p.owner) : ""}</span>`, { className: "rig-tip", direction: "top" })
+      const col = FUEL[p.fuel] || FUEL.Other, st = p.status;
+      L.circleMarker([p.lat, p.lon], { renderer: canvas, radius: radius(p.mw || 5, z),
+        weight: st === "o" ? 0.8 : 1.6, color: st === "o" ? "#0b1220" : st === "r" ? "#64748b" : col, dashArray: st === "c" ? "4 3" : st === "p" ? "1 3" : null,
+        fillColor: st === "r" ? "#475569" : col, fillOpacity: st === "o" ? 0.8 : st === "c" ? 0.35 : st === "p" ? 0.12 : 0.5 })
+        .bindTooltip(`<b>${esc(p.name)}</b><br><span style="color:#8a9ab5">${esc(STATUS[st][0])} · ${esc(p.fuel)} · ${p.mw ? fmtMW(p.mw) : "size not stated"}${p.owner ? " · " + esc(p.owner) : ""}</span>`, { className: "rig-tip", direction: "top" })
         .on("click", () => openPlant(p.i, false)).addTo(dots);
     });
     if (z >= 7) inView.slice(0, 80).forEach((p) => L.tooltip({ permanent: true, direction: "right", className: "wd-label", offset: [radius(p.mw, z) + 2, 0], interactive: false })
       .setLatLng([p.lat, p.lon]).setContent(esc(p.name)).addTo(labels));
     $("#list-count").textContent = `(${inView.length.toLocaleString()} in view)`;
     $("#list").innerHTML = inView.slice(0, 150).map((p) => `<li data-i="${p.i}"><span class="glyph"><span class="dot" style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${FUEL[p.fuel] || FUEL.Other}"></span></span>
-      <span class="ln"><b>${esc(p.name)}</b><span>${esc(p.fuel)} · ${esc(p.owner || "owner not recorded")} · ${esc(p.country)}</span></span><span class="rate">${fmtMW(p.mw)}</span></li>`).join("");
+      <span class="ln"><b>${esc(p.name)}</b><span>${p.status !== "o" ? esc(STATUS[p.status][0]) + " · " : ""}${esc(p.fuel)} · ${esc(p.owner || "owner not recorded")} · ${esc(p.country)}</span></span><span class="rate">${p.mw ? fmtMW(p.mw) : "—"}</span></li>`).join("");
   }
   map.on("moveend", () => VIS.length && draw());
   $("#list").addEventListener("click", (e) => { const li = e.target.closest("li"); if (li) { openPlant(+li.dataset.i, true); $("#panel").classList.remove("open"); } });
@@ -148,25 +158,25 @@
     history.replaceState(null, "", "#plant=" + encodeURIComponent(p.id));
     const q = encodeURIComponent(p.name), col = FUEL[p.fuel] || FUEL.Other;
     const d = $("#detail");
-    d.innerHTML = `<div class="hero" style="height:150px"><span class="ph" style="width:auto;height:auto;opacity:1;font:700 40px var(--display);color:${col}">${esc(fmtMW(p.mw))}</span>
+    d.innerHTML = `<div class="hero" style="height:150px"><span class="ph" style="width:auto;height:auto;opacity:1;font:700 40px var(--display);color:${col}">${esc(p.mw ? fmtMW(p.mw) : p.fuel)}</span>
         <button class="close" aria-label="Close">×</button></div>
       <div class="dbody">
         <div class="dop">${p.owner ? badge(p.owner) : ""}<span>${esc(p.owner || "Owner not recorded")}</span></div>
         <div class="dname">${esc(p.name)}</div>
-        <div class="tags"><span class="tag status" style="background:${col};color:#04121f">${esc(p.fuel)}</span>${p.other ? `<span class="tag">also ${esc(p.other.replace(/\//g, ", "))}</span>` : ""}</div>
+        <div class="tags"><span class="tag status" style="background:${p.status === "o" ? "#22c55e" : p.status === "c" ? "#38bdf8" : p.status === "p" ? "#f59e0b" : "#64748b"};color:#04121f">${esc(STATUS[p.status][0])}</span><span class="tag" style="border-color:${col}">${esc(p.fuel)}</span>${p.other ? `<span class="tag">also ${esc(p.other.replace(/\//g, ", "))}</span>` : ""}</div>
         <div class="facts">
-          <div class="fact"><span>Capacity</span><b class="mono">${esc(fmtMW(p.mw))}</b></div>
-          <div class="fact"><span>Commissioned</span><b>${esc(p.year || "—")}</b></div>
+          <div class="fact"><span>Capacity</span><b class="mono">${p.mw ? esc(fmtMW(p.mw)) : "not stated"}</b></div>
+          <div class="fact"><span>${p.status === "o" || p.status === "r" ? "Commissioned" : "Expected start"}</span><b>${esc(p.year || "—")}</b></div>
           <div class="fact"><span>Country</span><b>${esc(p.country)}</b></div>
           <div class="fact"><span>Generation</span><b>${p.gen !== "" ? `${Number(p.gen).toLocaleString()} GWh <span class="muted">(${esc(p.gy)})</span>` : "—"}</b></div>
           ${p.gen !== "" && p.mw ? `<div class="fact full"><span>Capacity factor</span><b>${Math.round((p.gen * 1000) / (p.mw * 8760) * 100)}% <span class="muted">— share of the year at full output</span></b></div>` : ""}
         </div>
-        <p class="note">Data from the ${esc(D.source.name)} (record ${esc(p.id)}); capacity and owner as reported up to 2021 — check the links below for anything newer.</p>
+        <p class="note">Source: <a href="${esc((D.sources || [])[p.src]?.url || D.source.url)}" target="_blank" rel="noopener">${esc((D.sources || [])[p.src]?.name || D.source.name)}</a> (${esc((D.sources || [])[p.src]?.license || D.source.license)}), record ${esc(p.id)}.${p.src === 0 ? " WRI figures are as reported up to 2021 — check the links below for anything newer." : ""}</p>
         <h4 class="sec">Weather now</h4><div id="wx"></div>
         <h4 class="sec">Verify &amp; explore</h4>
         <div class="links">
           ${link(p.url, "📄", "Source record", p.url ? new URL(p.url, location.href).hostname : "")}
-          ${link(`https://en.wikipedia.org/w/index.php?search=${q}`, "📚", "Wikipedia", "search")}
+          ${link(p.wiki || `https://en.wikipedia.org/w/index.php?search=${q}`, "📚", "Wikipedia", p.wiki ? "article" : "search")}
           ${link(`https://www.gem.wiki/index.php?search=${q}`, "🌐", "GEM.wiki", "Global Energy Monitor")}
           ${link(`https://www.google.com/search?q=${encodeURIComponent(`"${p.name}" power station ${p.owner || ""}`)}`, "🔎", "Web search", "news & owner")}
           ${link(`https://www.google.com/maps/@${p.lat},${p.lon},2000m/data=!3m1!1e3`, "🛰️", "Satellite view", "check the site")}

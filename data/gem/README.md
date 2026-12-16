@@ -1,0 +1,1 @@
+Drop Global Energy Monitor power tracker downloads (.xlsx or .csv) in this folder. The energy workflow reads every file here and merges the plants — with their status (operating, construction, announced, retired) — into the energy map. Data is CC BY 4.0, Global Energy Monitor.

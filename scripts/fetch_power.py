@@ -1,54 +1,396 @@
 """Build the energy map dataset: data/power_plants.json
 
-Source: WRI Global Power Plant Database v1.3 (CC BY 4.0) — ~35,000 power stations in 167 countries
-with fuel, capacity, owner, commissioning year and reported/estimated generation.
-https://github.com/wri/global-power-plant-database
+Sources, merged into one list (each optional — a failing source is skipped):
+  0  WRI Global Power Plant Database v1.3 (CC BY 4.0) — ~35,000 operating plants, data to 2021.
+  1  Wikidata power stations (CC0) — current; includes plants under construction and retired, with Wikipedia links.
+  2  OpenStreetMap power plants with a stated MW output, and plants tagged as under construction (ODbL).
+  3  US EIA-860M monthly generator inventory (public domain) — operating, under construction, planned and retired.
+  4  UK Renewable Energy Planning Database (Open Government Licence) — operational, under construction and consented.
+  5  Global Energy Monitor trackers (CC BY 4.0) — read from data/gem/*.xlsx|csv if someone has added the download.
+
+Points from later sources that sit within ~2 km of an earlier plant of the same fuel are treated as the same plant:
+they only add what's missing (Wikipedia link, newer status). Everything else is added as a new plant.
 
 Compact format (keeps the file small enough for phones): repeated strings are stored once in lookup tables.
-Row: [lat, lon, name, fuel_i, mw, owner_i, year, country_i, gen_gwh, gen_year, url_i, id, other_fuels]
-  fuel_i / owner_i / country_i / url_i index into out["fuels"] / ["owners"] / ["countries"] ([iso3, name]) / ["urls"].
+Row: [lat, lon, name, fuel_i, mw, owner_i, year, country_i, gen_gwh, gen_year, url_i, id, other_fuels, status, src, wiki]
+  status = o operating | c under construction | p planned / consented | r retired
 """
-import csv, io, json, pathlib, time
+import csv, glob, io, json, math, pathlib, re, time
 import requests
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-URL = "https://raw.githubusercontent.com/wri/global-power-plant-database/master/output_database/global_power_plant_database.csv"
 UA = {"User-Agent": "tandarra-rigmap/1.0 (+https://github.com/tandarra/rigmap)"}
+SOURCES = [
+    {"name": "WRI Global Power Plant Database v1.3", "license": "CC BY 4.0", "url": "https://datasets.wri.org/dataset/globalpowerplantdatabase"},
+    {"name": "Wikidata", "license": "CC0", "url": "https://www.wikidata.org/"},
+    {"name": "OpenStreetMap", "license": "ODbL — © OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright"},
+    {"name": "US EIA-860M (monthly generator inventory)", "license": "Public domain", "url": "https://www.eia.gov/electricity/data/eia860m/"},
+    {"name": "UK Renewable Energy Planning Database", "license": "Open Government Licence", "url": "https://www.gov.uk/government/publications/renewable-energy-planning-database-monthly-extract"},
+    {"name": "Global Energy Monitor — power trackers", "license": "CC BY 4.0", "url": "https://globalenergymonitor.org/projects/global-integrated-power-tracker/"},
+]
+FUELS = ["Coal", "Gas", "Oil", "Hydro", "Nuclear", "Geothermal", "Solar", "Wind", "Biomass", "Waste", "Wave and Tidal", "Storage", "Cogeneration", "Petcoke", "Other"]
 
-text = requests.get(URL, headers=UA, timeout=300).text
-rows, T = [], {"fuels": {}, "owners": {}, "countries": {}, "urls": {}}
+
+def fuel_of(text):
+    t = (text or "").lower()
+    for pat, f in [(r"nuclear", "Nuclear"), (r"geotherm", "Geothermal"), (r"solar|photovolt|\bpv\b", "Solar"), (r"wind", "Wind"),
+                   (r"hydro|pumped|run.of.river|dam\b", "Hydro"), (r"tidal|wave", "Wave and Tidal"), (r"batter|storage", "Storage"),
+                   (r"coal|lignite|anthracite", "Coal"), (r"petcoke|petroleum coke", "Petcoke"), (r"biomass|bio.?gas|wood|landfill|bagasse", "Biomass"),
+                   (r"waste|refuse|incinerat", "Waste"), (r"natural gas|\bgas\b|ccgt|ocgt|combined cycle|lng", "Gas"), (r"oil|diesel|fuel oil|distillate", "Oil")]:
+        if re.search(pat, t):
+            return f
+    return "Other"
+
+
+T = {"fuels": {f: i for i, f in enumerate(FUELS)}, "owners": {"": 0}, "countries": {("", ""): 0}, "urls": {"": 0}}
 def ix(table, key):
     d = T[table]
     if key not in d:
         d[key] = len(d)
     return d[key]
 
-for r in csv.DictReader(io.StringIO(text)):
-    try:
-        lat, lon, mw = float(r["latitude"]), float(r["longitude"]), float(r["capacity_mw"] or 0)
-    except ValueError:
-        continue
-    gen, gy = "", ""
-    for y in range(2019, 2012, -1):           # latest reported generation, else latest estimate
-        v = r.get(f"generation_gwh_{y}")
-        if v:
-            gen, gy = round(float(v)), str(y); break
-    if not gen:
-        for y in range(2017, 2012, -1):
-            v = r.get(f"estimated_generation_gwh_{y}")
-            if v:
-                gen, gy = round(float(v)), f"{y} est."; break
-    yr = r["commissioning_year"]
-    yr = str(int(float(yr))) if yr else ""
-    other = "/".join(x for x in (r["other_fuel1"], r["other_fuel2"], r["other_fuel3"]) if x)
-    rows.append([round(lat, 4), round(lon, 4), r["name"], ix("fuels", r["primary_fuel"]), round(mw, 1), ix("owners", r["owner"]), yr,
-                 ix("countries", (r["country"], r["country_long"])), gen, gy, ix("urls", r["url"]), r["gppd_idnr"], other])
 
-out = {"updated": time.strftime("%Y-%m-%d"),
-       "source": {"name": "WRI Global Power Plant Database v1.3", "license": "CC BY 4.0", "url": "https://datasets.wri.org/dataset/globalpowerplantdatabase",
-                  "note": "Capacity and ownership as reported up to 2021; generation is the latest reported year or WRI's estimate."},
-       "columns": ["lat", "lon", "name", "fuel_i", "mw", "owner_i", "year", "country_i", "gen_gwh", "gen_year", "url_i", "id", "other_fuels"],
+rows = []
+grid = {}
+def cell(lat, lon):
+    return (round(lat / 0.02), round(lon / 0.02))
+def find_near(lat, lon, fuel, km=2.0):
+    cx, cy = cell(lat, lon)
+    best, bd = None, km
+    fi = T["fuels"].get(fuel, 14)
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            for r in grid.get((cx + dx, cy + dy), []):
+                if r[3] != fi:
+                    continue
+                d = math.hypot((r[0] - lat) * 111, (r[1] - lon) * 111 * math.cos(math.radians(lat)))
+                if d < bd:
+                    best, bd = r, d
+    return best
+def add(lat, lon, name, fuel, mw, owner, year, iso3, country, gen, gy, url, pid, other, status, src, wiki=""):
+    try:
+        mw = round(float(mw or 0), 1)
+    except ValueError:
+        mw = 0
+    r = [round(lat, 4), round(lon, 4), name, ix("fuels", fuel if fuel in FUELS else "Other"), mw, ix("owners", owner or ""),
+         str(year or ""), ix("countries", (iso3 or "", country or "")), gen, gy, ix("urls", url or ""), pid, other, status, src, wiki]
+    rows.append(r)
+    grid.setdefault(cell(lat, lon), []).append(r)
+    return r
+def merge_or_add(lat, lon, name, fuel, mw, owner, year, iso3, country, url, pid, status, src, wiki=""):
+    hit = find_near(lat, lon, fuel)
+    if hit:
+        if wiki and not hit[15]:
+            hit[15] = wiki
+        if status in ("r", "c") and hit[13] == "o" and src in (3, 4, 5):     # official registers may update status
+            hit[13] = status
+        try:
+            if not hit[4] and mw:
+                hit[4] = round(float(mw), 1)
+        except ValueError:
+            pass
+        if hit[5] == 0 and owner:
+            hit[5] = ix("owners", owner)
+        return False
+    add(lat, lon, name, fuel, mw, owner, year, iso3, country, "", "", url, pid, "", status, src, wiki)
+    return True
+
+
+# ---------- 0. WRI GPPD ----------
+try:
+    text = requests.get("https://raw.githubusercontent.com/wri/global-power-plant-database/master/output_database/global_power_plant_database.csv",
+                        headers=UA, timeout=300).text
+    n = 0
+    for r in csv.DictReader(io.StringIO(text)):
+        try:
+            lat, lon, mw = float(r["latitude"]), float(r["longitude"]), float(r["capacity_mw"] or 0)
+        except ValueError:
+            continue
+        gen, gy = "", ""
+        for y in range(2019, 2012, -1):
+            v = r.get(f"generation_gwh_{y}")
+            if v:
+                gen, gy = round(float(v)), str(y); break
+        if not gen:
+            for y in range(2017, 2012, -1):
+                v = r.get(f"estimated_generation_gwh_{y}")
+                if v:
+                    gen, gy = round(float(v)), f"{y} est."; break
+        yr = r["commissioning_year"]
+        add(lat, lon, r["name"], r["primary_fuel"], mw, r["owner"], str(int(float(yr))) if yr else "", r["country"], r["country_long"], gen, gy,
+            r["url"], r["gppd_idnr"], "/".join(x for x in (r["other_fuel1"], r["other_fuel2"], r["other_fuel3"]) if x), "o", 0)
+        n += 1
+    print("gppd:", n)
+except Exception as e:
+    print("gppd failed:", e)
+COUNTRY = {name: iso for (iso, name) in T["countries"] if name}
+
+
+# ---------- 1. Wikidata ----------
+def sparql(q):
+    for attempt in range(3):
+        try:
+            r = requests.get("https://query.wikidata.org/sparql", params={"query": q, "format": "json"},
+                             headers={**UA, "Accept": "application/sparql-results+json"}, timeout=300)
+            r.raise_for_status()
+            return r.json()["results"]["bindings"]
+        except Exception as e:
+            print("sparql attempt failed:", e); time.sleep(20)
+    return []
+try:
+    q = """
+SELECT ?item ?itemLabel ?coord ?cap ?ownLabel ?opLabel ?start ?end ?stateLabel ?typeLabel ?countryLabel ?article WHERE {
+  ?item wdt:P31/wdt:P279* wd:Q159719; wdt:P625 ?coord.
+  OPTIONAL { ?item wdt:P2109 ?cap. }
+  OPTIONAL { ?item wdt:P127 ?own. }
+  OPTIONAL { ?item wdt:P137 ?op. }
+  OPTIONAL { ?item wdt:P571|wdt:P729 ?start. }
+  OPTIONAL { ?item wdt:P576|wdt:P730|wdt:P3999 ?end. }
+  OPTIONAL { ?item wdt:P5817 ?state. }
+  OPTIONAL { ?item wdt:P31 ?type. }
+  OPTIONAL { ?item wdt:P17 ?country. }
+  OPTIONAL { ?article schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>. }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul,es,fr,de,pt,ru,zh,ja". }
+}"""
+    seen, added, merged = {}, 0, 0
+    for b in sparql(q):
+        qid = b["item"]["value"].rsplit("/", 1)[-1]
+        rec = seen.setdefault(qid, {"types": set()})
+        for k in ("itemLabel", "coord", "cap", "ownLabel", "opLabel", "start", "end", "stateLabel", "countryLabel", "article"):
+            if k in b and k not in rec:
+                rec[k] = b[k]["value"]
+        if "typeLabel" in b:
+            rec["types"].add(b["typeLabel"]["value"])
+    for qid, rec in seen.items():
+        try:
+            lon, lat = map(float, rec["coord"].replace("Point(", "").rstrip(")").split())
+        except Exception:
+            continue
+        name = rec.get("itemLabel", qid)
+        if name == qid:
+            continue
+        fuel = fuel_of(" ".join(rec["types"]) + " " + name)
+        state = (rec.get("stateLabel") or "").lower()
+        status = "r" if rec.get("end") or re.search(r"decommission|demolish|closed|retired|abandon", state) else \
+                 "c" if re.search(r"construction", state) else "p" if re.search(r"plan|propos", state) else "o"
+        try:
+            mw = float(rec.get("cap", 0) or 0)
+            mw = mw / 1e6 if mw > 1e5 else mw   # capacity stated in W instead of MW
+        except ValueError:
+            mw = 0
+        country = rec.get("countryLabel", "")
+        if merge_or_add(lat, lon, name, fuel, mw, rec.get("ownLabel") or rec.get("opLabel", ""), (rec.get("start") or "")[:4], COUNTRY.get(country, ""),
+                        country, f"https://www.wikidata.org/wiki/{qid}", qid, status, 1, rec.get("article", "")):
+            added += 1
+        else:
+            merged += 1
+    print(f"wikidata: {len(seen)} items, {added} new, {merged} matched existing")
+except Exception as e:
+    print("wikidata failed:", e)
+
+
+# ---------- 2. OpenStreetMap ----------
+try:
+    q = ('[out:json][timeout:900];('
+         'nwr["power"="plant"]["plant:output:electricity"~"[0-9.]+ ?(MW|GW)"];'
+         'nwr["construction:power"="plant"];nwr["power"="construction"]["construction"="plant"];);out center tags;')
+    data = None
+    for attempt in range(3):
+        try:
+            data = requests.post("https://overpass-api.de/api/interpreter", data={"data": q}, headers=UA, timeout=1000).json(); break
+        except Exception as e:
+            print("overpass attempt failed:", e); time.sleep(30)
+    added = merged = 0
+    for el in (data or {}).get("elements", []):
+        c = el if el["type"] == "node" else el.get("center")
+        t = el.get("tags", {})
+        if not c or not t.get("name"):
+            continue
+        m = re.match(r"([0-9.]+)\s*(MW|GW)", t.get("plant:output:electricity", ""))
+        try:
+            mw = float(m.group(1)) * (1000 if m.group(2) == "GW" else 1) if m else 0
+        except ValueError:
+            mw = 0
+        status = "c" if t.get("construction:power") == "plant" or t.get("power") == "construction" else "o"
+        fuel = fuel_of(" ".join(t.get(k, "") for k in ("plant:source", "generator:source", "plant:method", "name")))
+        wp = t.get("wikipedia", "")
+        if merge_or_add(c["lat"], c["lon"], t["name"], fuel, mw, t.get("operator", ""), (t.get("start_date") or "")[:4], "", "",
+                        f"https://www.openstreetmap.org/{el['type']}/{el['id']}", f"osm-{el['type'][0]}{el['id']}", status, 2,
+                        f"https://en.wikipedia.org/wiki/{wp.split(':', 1)[-1].replace(' ', '_')}" if wp.startswith("en:") else ""):
+            added += 1
+        else:
+            merged += 1
+    print(f"osm: {added} new, {merged} matched existing")
+except Exception as e:
+    print("osm failed:", e)
+
+
+# ---------- 3. US EIA-860M ----------
+def eia_sheet(ws):
+    it = ws.iter_rows(values_only=True)
+    hdr = None
+    for row in it:
+        if row and "Plant ID" in [str(x).strip() if x else "" for x in row]:
+            hdr = [str(x).strip() if x else "" for x in row]; break
+    if not hdr:
+        return []
+    return [dict(zip(hdr, row)) for row in it if row and any(row)]
+try:
+    import openpyxl
+    months = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
+    now = time.gmtime(); wb = None
+    for back in range(0, 6):
+        y, mi = now.tm_year, now.tm_mon - 1 - back
+        while mi < 0:
+            mi += 12; y -= 1
+        url = f"https://www.eia.gov/electricity/data/eia860m/xls/{months[mi]}_generator{y}.xlsx"
+        r = requests.get(url, headers=UA, timeout=300)
+        if r.ok and r.content[:2] == b"PK":
+            wb = openpyxl.load_workbook(io.BytesIO(r.content), read_only=True, data_only=True); print("eia:", url); break
+    if wb:
+        print("eia sheets:", wb.sheetnames)
+        plants = {}
+        for sheet, status in [("Operating", "o"), ("Planned", "p"), ("Retired", "r")]:
+            if sheet not in wb.sheetnames:
+                continue
+            for g in eia_sheet(wb[sheet]):
+                try:
+                    lat, lon = float(g.get("Latitude")), float(g.get("Longitude"))
+                except (TypeError, ValueError):
+                    continue
+                st = status
+                if sheet == "Planned" and str(g.get("Status", "")).strip()[:1] in ("U", "V", "T"):   # U/V/T = under construction / testing
+                    st = "c"
+                if sheet == "Retired" and str(g.get("Retirement Year") or "0")[:4] < "2015":
+                    continue
+                key = (g.get("Plant ID"), st)
+                p = plants.setdefault(key, {"lat": lat, "lon": lon, "name": g.get("Plant Name", ""), "owner": g.get("Entity Name", ""), "mw": 0, "tech": {},
+                                            "year": "", "st": st, "pid": g.get("Plant ID")})
+                try:
+                    mw = float(g.get("Nameplate Capacity (MW)") or 0)
+                except ValueError:
+                    mw = 0
+                p["mw"] += mw
+                tech = str(g.get("Technology", ""))
+                p["tech"][tech] = p["tech"].get(tech, 0) + mw
+                yr = str(g.get("Operating Year") or g.get("Planned Operation Year") or "")[:4]
+                p["year"] = min(p["year"], yr) if p["year"] and yr else (p["year"] or yr)
+        added = merged = 0
+        for p in plants.values():
+            tech = max(p["tech"], key=p["tech"].get) if p["tech"] else ""
+            if merge_or_add(p["lat"], p["lon"], p["name"], fuel_of(tech), p["mw"], p["owner"], p["year"], "USA", "United States of America",
+                            "https://www.eia.gov/electricity/data/browser/#/plant/" + str(p["pid"]), f"eia-{p['pid']}-{p['st']}", p["st"], 3):
+                added += 1
+            else:
+                merged += 1
+        print(f"eia: {len(plants)} plants, {added} new, {merged} matched existing")
+except Exception as e:
+    print("eia failed:", e)
+
+
+# ---------- 4. UK REPD ----------
+try:
+    from pyproj import Transformer
+    tf = Transformer.from_crs("EPSG:27700", "EPSG:4326", always_xy=True)
+    page = requests.get("https://www.gov.uk/api/content/government/publications/renewable-energy-planning-database-monthly-extract", headers=UA, timeout=120).json()
+    links = re.findall(r'(https://assets\.publishing\.service\.gov\.uk/[^"\\]+\.csv)', json.dumps(page))
+    print("repd csv:", links[:3])
+    t = requests.get(links[0], headers=UA, timeout=300).content.decode("latin-1")
+    rd = csv.DictReader(io.StringIO(t))
+    print("repd fields:", rd.fieldnames[:30])
+    added = merged = 0
+    for r in rd:
+        r = {k.strip(): v for k, v in r.items() if k}
+        st = (r.get("Development Status (short)") or "").lower()
+        status = "o" if "operational" in st else "c" if "under construction" in st else "r" if "decommission" in st else \
+                 "p" if re.search(r"awaiting construction|permission granted|application submitted", st) else None
+        if not status:
+            continue
+        try:
+            x, y = float(r.get("X-coordinate") or ""), float(r.get("Y-coordinate") or "")
+            lon, lat = tf.transform(x, y)
+            mw = float(r.get("Installed Capacity (MWelec)") or 0)
+        except ValueError:
+            continue
+        if merge_or_add(lat, lon, r.get("Site Name", ""), fuel_of(r.get("Technology Type", "")), mw, r.get("Operator (or Applicant)", ""),
+                        (r.get("Operational") or "")[-4:], "GBR", "United Kingdom", SOURCES[4]["url"], "repd-" + (r.get("Ref ID") or r.get("Old Ref ID") or ""), status, 4):
+            added += 1
+        else:
+            merged += 1
+    print(f"repd: {added} new, {merged} matched existing")
+except Exception as e:
+    print("repd failed:", e)
+
+
+# ---------- 5. Global Energy Monitor (if downloaded into data/gem/) ----------
+def g(r, *ks):
+    for k in ks:
+        for kk in r:
+            if kk.lower() == k.lower() and r[kk] not in (None, ""):
+                return str(r[kk]).strip()
+    return ""
+for path in sorted(glob.glob(str(ROOT / "data/gem/*.xlsx")) + glob.glob(str(ROOT / "data/gem/*.csv"))):
+    try:
+        if path.endswith(".csv"):
+            recs = list(csv.DictReader(open(path, encoding="utf-8-sig")))
+        else:
+            import openpyxl
+            wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+            recs = []
+            for ws in wb.worksheets:
+                it = ws.iter_rows(values_only=True)
+                hdr = next(it, None)
+                if not hdr or not any(h and re.search(r"latitude", str(h), re.I) for h in hdr):
+                    continue
+                hdr = [str(h or "").strip() for h in hdr]
+                recs += [dict(zip(hdr, row)) for row in it if row and any(row)]
+        print("gem", pathlib.Path(path).name, len(recs), "rows; columns:", list(recs[0].keys())[:40] if recs else [])
+        added = merged = 0
+        for r in recs:
+            try:
+                lat, lon = float(g(r, "Latitude")), float(g(r, "Longitude"))
+            except ValueError:
+                continue
+            st = g(r, "Status").lower()
+            status = "o" if st.startswith("operat") else "c" if "construction" in st else "p" if re.search(r"pre-permit|permitted|announced|planned", st) else \
+                     "r" if re.search(r"retired|mothball", st) else None
+            if not status:
+                continue   # cancelled / shelved
+            name = " ".join(x for x in (g(r, "Plant / Project name", "Project Name", "Plant name", "Name"), g(r, "Unit / Phase name", "Unit name", "Phase Name")) if x)
+            fuel = fuel_of(g(r, "Type", "Fuel", "Technology", "Fuel type") + " " + pathlib.Path(path).stem)
+            if merge_or_add(lat, lon, name, fuel, g(r, "Capacity (MW)", "Capacity"), g(r, "Owner(s)", "Owner", "Parent(s)", "Parent"), g(r, "Start year", "Start Year")[:4],
+                            "", g(r, "Country/Area", "Country/area", "Country"), g(r, "Wiki URL", "GEM wiki URL", "Wiki page"),
+                            g(r, "GEM unit/phase ID", "GEM location ID", "GEM unit ID") or name, status, 5):
+                added += 1
+            else:
+                merged += 1
+        print(f"gem {pathlib.Path(path).name}: {added} new, {merged} matched existing")
+    except Exception as e:
+        print("gem failed:", path, e)
+
+# countries for points that came without one: nearest plant that has one
+with_c = {}
+for r in rows:
+    if r[7]:
+        with_c.setdefault(cell(r[0], r[1]), r[7])
+for r in rows:
+    if not r[7]:
+        cx, cy = cell(r[0], r[1])
+        for d in range(0, 25):
+            hit = next((with_c[(cx + dx, cy + dy)] for dx in range(-d, d + 1) for dy in (-d, d) if (cx + dx, cy + dy) in with_c), None) or \
+                  next((with_c[(cx + dx, cy + dy)] for dy in range(-d, d + 1) for dx in (-d, d) if (cx + dx, cy + dy) in with_c), None)
+            if hit:
+                r[7] = hit; break
+
+if not rows:
+    raise SystemExit("no plants")
+has_gem = any(r[14] == 5 for r in rows)
+out = {"updated": time.strftime("%Y-%m-%d"), "sources": SOURCES,
+       "source": {"name": "WRI Global Power Plant Database, Wikidata, OpenStreetMap, US EIA-860M and UK REPD" + (", Global Energy Monitor" if has_gem else ""),
+                  "license": "CC BY 4.0 · CC0 · ODbL · public domain · OGL", "url": "https://github.com/tandarra/rigmap",
+                  "note": "Each plant shows which source it came from. WRI data runs to 2021; the other sources add newer, under-construction and planned plants."},
+       "columns": ["lat", "lon", "name", "fuel_i", "mw", "owner_i", "year", "country_i", "gen_gwh", "gen_year", "url_i", "id", "other_fuels", "status", "src", "wiki"],
        "fuels": list(T["fuels"]), "owners": list(T["owners"]), "countries": [list(c) for c in T["countries"]], "urls": list(T["urls"]), "rows": rows}
 (ROOT / "data/power_plants.json").write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False))
 from collections import Counter
-print(len(rows), "plants;", Counter(out["fuels"][r[3]] for r in rows).most_common())
+print(len(rows), "plants; by source", Counter(r[14] for r in rows), "by status", Counter(r[13] for r in rows))
