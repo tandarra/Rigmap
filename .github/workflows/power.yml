@@ -29,7 +29,7 @@ jobs:
         run: |
           git config user.name "rigmap-bot"
           git config user.email "rigmap-bot@users.noreply.github.com"
-          git add data/power_plants.json data/power_osm_cache.json data/power_wikidata_cache.json
+          git add data/power_plants.json
           git diff --cached --quiet && exit 0
           git commit -m "Power plants update $(date -u +%Y-%m-%d)"
           git pull --rebase && git push

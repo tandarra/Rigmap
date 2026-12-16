@@ -153,6 +153,15 @@
 
   // ---------- detail ----------
   const link = (href, icon, title, sub) => href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${icon}<span>${esc(title)}<small>${esc(sub)}</small></span></a>` : "";
+  function recordURL(p) {
+    if (p.url) return p.url;
+    if (/^Q\d+$/.test(p.id)) return `https://www.wikidata.org/wiki/${p.id}`;
+    let m = /^osm-([nwr])(\d+)$/.exec(p.id);
+    if (m) return `https://www.openstreetmap.org/${{ n: "node", w: "way", r: "relation" }[m[1]]}/${m[2]}`;
+    m = /^eia-(\d+)/.exec(p.id);
+    if (m) return `https://www.eia.gov/electricity/data/browser/#/plant/${m[1]}`;
+    return (D.sources || [])[p.src]?.url || "";
+  }
   function openPlant(i, fly) {
     const p = P[i]; if (!p) return;
     history.replaceState(null, "", "#plant=" + encodeURIComponent(p.id));
@@ -175,8 +184,8 @@
         <h4 class="sec">Weather now</h4><div id="wx"></div>
         <h4 class="sec">Verify &amp; explore</h4>
         <div class="links">
-          ${link(p.url, "📄", "Source record", p.url ? new URL(p.url, location.href).hostname : "")}
-          ${link(p.wiki || `https://en.wikipedia.org/w/index.php?search=${q}`, "📚", "Wikipedia", p.wiki ? "article" : "search")}
+          ${link(recordURL(p), "📄", "Source record", recordURL(p) ? new URL(recordURL(p), location.href).hostname : "")}
+          ${link(p.wiki ? `https://en.wikipedia.org/wiki/${encodeURIComponent(p.wiki).replace(/%2F/g, "/")}` : `https://en.wikipedia.org/w/index.php?search=${q}`, "📚", "Wikipedia", p.wiki ? "article" : "search")}
           ${link(`https://www.gem.wiki/index.php?search=${q}`, "🌐", "GEM.wiki", "Global Energy Monitor")}
           ${link(`https://www.google.com/search?q=${encodeURIComponent(`"${p.name}" power station ${p.owner || ""}`)}`, "🔎", "Web search", "news & owner")}
           ${link(`https://www.google.com/maps/@${p.lat},${p.lon},2000m/data=!3m1!1e3`, "🛰️", "Satellite view", "check the site")}

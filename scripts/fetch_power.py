@@ -13,6 +13,7 @@ they only add what's missing (Wikipedia link, newer status). Everything else is 
 
 Compact format (keeps the file small enough for phones): repeated strings are stored once in lookup tables.
 Row: [lat, lon, name, fuel_i, mw, owner_i, year, country_i, gen_gwh, gen_year, url_i, id, other_fuels, status, src, wiki]
+  wiki = English Wikipedia article title; source links for Wikidata / OSM / EIA records are built from the id in the browser.
   status = o operating | c under construction | p planned / consented | r retired
 """
 import csv, glob, io, json, math, pathlib, re, time
@@ -72,7 +73,7 @@ def add(lat, lon, name, fuel, mw, owner, year, iso3, country, gen, gy, url, pid,
         mw = round(float(mw or 0), 1)
     except ValueError:
         mw = 0
-    r = [round(lat, 4), round(lon, 4), name, ix("fuels", fuel if fuel in FUELS else "Other"), mw, ix("owners", owner or ""),
+    r = [round(lat, 3), round(lon, 3), name, ix("fuels", fuel if fuel in FUELS else "Other"), mw, ix("owners", owner or ""),
          str(year or ""), ix("countries", (iso3 or "", country or "")), gen, gy, ix("urls", url or ""), pid, other, status, src, wiki]
     rows.append(r)
     grid.setdefault(cell(lat, lon), []).append(r)
@@ -81,7 +82,7 @@ def merge_or_add(lat, lon, name, fuel, mw, owner, year, iso3, country, url, pid,
     hit = find_near(lat, lon, fuel)
     if hit:
         if wiki and not hit[15]:
-            hit[15] = wiki
+            hit[15] = wiki.replace("https://en.wikipedia.org/wiki/", "")
         if status in ("r", "c") and hit[13] == "o" and src in (3, 4, 5):     # official registers may update status
             hit[13] = status
         try:
@@ -94,6 +95,23 @@ def merge_or_add(lat, lon, name, fuel, mw, owner, year, iso3, country, url, pid,
         return False
     add(lat, lon, name, fuel, mw, owner, year, iso3, country, "", "", url, pid, "", status, src, wiki)
     return True
+
+
+PREV = None
+def reuse_previous(src):
+    """A source was unreachable this run: carry its plants over from the last published file instead of dropping them."""
+    global PREV
+    try:
+        PREV = PREV or json.loads((ROOT / "data/power_plants.json").read_text())
+    except Exception:
+        return
+    n = 0
+    for r in PREV.get("rows", []):
+        if len(r) > 14 and r[14] == src:
+            fuel = PREV["fuels"][r[3]]; owner = PREV["owners"][r[5]]; iso, cname = PREV["countries"][r[7]]
+            if merge_or_add(r[0], r[1], r[2], fuel, r[4], owner, r[6], iso, cname, "", r[11], r[13], src, r[15]):
+                n += 1
+    print(f"source {src}: unreachable — reused {n} plants from the previous file")
 
 
 # ---------- 0. WRI GPPD ----------
@@ -153,12 +171,9 @@ SELECT ?item ?itemLabel ?coord ?cap ?ownLabel ?opLabel ?start ?end ?stateLabel ?
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul,es,fr,de,pt,ru,zh,ja". }
 }"""
     seen, added, merged = {}, 0, 0
-    wcache = ROOT / "data/power_wikidata_cache.json"
     res = sparql(q)
-    if res:
-        wcache.write_text(json.dumps(res, separators=(",", ":"), ensure_ascii=False))
-    elif wcache.exists():
-        res = json.loads(wcache.read_text()); print("wikidata: using cached results", len(res))
+    if not res:
+        reuse_previous(1)
     for b in res:
         qid = b["item"]["value"].rsplit("/", 1)[-1]
         rec = seen.setdefault(qid, {"types": set()})
@@ -186,7 +201,7 @@ SELECT ?item ?itemLabel ?coord ?cap ?ownLabel ?opLabel ?start ?end ?stateLabel ?
             mw = 0
         country = rec.get("countryLabel", "")
         if merge_or_add(lat, lon, name, fuel, mw, rec.get("ownLabel") or rec.get("opLabel", ""), (rec.get("start") or "")[:4], COUNTRY.get(country, ""),
-                        country, f"https://www.wikidata.org/wiki/{qid}", qid, status, 1, rec.get("article", "")):
+                        country, "", qid, status, 1, rec.get("article", "").replace("https://en.wikipedia.org/wiki/", "")):
             added += 1
         else:
             merged += 1
@@ -200,18 +215,16 @@ try:
     q = ('[out:json][timeout:900];('
          'nwr["power"="plant"]["plant:output:electricity"~"[0-9.]+ ?(MW|GW)"];'
          'nwr["construction:power"="plant"];nwr["power"="construction"]["construction"="plant"];);out center tags;')
-    data, cache = None, ROOT / "data/power_osm_cache.json"
+    data = None
     for ep in ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"):
         try:
             data = requests.post(ep, data={"data": q}, headers=UA, timeout=1000).json()
             print("overpass ok:", ep, len(data.get("elements", [])))
-            cache.write_text(json.dumps({"elements": [{k: e[k] for k in ("type", "id", "lat", "lon", "center", "tags") if k in e} for e in data.get("elements", [])]},
-                                        separators=(",", ":"), ensure_ascii=False))
             break
         except Exception as e:
             print("overpass failed:", ep, e); time.sleep(20)
-    if not data and cache.exists():
-        data = json.loads(cache.read_text()); print("overpass: using cached OSM plants", len(data.get("elements", [])))
+    if not data:
+        reuse_previous(2)
     added = merged = 0
     for el in (data or {}).get("elements", []):
         c = el if el["type"] == "node" else el.get("center")
@@ -227,8 +240,7 @@ try:
         fuel = fuel_of(" ".join(t.get(k, "") for k in ("plant:source", "generator:source", "plant:method", "name")))
         wp = t.get("wikipedia", "")
         if merge_or_add(c["lat"], c["lon"], t["name"], fuel, mw, t.get("operator", ""), (t.get("start_date") or "")[:4], "", "",
-                        f"https://www.openstreetmap.org/{el['type']}/{el['id']}", f"osm-{el['type'][0]}{el['id']}", status, 2,
-                        f"https://en.wikipedia.org/wiki/{wp.split(':', 1)[-1].replace(' ', '_')}" if wp.startswith("en:") else ""):
+                        "", f"osm-{el['type'][0]}{el['id']}", status, 2, wp.split(':', 1)[-1].replace(' ', '_') if wp.startswith("en:") else ""):
             added += 1
         else:
             merged += 1
@@ -291,7 +303,7 @@ try:
         for p in plants.values():
             tech = max(p["tech"], key=p["tech"].get) if p["tech"] else ""
             if merge_or_add(p["lat"], p["lon"], p["name"], fuel_of(tech), p["mw"], p["owner"], p["year"], "USA", "United States of America",
-                            "https://www.eia.gov/electricity/data/browser/#/plant/" + str(p["pid"]), f"eia-{p['pid']}-{p['st']}", p["st"], 3):
+                            "", f"eia-{p['pid']}-{p['st']}", p["st"], 3):
                 added += 1
             else:
                 merged += 1
