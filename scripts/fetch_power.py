@@ -292,8 +292,15 @@ except Exception as e:
 try:
     from pyproj import Transformer
     tf = Transformer.from_crs("EPSG:27700", "EPSG:4326", always_xy=True)
-    page = requests.get("https://www.gov.uk/api/content/government/publications/renewable-energy-planning-database-monthly-extract", headers=UA, timeout=120).json()
-    links = re.findall(r'(https://assets\.publishing\.service\.gov\.uk/[^"\\]+\.csv)', json.dumps(page))
+    links = []
+    for u in ("https://www.gov.uk/api/content/government/publications/renewable-energy-planning-database-monthly-extract",
+              "https://www.gov.uk/government/publications/renewable-energy-planning-database-monthly-extract"):
+        try:
+            links = re.findall(r'(https://assets\.publishing\.service\.gov\.uk/[^"\'<>\s\\]+\.csv)', requests.get(u, headers=UA, timeout=120).text)
+        except Exception as e:
+            print("repd page failed:", u, e)
+        if links:
+            break
     print("repd csv:", links[:3])
     t = requests.get(links[0], headers=UA, timeout=300).content.decode("latin-1")
     rd = csv.DictReader(io.StringIO(t))
