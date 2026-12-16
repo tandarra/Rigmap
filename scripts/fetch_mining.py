@@ -277,12 +277,52 @@ RAIL_REGION = os.environ.get("RAIL_REGION", "")   # "au" or "world": the rail jo
 W_TILES = [t for t in WORLD_TILES if not in_tiles(-20, 120, [t])] + ["-30,90,0,135"]
 if RAIL_REGION == "world":
     AU_TILES = []
+# Australia: Geoscience Australia's Foundation Rail Infrastructure (CC BY 4.0) — authoritative and far more reliable than Overpass
+GA_RAIL = "https://services.ga.gov.au/gis/rest/services/Foundation_Rail_Infrastructure/MapServer/1/query"
+MINING_RAIL_RX = re.compile(r"rio tinto|hamersley|robe river|pilbara|bhp|mt newman|mount newman|goldsworthy|fortescue|\bfmg\b|roy hill|hancock|aurizon|"
+                            r"arc infrastructure|brookfield|goonyella|blackwater|moura|newlands|goonyella|hunter valley|coal|\\bore\\b|\\bmines?\\b|mining|bauxite|"
+                            r"alcoa|south32|glencore|whitehaven|yancoal|anglo|peabody|mineral resources|atlas iron|one rail|genesee", re.I)
+ga_ok = False
+if not SKIP_RAIL and RAIL_REGION != "world":
+    try:
+        off, n_ga, kept = 0, 0, 0
+        while True:
+            r = requests.get(GA_RAIL, params={"where": "operational_status='Operational'", "outFields": "objectid,name,owner,operator,featuresubtype,alternative_name",
+                                              "outSR": 4326, "maxAllowableOffset": 0.0005, "f": "geojson", "resultOffset": off, "resultRecordCount": 2000,
+                                              "orderByFields": "objectid"}, headers=UA, timeout=180)
+            r.raise_for_status()
+            feats = r.json().get("features", [])
+            for f in feats:
+                pr = f.get("properties") or {}
+                if (pr.get("featuresubtype") or "").lower().startswith("tram"):
+                    continue
+                txt = " ".join(str(pr.get(k) or "") for k in ("name", "owner", "operator", "alternative_name"))
+                if not MINING_RAIL_RX.search(txt):
+                    continue
+                g = f.get("geometry") or {}
+                paths = [g["coordinates"]] if g.get("type") == "LineString" else g.get("coordinates", []) if g.get("type") == "MultiLineString" else []
+                for i, path in enumerate(paths):
+                    ways[f"ga-{pr.get('objectid')}-{i}"] = {"type": "way", "id": f"ga-{pr.get('objectid')}-{i}",
+                        "tags": {"name": pr.get("name") or "", "operator": pr.get("operator") or "", "owner": pr.get("owner") or "", "usage": "freight"},
+                        "geometry": [{"lon": x, "lat": y} for x, y, *_ in path]}
+                    kept += 1
+            n_ga += len(feats)
+            if len(feats) < 2000:
+                break
+            off += 2000
+        print(f"rail Australia (Geoscience Australia): {n_ga} operational segments, {kept} mining/heavy-haul lines kept")
+        ga_ok = kept > 0
+    except Exception as e:
+        print("rail Australia (Geoscience Australia) failed, falling back to Overpass:", str(e)[:300])
+if ga_ok:
+    AU_TILES = []
 els_au, fail_au = overpass_tiles(RAIL_AU_BODY, AU_TILES, "rail Australia", out="out geom tags;", force=True)
 els_w, fail_w = overpass_tiles(RAIL_WORLD_BODY, [] if SKIP_RAIL or RAIL_REGION == "au" else W_TILES, "rail world", out="out geom tags;", force=True)
 rail_failed = fail_au + fail_w
 # areas not queried this run keep their lines from the previous file
-queried_ok = [t for t in AU_TILES + ([] if SKIP_RAIL or RAIL_REGION == "au" else W_TILES) if t not in rail_failed]
+queried_ok = [t for t in AU_TILES + ([] if SKIP_RAIL or RAIL_REGION == "au" else W_TILES) if t not in rail_failed] + (AU_TILES_ALL if ga_ok else [])
 rail_failed += {"au": W_TILES, "world": AU_TILES_ALL}.get(RAIL_REGION, [])
+rail_failed = [t for t in rail_failed if not (ga_ok and t in AU_TILES_ALL)]
 for el in els_au + els_w:
     if el.get("type") == "way" and el.get("geometry"):
         ways[el["id"]] = el
@@ -296,7 +336,7 @@ except Exception as e:
 
 def norm_op(o):
     o = (o or "").strip()
-    for k, rx in (("Rio Tinto", r"rio tinto|hamersley|robe river"), ("BHP", r"bhp|mt newman|mount newman"), ("Fortescue", r"fortescue|fmg|the pilbara infrastructure"),
+    for k, rx in (("Rio Tinto", r"rio tinto|hamersley|robe river|pilbara rail"), ("BHP", r"bhp|mt newman|mount newman"), ("Fortescue", r"fortescue|fmg|the pilbara infrastructure"),
                   ("Roy Hill", r"roy hill|hancock"), ("Aurizon", r"aurizon|queensland rail national|qr national"), ("Arc Infrastructure", r"arc infrastructure|brookfield rail|westnet"),
                   ("ARTC", r"artc|australian rail track"), ("Vale", r"^vale|vli|carajás|carajas|vitória a minas"), ("QNS&L", r"qns|quebec north shore|québec north shore"),
                   ("SNIM", r"snim|mauritan"), ("Cartier", r"cartier|arcelormittal"), ("LKAB", r"lkab"), ("Transnet", r"transnet|sishen|saldanha")):
