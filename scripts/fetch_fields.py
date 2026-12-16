@@ -148,8 +148,13 @@ if not uk_off:
 # UK fallback: the data.gov.uk catalogue lists a GeoJSON download of the NSTA field outlines
 if not uk_off:
     try:
-        meta = requests.get("https://ckan.publishing.service.gov.uk/api/3/action/package_show", params={"id": "81cb380b-972f-4a9c-af68-28fc95ff0399"},
-                            headers=UA, timeout=120).json()["result"]
+        meta = None
+        for pid in ("nsta-offshore-fields-wgs844", "81cb380b-972f-4a9c-af68-28fc95ff0399", "oga-offshore-fields-wgs84"):
+            j = requests.get("https://ckan.publishing.service.gov.uk/api/3/action/package_show", params={"id": pid}, headers=UA, timeout=120).json()
+            if j.get("success"):
+                meta = j["result"]; break
+            print("ckan", pid, j.get("error"))
+        print("ckan resources:", [(r.get("format"), r.get("url")) for r in meta["resources"]])
         url = next(r["url"] for r in meta["resources"] if (r.get("format") or "").lower() == "geojson")
         print("nsta geojson:", url)
         n = 0
@@ -190,9 +195,9 @@ def wfs_layer(base, pattern, src, name_keys, hc_keys, status_keys, op_keys, extr
 
 
 for args in [
-    ("https://gishub.anp.gov.br/geoserver/BD_ANP/ows", r"campo", 3, ("NOM_CAMPO", "CAMPO", "NOME_CAMPO", "nome"), ("FLUIDO", "TIPO_FLUIDO", "HIDROCARBONETO", "fluido"),
-     ("ETAPA", "SITUACAO", "SITUACAO_CAMPO", "FASE"), ("OPERADOR", "OPERADORA", "NOM_OPERADOR")),
-    ("https://opendata.maps.vic.gov.au/geoserver/wfs", r"oil_?gas|oilgas", 4, ("FIELD_NAME", "field_name", "NAME", "name"), ("TYPE", "FIELD_TYPE", "type", "hc_type", "PRODUCT"),
+    ("https://gishub.anp.gov.br/geoserver/BD_ANP/ows", r"campo", 3, ("NOM_CAMPO", "CAMPO", "NOME_CAMPO", "nome"), ("FLUIDO_PRI", "FLUIDO", "TIPO_FLUIDO", "fluido"),
+     ("ETAPA", "SITUACAO", "SITUACAO_CAMPO", "FASE"), ("OPERADOR_C", "OPERADOR", "OPERADORA", "NOM_OPERADOR")),
+    ("https://opendata.maps.vic.gov.au/geoserver/wfs", r"oil_?gas|oilgas", 4, ("FIELD_NAME", "field_name", "NAME", "name"), ("fieldtype", "TYPE", "FIELD_TYPE", "type"),
      ("STATUS", "status"), ("OPERATOR", "operator")),
     ("https://www.nlog.nl/arcgis/services/NLOG_WFS/gdw_ng_wfs_field_utm/MapServer/WFSServer", r"field|veld", 5, ("FIELD_NAME", "NAME", "VELD_NAAM"),
      ("RESULT", "FIELD_TYPE", "TYPE"), ("STATUS",), ("OPERATOR", "OWNER")),
