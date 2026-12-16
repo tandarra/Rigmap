@@ -807,7 +807,7 @@ def energinet():
 
 
 # ---------------------------------------------------------------- Taipower (Taiwan)
-TW_FUEL = [("核能", "Nuclear"), ("燃煤", "Coal"), ("汽電共生", "Other"), ("燃氣", "Gas"), ("燃油", "Oil"), ("輕油", "Oil"),
+TW_FUEL = [("核能", "Nuclear"), ("燃煤", "Coal"), ("汽電共生", "Other"), ("燃氣", "Gas"), ("燃油", "Oil"), ("燃料油", "Oil"), ("輕油", "Oil"),
            ("抽蓄", "Storage"), ("儲能", "Storage"), ("水力", "Hydro"), ("風力", "Wind"), ("太陽能", "Solar"), ("地熱", "Geothermal"),
            ("生質", "Biomass"), ("再生", "Biomass"),
            (r"nuclear", "Nuclear"), (r"coal", "Coal"), (r"lng|gas", "Gas"), (r"co-?gen", "Other"), (r"oil|diesel", "Oil"),
@@ -857,7 +857,7 @@ def taipower():
         ts = iso(NOW)
     put("tw", {"name": "Taiwan", "country": "Taiwan", "names": ["Taiwan"], "lat": 23.7, "lon": 121.0, "ts": ts,
                "gen": gen, "load": gen + pumping, "net_import": 0, "islanded": True, "fuels": fuels,
-               "load_note": "Computed: generation minus pumped-storage pumping. Taiwan's grid has no links to other grids.",
+               "load_note": "Computed: generation minus storage charging and pumped-storage pumping. Taiwan's grid has no links to other grids.",
                "gen_note": "Sum of Taipower's unit-by-unit net output (includes IPPs and co-generation; 'Co-Gen' shown as Other).",
                "source": {"name": "Taipower open data — generation by unit", "url": "https://data.gov.tw/dataset/8931", "licence": "Open Government Data License, version 1.0 (Taiwan)"}})
 
