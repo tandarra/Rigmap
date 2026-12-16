@@ -261,7 +261,7 @@ def country_at(lat, lon):
 
 # ---------- 4. mining railways (run early, before the slow mine queries, so the time budget never squeezes them out) ----------
 RAIL_OPS = "Rio Tinto|BHP|Fortescue|^FMG|Roy Hill|Aurizon|^Vale|^VLI|QNS|Quebec North Shore|Québec North Shore|SNIM|Anglo American|Pilbara|Arc Infrastructure|Hancock|Iron Ore Company|Cartier|ArcelorMittal|Kumba|LKAB|Malmbanan|Sishen|Mineral Resources|Atlas Iron|Whitehaven|Glencore"
-AU_TILES = ["-26,114,-19,124", "-19,114,-12,130", "-36,113,-26,124", "-36,124,-26,140", "-26,124,-10,140", "-30,140,-20,154", "-20,140,-10,154", "-44,140,-30,154"]   # Pilbara first
+AU_TILES = AU_TILES_ALL = ["-26,114,-19,124", "-19,114,-12,130", "-36,113,-26,124", "-36,124,-26,140", "-26,124,-10,140", "-30,140,-20,154", "-20,140,-10,154", "-44,140,-30,154"]   # Pilbara first
 RAIL_AU_BODY = ('way["railway"~"^(rail|narrow_gauge)$"]["usage"~"industrial|freight"];'
                 'way["railway"~"^(rail|narrow_gauge)$"]["usage"="main"]["operator"~"Aurizon|Arc Infrastructure|ARTC|Australian Rail Track|BHP|Rio Tinto|Fortescue|Roy Hill|Pacific National|Watco|One Rail",i];'
                 f'way["railway"~"^(rail|narrow_gauge)$"]["operator"~"{RAIL_OPS}",i];')
@@ -273,9 +273,16 @@ import os
 SKIP_RAIL = bool(os.environ.get("SKIP_RAIL"))   # the main mining job leaves railways to the separate rail job
 if SKIP_RAIL:
     AU_TILES = []
+RAIL_REGION = os.environ.get("RAIL_REGION", "")   # "au" or "world": the rail job runs them as separate steps, committing after each
+W_TILES = [t for t in WORLD_TILES if not in_tiles(-20, 120, [t])] + ["-30,90,0,135"]
+if RAIL_REGION == "world":
+    AU_TILES = []
 els_au, fail_au = overpass_tiles(RAIL_AU_BODY, AU_TILES, "rail Australia", out="out geom tags;", force=True)
-els_w, fail_w = overpass_tiles(RAIL_WORLD_BODY, [] if SKIP_RAIL else [t for t in WORLD_TILES if not in_tiles(-20, 120, [t])] + ["-30,90,0,135"], "rail world", out="out geom tags;", force=True)
+els_w, fail_w = overpass_tiles(RAIL_WORLD_BODY, [] if SKIP_RAIL or RAIL_REGION == "au" else W_TILES, "rail world", out="out geom tags;", force=True)
 rail_failed = fail_au + fail_w
+# areas not queried this run keep their lines from the previous file
+queried_ok = [t for t in AU_TILES + ([] if SKIP_RAIL or RAIL_REGION == "au" else W_TILES) if t not in rail_failed]
+rail_failed += {"au": W_TILES, "world": AU_TILES_ALL}.get(RAIL_REGION, [])
 for el in els_au + els_w:
     if el.get("type") == "way" and el.get("geometry"):
         ways[el["id"]] = el
@@ -331,7 +338,8 @@ if ways:
 if rail_failed:
     try:
         old = json.loads(RAIL_OUT.read_text())
-        back = [f for f in old.get("features", []) if in_tiles(f["geometry"]["coordinates"][0][1], f["geometry"]["coordinates"][0][0], rail_failed)]
+        back = [f for f in old.get("features", []) if in_tiles(f["geometry"]["coordinates"][0][1], f["geometry"]["coordinates"][0][0], rail_failed)
+                and not in_tiles(f["geometry"]["coordinates"][0][1], f["geometry"]["coordinates"][0][0], queried_ok)]
         rail_feats += back
         print("rail: reused", len(back), "lines from the previous file for tiles that failed")
     except Exception:

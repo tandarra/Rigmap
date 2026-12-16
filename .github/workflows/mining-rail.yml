@@ -17,7 +17,7 @@ concurrency:
 jobs:
   rail:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,11 +27,24 @@ jobs:
       - run: python scripts/fetch_mining.py
         env:
           RAIL_ONLY: "1"
-      - name: Commit if changed
+          RAIL_REGION: au
+      - name: Commit Australia
         run: |
           git config user.name "rigmap-bot"
           git config user.email "rigmap-bot@users.noreply.github.com"
           git add data/mining_rail.geojson
           git diff --cached --quiet && exit 0
-          git commit -m "Mining railways update"
+          git commit -m "Mining railways update (Australia)"
+          git pull --rebase && git push
+      - run: python scripts/fetch_mining.py
+        env:
+          RAIL_ONLY: "1"
+          RAIL_REGION: world
+      - name: Commit world
+        run: |
+          git config user.name "rigmap-bot"
+          git config user.email "rigmap-bot@users.noreply.github.com"
+          git add data/mining_rail.geojson
+          git diff --cached --quiet && exit 0
+          git commit -m "Mining railways update (world)"
           git pull --rebase && git push
