@@ -135,7 +135,7 @@
   function buildMapLayers() {
     const box = $("#f-maplayers");
     if (!box || !FIELDS) { box && box.closest("section").remove(); return; }
-    [["wikidata", "Oil & gas fields", "#a3e635"], ["outlines", "Field outlines (Norway)", "#2dd4bf"], ["wells", "Oil & gas wells", "#e2e8f0"]].forEach(([k, label, col]) => {
+    [["wikidata", "Oil & gas fields", "#a3e635"], ["outlines", "Field outlines (official data)", "#2dd4bf"], ["wells", "Oil & gas wells", "#e2e8f0"]].forEach(([k, label, col]) => {
       const lay = FIELDS[k], b = document.createElement("button");
       b.className = "chip"; b.setAttribute("aria-pressed", map.hasLayer(lay));
       b.innerHTML = `<span class="dot" style="background:${col}"></span>${label}`;

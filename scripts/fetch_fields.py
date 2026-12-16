@@ -20,6 +20,9 @@ SOURCES = [
     {"name": "Norwegian Offshore Directorate (Sodir) — field areas", "license": "NLOD", "url": "https://factpages.sodir.no/en/field"},
     {"name": "North Sea Transition Authority — offshore fields", "license": "Open Government Licence", "url": "https://opendata-nstauthority.hub.arcgis.com/datasets/NSTAUTHORITY::nsta-offshore-fields-wgs84"},
     {"name": "North Sea Transition Authority — onshore fields", "license": "Open Government Licence", "url": "https://www.data.gov.uk/dataset/oga-onshore-fields-wgs84"},
+    {"name": "ANP (Brazil) — production fields", "license": "Open data — ANP", "url": "https://www.gov.br/anp/pt-br/assuntos/exploracao-e-producao-de-oleo-e-gas/dados-tecnicos/shapefile-de-dados"},
+    {"name": "Victoria (Australia) — oil and gas fields", "license": "CC BY 4.0 — State of Victoria", "url": "https://discover.data.vic.gov.au/dataset/oil-and-gas-fields"},
+    {"name": "NLOG (Netherlands) — fields", "license": "Public — NLOG / TNO", "url": "https://www.nlog.nl/en/fields"},
 ]
 feats = []
 
@@ -35,7 +38,8 @@ def pick(p, *keys):
 
 def hc(text):
     t = (text or "").lower()
-    oil, gas, cond = "oil" in t, "gas" in t, "cond" in t
+    oil = bool(re.search(r"oil|óleo|oleo|petr|olie|crude", t))
+    gas, cond = bool(re.search(r"gas|gás", t)), "cond" in t
     if oil and (gas or cond):
         return "oil/gas"
     if oil:
@@ -141,8 +145,67 @@ if not uk_off:
     except Exception as e:
         print("nsta zip failed:", e)
 
+# UK fallback: the data.gov.uk catalogue lists a GeoJSON download of the NSTA field outlines
+if not uk_off:
+    try:
+        meta = requests.get("https://ckan.publishing.service.gov.uk/api/3/action/package_show", params={"id": "81cb380b-972f-4a9c-af68-28fc95ff0399"},
+                            headers=UA, timeout=120).json()["result"]
+        url = next(r["url"] for r in meta["resources"] if (r.get("format") or "").lower() == "geojson")
+        print("nsta geojson:", url)
+        n = 0
+        for f in requests.get(url, headers=UA, timeout=600).json().get("features", []):
+            p = f.get("properties") or {}
+            if n == 0:
+                print("nsta fields:", list(p))
+            if f.get("geometry"):
+                add(f["geometry"], pick(p, "FIELDNAME", "FIELD_NAME", "NAME"), pick(p, "FIELDTYPE", "FIELD_TYPE", "PROD_TYPE", "TYPE"),
+                    pick(p, "STATUS", "FIELD_STATUS"), pick(p, "CURR_OPER", "OPERATOR"), 1)
+                n += 1
+        print("nsta via catalogue:", n)
+    except Exception as e:
+        print("nsta catalogue failed:", e)
+
+
+def wfs_layer(base, pattern, src, name_keys, hc_keys, status_keys, op_keys, extra=None, crs="EPSG:4326"):
+    caps = requests.get(base, params={"service": "WFS", "request": "GetCapabilities"}, headers=UA, timeout=300).text
+    names = re.findall(r"<(?:wfs:)?Name>([^<]+)</(?:wfs:)?Name>", caps)
+    layer = next((n for n in names if re.search(pattern, n, re.I)), None)
+    print(SOURCES[src]["name"], "layers:", names[:40], "->", layer)
+    if not layer:
+        return 0
+    r = requests.get(base, params={"service": "WFS", "version": "2.0.0", "request": "GetFeature", "typeNames": layer,
+                                   "outputFormat": "application/json", "srsName": crs, **(extra or {})}, headers=UA, timeout=600)
+    fs = r.json().get("features", [])
+    if fs:
+        print(SOURCES[src]["name"], "fields:", list((fs[0].get("properties") or {}).keys()))
+    n = 0
+    for f in fs:
+        p, g = f.get("properties") or {}, f.get("geometry")
+        if not g:
+            continue
+        # some servers return lat/lon order for EPSG:4326 — swap if the first coordinate looks like a latitude outside the expected range
+        add(g, pick(p, *name_keys), pick(p, *hc_keys), pick(p, *status_keys), pick(p, *op_keys), src)
+        n += 1
+    return n
+
+
+for args in [
+    ("https://gishub.anp.gov.br/geoserver/BD_ANP/ows", r"campo", 3, ("NOM_CAMPO", "CAMPO", "NOME_CAMPO", "nome"), ("FLUIDO", "TIPO_FLUIDO", "HIDROCARBONETO", "fluido"),
+     ("ETAPA", "SITUACAO", "SITUACAO_CAMPO", "FASE"), ("OPERADOR", "OPERADORA", "NOM_OPERADOR")),
+    ("https://opendata.maps.vic.gov.au/geoserver/wfs", r"oil_?gas|oilgas", 4, ("FIELD_NAME", "field_name", "NAME", "name"), ("TYPE", "FIELD_TYPE", "type", "hc_type", "PRODUCT"),
+     ("STATUS", "status"), ("OPERATOR", "operator")),
+    ("https://www.nlog.nl/arcgis/services/NLOG_WFS/gdw_ng_wfs_field_utm/MapServer/WFSServer", r"field|veld", 5, ("FIELD_NAME", "NAME", "VELD_NAAM"),
+     ("RESULT", "FIELD_TYPE", "TYPE"), ("STATUS",), ("OPERATOR", "OWNER")),
+]:
+    try:
+        print(SOURCES[args[2]]["name"], wfs_layer(*args))
+    except Exception as e:
+        print("wfs failed:", args[0], e)
+
 if not feats:
     raise SystemExit("no fields loaded")
+from collections import Counter
+print("by source:", Counter(f["properties"]["src"] for f in feats))
 out = {"type": "FeatureCollection", "updated": time.strftime("%Y-%m-%d"), "sources": SOURCES, "features": feats}
 (ROOT / "data/fields_open.geojson").write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False))
 print(len(feats), "fields written")

@@ -2,7 +2,7 @@
    RigFields.attach(map, layersControl, { wikidata: true|false, outlines: true|false, esc })
    - "Oil & gas fields (Wikidata)": ~6,600 fields, gas fields, refineries, LNG terminals and platforms worldwide (CC0),
      labelled by name once zoomed in, so you can see which field a rig or platform sits on.
-   - "Field outlines (Norway, Sodir)": reservoir polygons from data/fields_open.geojson.
+   - "Field outlines from government registers": reservoir polygons from data/fields_open.geojson.
    Both load lazily the first time they are switched on. */
 (() => {
   "use strict";
@@ -103,7 +103,7 @@
 
     if (opts.wikidata !== false) ctl.addOverlay(wdGroup, "Oil & gas fields (Wikidata)");
     if (opts.wells) ctl.addOverlay(wl, "Oil & gas wells (open data)");
-    if (opts.outlines) ctl.addOverlay(ol, "Field outlines (Norway)");
+    if (opts.outlines) ctl.addOverlay(ol, "Field outlines (official data)");
     if (opts.wikidataOn) wdGroup.addTo(map);
     if (opts.outlinesOn) ol.addTo(map);
     return { wikidata: wdGroup, outlines: ol, wells: wl, wellsIndex: () => (WIDX ? Promise.resolve(WIDX) : get(base + "data/wells/index.json").then((x) => (WIDX = x))) };
