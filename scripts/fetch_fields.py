@@ -145,6 +145,41 @@ if not uk_off:
     except Exception as e:
         print("nsta zip failed:", e)
 
+# UK: find the NSTA field layer through ArcGIS Online (the NSTA hub is hosted there) and page through it
+def nsta_via_arcgis_online():
+    ids = []
+    for q in ("NSTA Offshore Fields WGS84", "OGA Offshore Fields WGS84"):
+        try:
+            j = requests.get("https://opendata-nstauthority.hub.arcgis.com/api/v3/datasets", params={"q": q, "page[size]": 10}, headers=UA, timeout=120).json()
+            ids += [d["id"].split("_")[0] for d in j.get("data", []) if re.search(r"offshore.?fields", d.get("attributes", {}).get("name", ""), re.I)
+                    and re.search(r"wgs", d.get("attributes", {}).get("name", ""), re.I)]
+        except Exception as e:
+            print("hub search failed:", e)
+    ids += ["ab4f6b9519794522aa6ffa6c31617bf8"]
+    for iid in dict.fromkeys(ids):
+        try:
+            item = requests.get(f"https://www.arcgis.com/sharing/rest/content/items/{iid}", params={"f": "json"}, headers=UA, timeout=120).json()
+            url = item.get("url")
+            print("arcgis item", iid, item.get("title"), url)
+            if url:
+                url = url.rstrip("/")
+                if not re.search(r"/\d+$", url):
+                    url += "/0"
+                n = arcgis(url, 1)
+                if n:
+                    return n
+        except Exception as e:
+            print("arcgis item failed:", iid, e)
+    return 0
+
+
+if not uk_off:
+    try:
+        uk_off = nsta_via_arcgis_online()
+        print("nsta via arcgis online:", uk_off)
+    except Exception as e:
+        print("nsta arcgis online failed:", e)
+
 # UK fallback: the data.gov.uk catalogue lists a GeoJSON download of the NSTA field outlines
 if not uk_off:
     try:
