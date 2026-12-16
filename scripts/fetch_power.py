@@ -133,7 +133,7 @@ def sparql(q):
             r = requests.get("https://query.wikidata.org/sparql", params={"query": q, "format": "json"},
                              headers={**UA, "Accept": "application/sparql-results+json"}, timeout=300)
             r.raise_for_status()
-            return r.json()["results"]["bindings"]
+            return json.loads(r.text, strict=False)["results"]["bindings"]   # tolerate stray control characters in labels
         except Exception as e:
             print("sparql attempt failed:", e); time.sleep(20)
     return []
@@ -153,7 +153,13 @@ SELECT ?item ?itemLabel ?coord ?cap ?ownLabel ?opLabel ?start ?end ?stateLabel ?
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul,es,fr,de,pt,ru,zh,ja". }
 }"""
     seen, added, merged = {}, 0, 0
-    for b in sparql(q):
+    wcache = ROOT / "data/power_wikidata_cache.json"
+    res = sparql(q)
+    if res:
+        wcache.write_text(json.dumps(res, separators=(",", ":"), ensure_ascii=False))
+    elif wcache.exists():
+        res = json.loads(wcache.read_text()); print("wikidata: using cached results", len(res))
+    for b in res:
         qid = b["item"]["value"].rsplit("/", 1)[-1]
         rec = seen.setdefault(qid, {"types": set()})
         for k in ("itemLabel", "coord", "cap", "ownLabel", "opLabel", "start", "end", "stateLabel", "countryLabel", "article"):
