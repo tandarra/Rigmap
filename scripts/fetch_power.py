@@ -194,12 +194,18 @@ try:
     q = ('[out:json][timeout:900];('
          'nwr["power"="plant"]["plant:output:electricity"~"[0-9.]+ ?(MW|GW)"];'
          'nwr["construction:power"="plant"];nwr["power"="construction"]["construction"="plant"];);out center tags;')
-    data = None
-    for attempt in range(3):
+    data, cache = None, ROOT / "data/power_osm_cache.json"
+    for ep in ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"):
         try:
-            data = requests.post("https://overpass-api.de/api/interpreter", data={"data": q}, headers=UA, timeout=1000).json(); break
+            data = requests.post(ep, data={"data": q}, headers=UA, timeout=1000).json()
+            print("overpass ok:", ep, len(data.get("elements", [])))
+            cache.write_text(json.dumps({"elements": [{k: e[k] for k in ("type", "id", "lat", "lon", "center", "tags") if k in e} for e in data.get("elements", [])]},
+                                        separators=(",", ":"), ensure_ascii=False))
+            break
         except Exception as e:
-            print("overpass attempt failed:", e); time.sleep(30)
+            print("overpass failed:", ep, e); time.sleep(20)
+    if not data and cache.exists():
+        data = json.loads(cache.read_text()); print("overpass: using cached OSM plants", len(data.get("elements", [])))
     added = merged = 0
     for el in (data or {}).get("elements", []):
         c = el if el["type"] == "node" else el.get("center")
