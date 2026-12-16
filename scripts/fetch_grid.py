@@ -579,11 +579,17 @@ def ieso():
     try:   # 5-minute real-time totals (current hour)
         rt = strip(ET.fromstring(get("https://reports-public.ieso.ca/public/RealtimeTotals/PUB_RealtimeTotals.xml").content))
         dd, hh = rt.findtext(".//DeliveryDate"), num(rt.findtext(".//DeliveryHour"))
-        vals = []
+        vals, names = [], set()
         for iv in rt.iter("IntervalEnergy"):
+            got = {}
             for mq in iv.iter("MQ"):
-                if re.search(r"ontario demand|total load", mq.findtext("MarketQuantity") or "", re.I):
-                    vals.append((num(iv.findtext("Interval")), num(mq.findtext("EnergyMW"))))
+                nm = (mq.findtext("MarketQuantity") or "").strip()
+                names.add(nm)
+                got[nm.lower()] = num(mq.findtext("EnergyMW"))
+            v = next((got[k] for k in got if "ontario demand" in k), None)
+            if v is not None:
+                vals.append((num(iv.findtext("Interval")), v))
+        log("  IESO RealtimeTotals quantities:", sorted(names))
         log("  IESO RealtimeTotals:", dd, hh, vals[-3:], "" if vals else ET.tostring(rt)[:800])
         if vals and dd and hh:
             load = vals[-1][1]
