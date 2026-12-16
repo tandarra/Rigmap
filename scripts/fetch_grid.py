@@ -82,6 +82,10 @@ def finish(g):
             g[k] = rnd(g[k])
     if g.get("links"):
         g["links"] = [{**l, "mw": rnd(l["mw"])} for l in g["links"] if l.get("mw") is not None]
+    L, Gn, N = g.get("load"), g.get("gen"), g.get("net_import")
+    if L and Gn and N is not None and abs(L - (Gn + N)) > 0.2 * max(L, Gn + N):
+        g["check_note"] = (f"These figures don't balance: load {round(L):,} MW vs generation + net imports {round(Gn + N):,} MW. "
+                           "The source may still be filling in this interval, or define load differently.")
     return g
 
 

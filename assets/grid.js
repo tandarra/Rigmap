@@ -102,6 +102,7 @@
       ${g.regions && g.regions.length ? `<h4 class="sec">Regions</h4><table class="gl-reg"><tr><th></th><th>Load</th><th>Gen</th><th>Net in</th>${g.regions.some((r) => r.price != null) ? `<th>${esc(g.price_unit || "$/MWh")}</th>` : ""}</tr>${g.regions.map((r) =>
         `<tr><td>${esc(r.id)}</td><td>${fmt(r.load)}</td><td>${fmt(r.gen)}</td><td class="${r.net_import > 0 ? "imp" : r.net_import < 0 ? "exp" : ""}">${r.net_import == null ? "—" : (r.net_import > 0 ? "+" : "") + fmt(r.net_import)}</td>${r.price != null ? `<td>${Math.round(r.price).toLocaleString()}</td>` : ""}</tr>`).join("")}</table>` : ""}
       ${notes.length ? `<details class="gl-notes"><summary>What these numbers mean</summary><ul>${notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></details>` : ""}
+      ${g.check_note ? `<div class="gl-src stale">⚠ ${esc(g.check_note)}</div>` : ""}
       ${srcLine(g)}
     </div>`;
   }
