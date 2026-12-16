@@ -35,9 +35,10 @@ FUELS = ["Coal", "Gas", "Oil", "Hydro", "Nuclear", "Geothermal", "Solar", "Wind"
 def fuel_of(text):
     t = (text or "").lower()
     for pat, f in [(r"nuclear", "Nuclear"), (r"geotherm", "Geothermal"), (r"solar|photovolt|\bpv\b", "Solar"), (r"wind", "Wind"),
-                   (r"hydro|pumped|run.of.river|dam\b", "Hydro"), (r"tidal|wave", "Wave and Tidal"), (r"batter|storage", "Storage"),
+                   (r"hydro|pumped|run.of.river|dam\b", "Hydro"), (r"tidal|wave", "Wave and Tidal"),
                    (r"coal|lignite|anthracite", "Coal"), (r"petcoke|petroleum coke", "Petcoke"), (r"biomass|bio.?gas|wood|landfill|bagasse", "Biomass"),
-                   (r"waste|refuse|incinerat", "Waste"), (r"natural gas|\bgas\b|ccgt|ocgt|combined cycle|lng", "Gas"), (r"oil|diesel|fuel oil|distillate", "Oil")]:
+                   (r"waste|refuse|incinerat", "Waste"), (r"natural gas|\bgas\b|ccgt|ocgt|combined cycle|lng", "Gas"), (r"oil|diesel|fuel oil|distillate", "Oil"),
+                   (r"batter|storage|bess", "Storage")]:
         if re.search(pat, t):
             return f
     return "Other"
@@ -70,10 +71,14 @@ def find_near(lat, lon, fuel, name="", km=2.0, name_km=20.0):
     for dx in range(-reach, reach + 1):
         for dy in range(-reach, reach + 1):
             for r in grid.get((cx + dx, cy + dy), []):
-                if r[3] != fi:
-                    continue
                 d = math.hypot((r[0] - lat) * 111, (r[1] - lon) * 111 * math.cos(math.radians(lat)))
-                if d <= km or (d <= name_km and nt and (lambda o: o and len(nt & o) / len(nt | o) >= 0.5)(toks(r[2]))):
+                if d > name_km:
+                    continue
+                o = toks(r[2]) if nt else set()
+                same_name = bool(nt and o and len(nt & o) / len(nt | o) >= 0.5)
+                if r[3] != fi and not (same_name and d <= 8):     # different fuel: only the same name close by counts
+                    continue
+                if d <= km or same_name:
                     if d < bd:
                         best, bd = r, d
     return best
@@ -166,10 +171,10 @@ def sparql(q):
     return []
 try:
     q = """
-SELECT ?item ?itemLabel ?coord ?cap ?ownLabel ?opLabel ?start ?end ?stateLabel ?typeLabel ?countryLabel ?article WHERE {
+SELECT ?item ?itemLabel ?coord ?cap ?unitLabel ?ownLabel ?opLabel ?start ?end ?stateLabel ?typeLabel ?countryLabel ?article WHERE {
   ?item wdt:P31/wdt:P279* wd:Q159719; wdt:P625 ?coord; p:P625/psv:P625/wikibase:geoLongitude ?lon.
   FILTER(?lon >= LON0 && ?lon < LON1)
-  OPTIONAL { ?item wdt:P2109 ?cap. }
+  OPTIONAL { ?item p:P2109/psv:P2109 [wikibase:quantityAmount ?cap; wikibase:quantityUnit ?unit]. ?unit rdfs:label ?unitLabel. FILTER(LANG(?unitLabel) = "en") }
   OPTIONAL { ?item wdt:P127 ?own. }
   OPTIONAL { ?item wdt:P137 ?op. }
   OPTIONAL { ?item wdt:P571|wdt:P729 ?start. }
@@ -195,7 +200,7 @@ SELECT ?item ?itemLabel ?coord ?cap ?ownLabel ?opLabel ?start ?end ?stateLabel ?
     for b in res:
         qid = b["item"]["value"].rsplit("/", 1)[-1]
         rec = seen.setdefault(qid, {"types": set()})
-        for k in ("itemLabel", "coord", "cap", "ownLabel", "opLabel", "start", "end", "stateLabel", "countryLabel", "article"):
+        for k in ("itemLabel", "coord", "cap", "unitLabel", "ownLabel", "opLabel", "start", "end", "stateLabel", "countryLabel", "article"):
             if k in b and k not in rec:
                 rec[k] = b[k]["value"]
         if "typeLabel" in b:
@@ -214,7 +219,8 @@ SELECT ?item ?itemLabel ?coord ?cap ?ownLabel ?opLabel ?start ?end ?stateLabel ?
                  "c" if re.search(r"construction", state) else "p" if re.search(r"plan|propos", state) else "o"
         try:
             mw = float(rec.get("cap", 0) or 0)
-            mw = mw / 1e6 if mw > 1e5 else mw   # capacity stated in W instead of MW
+            unit = (rec.get("unitLabel") or "").lower()
+            mw *= {"watt": 1e-6, "kilowatt": 1e-3, "megawatt": 1, "gigawatt": 1e3, "watt peak": 1e-6, "kilowatt peak": 1e-3, "megawatt peak": 1}.get(unit, 0 if unit else 1)
         except ValueError:
             mw = 0
         country = rec.get("countryLabel", "")
