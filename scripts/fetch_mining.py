@@ -123,26 +123,60 @@ def prev():
 OFFLINE = bool(__import__("os").environ.get("MINING_OFFLINE"))   # local testing: skip Wikidata / Overpass
 
 
-def overpass(q, label):
+def overpass(q, label, tries=2):
+    """POST a query; on failure try the next mirror, then go round once more after a pause. None if every attempt failed."""
     if OFFLINE:
         return None
-    for ep in OVERPASS:
-        try:
-            r = requests.post(ep, data={"data": q}, headers=UA, timeout=1000)
-            r.raise_for_status()
-            data = r.json()
-            els = data.get("elements", [])
-            print(f"overpass {label}: ok {ep} — {len(els)} elements; remark: {data.get('remark', '')[:200]}")
-            if els:
-                keys = Counter(k for e in els[:3000] for k in e.get("tags", {}))
-                print(f"  {label} tag keys:", [k for k, _ in keys.most_common(40)])
-            if data.get("remark") and "runtime error" in data.get("remark", "") and not els:
-                raise RuntimeError(data["remark"][:200])
-            return els
-        except Exception as e:
-            print(f"overpass {label}: failed {ep}: {str(e)[:300]}")
-            time.sleep(15)
+    for attempt in range(tries):
+        for ep in OVERPASS:
+            try:
+                r = requests.post(ep, data={"data": q}, headers=UA, timeout=400)
+                if r.status_code != 200:
+                    raise RuntimeError(f"HTTP {r.status_code}: {r.text[:160]!r}")
+                try:
+                    data = r.json()
+                except ValueError:
+                    raise RuntimeError(f"not JSON ({r.headers.get('content-type')}): {r.text[:160]!r}")
+                els = data.get("elements", [])
+                rem = data.get("remark", "")
+                if rem and ("runtime error" in rem or "timed out" in rem) and not els:
+                    raise RuntimeError(rem[:200])
+                print(f"overpass {label}: ok {ep.split('/')[2]} — {len(els)} elements{'; remark: ' + rem[:160] if rem else ''}")
+                return els
+            except Exception as e:
+                print(f"overpass {label}: failed {ep.split('/')[2]}: {str(e)[:260]}")
+                time.sleep(10)
+        time.sleep(60)
     return None
+
+
+def overpass_tiles(body, tiles, label, out="out center tags;", head="[out:json][timeout:300]"):
+    """Run the same query over several bounding boxes. Returns (elements, failed_tiles)."""
+    out, failed, keys = {}, [], Counter()
+    for t in tiles:
+        els = overpass(f"{head}[bbox:{t}];({body});{out}", f"{label} {t}")
+        if els is None:
+            failed.append(t)
+            continue
+        for e in els:
+            out[(e["type"], e["id"])] = e
+            keys.update(e.get("tags", {}).keys())
+        time.sleep(3)
+    if keys:
+        print(f"  {label} tag keys:", [k for k, _ in keys.most_common(30)])
+    print(f"{label}: {len(out)} elements from {len(tiles) - len(failed)}/{len(tiles)} tiles")
+    return list(out.values()), failed
+
+
+def in_tiles(lat, lon, tiles):
+    for t in tiles:
+        s_, w_, n_, e_ = map(float, t.split(","))
+        if s_ <= lat <= n_ and w_ <= lon <= e_:
+            return True
+    return False
+
+
+WORLD_TILES = [f"{la},{lo},{la + 30},{lo + 45}" for la in (-60, -30, 0, 30, 60) for lo in range(-180, 180, 45)]
 
 
 # ---------- 3. airports (first: used for nearest airport + countries of OSM points) ----------
@@ -255,18 +289,18 @@ def wd_band(lon0, lon1, depth=0):
         return None if a is None or b is None else a + b
     return part
 
-wd_ok = True
-wd_rows = []
+wd_rows, wd_failed = [], []
 for lon0 in range(-180, 180, 30):
     part = wd_band(lon0, lon0 + 30)
     print(f"wikidata band {lon0}..{lon0 + 30}: {'FAILED' if part is None else len(part)} rows")
     if part is None:
-        wd_ok = False
-        break
+        wd_failed.append((lon0, lon0 + 30))
+        continue
     if part and not wd_rows:
         print("  wikidata fields:", list(part[0].keys()))
     wd_rows += part
     time.sleep(3)
+wd_ok = bool(wd_rows)
 
 CLOSED_RX = re.compile(r"closed|abandon|disused|ruin|demolish|decommission|out of (use|service)|former|inactive|flooded|historic|museum|defunct|destroyed", re.I)
 if wd_ok and wd_rows:
@@ -302,30 +336,36 @@ if wd_ok and wd_rows:
         comm = commodity(prods) if prods else commodity(types + " " + a["name"])
         if comm == "Other" and prods and all(p.lower() in AGGREGATE or re.search(r"sand|gravel|stone|clay|limestone|marble|granite", p, re.I) for p in a["prods"]):
             skipped += 1; continue
+        # bare records (no commodity, company, article or photo) are mostly bulk imports of tiny historic US prospects — skip them
+        if comm == "Other" and not prods and not a["ops"] and not a["owns"] and not a.get("wiki") and not a.get("image"):
+            skipped += 1; continue
         closed = bool(a["ends"]) or any(CLOSED_RX.search(s) for s in a["states"]) or bool(re.search(r"former|historic|abandoned|disused|museum", types))
         starts = sorted(s for s in a["starts"] if s.isdigit())
         ends = sorted(s for s in a["ends"] if s.isdigit())
         mines[qid] = {"lat": round(a["lat"], 4), "lon": round(a["lon"], 4), "name": a["name"], "comm": comm, "prods": prods, "status": "c" if closed else "o",
                       "country": a.get("country", ""), "op": a["ops"][0] if a["ops"] else "", "own": a["owns"][0] if a["owns"] else "",
                       "start": starts[0] if starts else "", "end": ends[-1] if ends else "", "id": qid, "wiki": a.get("wiki", ""), "image": a.get("image", ""), "src": 0}
-    print(f"wikidata: {len(mines)} mines kept, {skipped} skipped (no coords/label or aggregate quarry);",
+    print(f"wikidata: {len(mines)} mines kept, {skipped} skipped (no coords/label, aggregate quarry or bare record);",
           "by commodity", Counter(m["comm"] for m in mines.values()).most_common(), "by status", Counter(m["status"] for m in mines.values()))
 
 
-def reuse_mines(src):
+def reuse_mines(src, keep=None):
+    """Carry a source's mines over from the previous file (optionally only those where keep(row) is true)."""
     p = prev()
     n = 0
     for r in p.get("mines", []):
-        if r[14] != src:
+        if r[14] != src or r[11] in mines or (keep and not keep(r)):
             continue
         g = lambda tbl, i: p[tbl][i] if i is not None and i >= 0 else ""
         mines[r[11]] = {"lat": r[0], "lon": r[1], "name": r[2], "comm": p["comms"][r[3]], "prods": r[4], "status": r[5], "country": g("countries", r[6]),
                         "op": g("companies", r[7]), "own": g("companies", r[8]), "start": r[9], "end": r[10], "id": r[11], "wiki": r[12], "image": r[13], "src": src}
         n += 1
-    print(f"source {src}: unavailable — reused {n} mines from the previous file")
+    print(f"source {src}: unavailable{' (some areas)' if keep else ''} — reused {n} mines from the previous file")
 
 if not mines:
     reuse_mines(0)
+elif wd_failed:
+    reuse_mines(0, lambda r: any(a <= r[1] < b for a, b in wd_failed))
 
 
 # ---------- 1. OpenStreetMap mines ----------
@@ -335,12 +375,12 @@ def toks(name):
     return {t for t in re.findall(r"[a-z0-9]+", (name or "").lower()) if len(t) > 2 and t not in STOP}
 
 agg_rx = "|".join(sorted(AGGREGATE))
-OSM_MINES_Q = ('[out:json][timeout:900][maxsize:1073741824];('
-               f'nwr["landuse"="quarry"]["name"]["resource"]["resource"!~"^({agg_rx})(;.*)?$",i];'
-               f'nwr["man_made"="mineshaft"]["name"]["resource"]["resource"!~"^({agg_rx})(;.*)?$",i];'
-               'nwr["industrial"="mine"]["name"];'
-               ');out center tags;')
-els = overpass(OSM_MINES_Q, "mines")
+OSM_MINES_BODY = (f'nwr["landuse"="quarry"]["name"]["resource"]["resource"!~"^({agg_rx})(;.*)?$",i];'
+                  f'nwr["man_made"="mineshaft"]["name"]["resource"]["resource"!~"^({agg_rx})(;.*)?$",i];'
+                  'nwr["industrial"="mine"]["name"];')
+els, osm_failed = overpass_tiles(OSM_MINES_BODY, WORLD_TILES, "osm mines")
+if len(osm_failed) == len(WORLD_TILES):
+    els = None
 if els is None:
     reuse_mines(1)
 else:
@@ -387,6 +427,8 @@ else:
         mgrid[(cx, cy)].append(rec)
         added += 1
     print(f"osm mines: {added} added, {merged} merged into existing, {skipped} aggregate quarries skipped")
+    if osm_failed:
+        reuse_mines(1, lambda r: in_tiles(r[0], r[1], osm_failed))
 
 for m in mines.values():
     if not m["country"]:
@@ -394,26 +436,22 @@ for m in mines.values():
 
 
 # ---------- 2. FIFO / workers' camps ----------
-CAMP_BOXES = {"Australia": "-45,110,-9,155", "Canada": "41,-141,72,-52", "Chile / Peru": "-56,-82,-3,-64"}
+CAMP_TILES = ["-45,110,-25,130", "-25,110,-9,130", "-45,130,-25,155", "-25,130,-9,155",          # Australia
+              "41,-141,60,-110", "41,-110,60,-80", "41,-80,60,-52", "60,-141,72,-52",               # Canada
+              "-56,-82,-30,-64", "-30,-82,-3,-64"]                                                     # Chile / Peru / Andes
 NEG = re.compile(r"retire|aged|senior|lifestyle|holiday|tourist|caravan|cabin park|tourist park|student|school|scout|guide|church|youth|bible|christian|"
-                 r"camping|campground|camp ?site|campsite|summer camp|day camp|boot camp|army|military|barracks|prison|correctional|detention|refugee|"
+                 r"camping|campground|camp ?site|campsite|summer camp|day camp|boot camp|army|military|barracks|prison|correctional|detention|refugee|vialidad|"
                  r"golf|resort|ski|olympic|athlete|shopping|retail|medical|hospital|nursing|care|over 50|over-50|manufactured home|mobile home|rv park|fishing|hunting", re.I)
-STRONG = re.compile(r"mine|mining|minesite|worker|workforce|fifo|construction|accommodation village|accommodation camp|civeo|\bess\b|sodexo|compass|"
-                    r"ausco|atco|aramark|open cut|campamento minero|campamento|man ?camp|work ?camp|lodge.*(oil|mine)", re.I)
+STRONG = re.compile(r"mine|mining|minera|minesite|worker|workforce|fifo|construction|accommodation village|accommodation camp|civeo|\bess\b|sodexo|compass|"
+                    r"ausco|atco|aramark|open cut|campamento|man ?camp|work ?camp|lodge.*(oil|mine)", re.I)
+CAMP_BODY = ('nwr["name"~"(camp|village|accommodation|lodge|campamento)",i]["landuse"~"^(residential|construction|industrial)$"];'
+             'nwr["residential"~"work_camp|workers_camp|workers_accommodation",i];'
+             'nwr["building"="dormitory"]["name"];'
+             'nwr["tourism"~"^(hostel|motel)$"]["name"~"(camp|village|campamento)",i];'
+             'nwr["camp_type"~"work|workers",i]["name"];')
 camps = []
-camp_src_ok = True
-for region, box in CAMP_BOXES.items():
-    q = (f'[out:json][timeout:600][bbox:{box}];('
-         'nwr["name"~"(camp|village|accommodation|lodge|campamento)",i]["landuse"~"^(residential|construction|industrial)$"];'
-         'nwr["residential"~"work_camp|workers_camp|workers_accommodation",i];'
-         'nwr["building"="dormitory"]["name"];'
-         'nwr["tourism"~"^(hostel|motel)$"]["name"~"(camp|village|campamento)",i];'
-         'nwr["camp_type"~"work|workers",i]["name"];'
-         ');out center tags;')
-    els = overpass(q, f"camps {region}")
-    if els is None:
-        camp_src_ok = False
-        continue
+els, camp_failed = overpass_tiles(CAMP_BODY, CAMP_TILES, "camps")
+if True:
     for el in els:
         c = el if el["type"] == "node" else el.get("center")
         t = el.get("tags", {})
@@ -426,7 +464,7 @@ for region, box in CAMP_BOXES.items():
         m = re.match(r"\d+", cap)
         camps.append({"lat": round(c["lat"], 4), "lon": round(c["lon"], 4), "name": name, "op": t.get("operator", "") or t.get("brand", ""),
                       "cap": int(m.group()) if m else 0, "id": f"osm-{el['type'][0]}{el['id']}", "strong": bool(STRONG.search(name + " " + t.get("operator", "") + " " + t.get("residential", "") + " " + t.get("building", ""))),
-                      "country": region if region != "Chile / Peru" else ""})
+                      "country": ""})
 # keep weak matches (a "village" or "lodge") only when an operating mine is close by
 mine_grid = Grid([(m["lat"], m["lon"], m["id"]) for m in mines.values() if m["status"] == "o"])
 kept, seen = [], set()
@@ -438,40 +476,37 @@ for c in camps:
     if c["strong"] or (near and near[0][0] <= 40):
         kept.append(c)
 camps = kept
-if not camp_src_ok and not camps:
+if camp_failed:
     p = prev()
+    n = 0
     for r in p.get("camps", []):
-        camps.append({"lat": r[0], "lon": r[1], "name": r[2], "op": p["companies"][r[3]] if r[3] >= 0 else "", "cap": r[4], "id": r[5],
-                      "country": p["countries"][r[6]] if r[6] >= 0 else ""})
-    print("camps: reused", len(camps), "from the previous file")
+        if in_tiles(r[0], r[1], camp_failed):
+            camps.append({"lat": r[0], "lon": r[1], "name": r[2], "op": p["companies"][r[3]] if r[3] >= 0 else "", "cap": r[4], "id": r[5],
+                          "country": p["countries"][r[6]] if r[6] >= 0 else ""})
+            n += 1
+    print("camps: reused", n, "from the previous file for tiles that failed")
 for c in camps:
-    if not c.get("country") or c["country"] == "Chile / Peru":
+    if not c.get("country"):
         c["country"] = country_at(c["lat"], c["lon"])
 print("camps kept:", len(camps), Counter(c["country"] for c in camps).most_common(8), "operators", Counter(c["op"] for c in camps if c["op"]).most_common(15))
 
 
 # ---------- 4. mining railways ----------
 RAIL_OPS = "Rio Tinto|BHP|Fortescue|^FMG|Roy Hill|Aurizon|^Vale|^VLI|QNS|Quebec North Shore|Québec North Shore|SNIM|Anglo American|Pilbara|Arc Infrastructure|Hancock|Iron Ore Company|Cartier|ArcelorMittal|Kumba|LKAB|Malmbanan|Sishen|Mineral Resources|Atlas Iron|Whitehaven|Glencore"
-rail_q_au = ('[out:json][timeout:900][maxsize:1073741824][bbox:-45,110,-9,155];('
-             'way["railway"~"^(rail|narrow_gauge)$"]["usage"~"industrial|freight"];'
-             'way["railway"~"^(rail|narrow_gauge)$"]["usage"="main"]["operator"~"Aurizon|Arc Infrastructure|ARTC|Australian Rail Track|BHP|Rio Tinto|Fortescue|Roy Hill|Pacific National|Watco|One Rail",i];'
-             f'way["railway"~"^(rail|narrow_gauge)$"]["operator"~"{RAIL_OPS}",i];'
-             ');out geom tags;')
-rail_q_world = ('[out:json][timeout:900][maxsize:1073741824];('
-                f'way["railway"="rail"]["operator"~"{RAIL_OPS}",i];'
-                'way["railway"="rail"]["name"~"Carajás|Vitória a Minas|Ferrovia Norte-Sul|Sishen|Saldanha|Ofotbanen|Malmbanan|Ore Line|Mauritania|QNS|Chemin de fer Cartier|Bauxite",i];'
-                ');out geom tags;')
+AU_TILES = ["-45,110,-25,130", "-25,110,-9,130", "-45,130,-25,155", "-25,130,-9,155"]
+RAIL_AU_BODY = ('way["railway"~"^(rail|narrow_gauge)$"]["usage"~"industrial|freight"];'
+                'way["railway"~"^(rail|narrow_gauge)$"]["usage"="main"]["operator"~"Aurizon|Arc Infrastructure|ARTC|Australian Rail Track|BHP|Rio Tinto|Fortescue|Roy Hill|Pacific National|Watco|One Rail",i];'
+                f'way["railway"~"^(rail|narrow_gauge)$"]["operator"~"{RAIL_OPS}",i];')
+RAIL_WORLD_BODY = (f'way["railway"="rail"]["operator"~"{RAIL_OPS}",i];'
+                   'way["railway"="rail"]["name"~"Carajás|Vitória a Minas|Sishen|Saldanha|Ofotbanen|Malmbanan|Ore Line|Mauritania|QNS|Chemin de fer Cartier|Bauxite",i];')
 rail_feats = []
-rail_ok = True
 ways = {}
-for label, q in (("rail Australia", rail_q_au), ("rail world", rail_q_world)):
-    els = overpass(q, label)
-    if els is None:
-        rail_ok = False
-        continue
-    for el in els:
-        if el.get("type") == "way" and el.get("geometry"):
-            ways[el["id"]] = el
+els_au, fail_au = overpass_tiles(RAIL_AU_BODY, AU_TILES, "rail Australia", out="out geom tags;")
+els_w, fail_w = overpass_tiles(RAIL_WORLD_BODY, [t for t in WORLD_TILES if not in_tiles(-20, 120, [t])] + ["-30,90,0,135"], "rail world", out="out geom tags;")
+rail_failed = fail_au + fail_w
+for el in els_au + els_w:
+    if el.get("type") == "way" and el.get("geometry"):
+        ways[el["id"]] = el
 print("rail ways:", len(ways))
 try:
     from shapely.geometry import LineString, MultiLineString
@@ -521,12 +556,12 @@ if ways:
             if usage: props["u"] = usage
             rail_feats.append({"type": "Feature", "properties": props, "geometry": {"type": "LineString", "coordinates": dedup}})
     print(f"rail: {len(rail_feats)} lines, {round(total_km):,} km; by operator", Counter(f['properties']['o'] for f in rail_feats).most_common(20))
-if not rail_feats or not rail_ok:
+if rail_failed:
     try:
         old = json.loads(RAIL_OUT.read_text())
-        if not rail_feats or len(old.get("features", [])) > len(rail_feats) * 2:
-            rail_feats = old["features"]
-            print("rail: reused", len(rail_feats), "lines from the previous file")
+        back = [f for f in old.get("features", []) if in_tiles(f["geometry"]["coordinates"][0][1], f["geometry"]["coordinates"][0][0], rail_failed)]
+        rail_feats += back
+        print("rail: reused", len(back), "lines from the previous file for tiles that failed")
     except Exception:
         pass
 
