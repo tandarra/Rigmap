@@ -120,7 +120,7 @@ EC = {
 }
 SRC = {
     "ec": {"name": "Energy-Charts (Fraunhofer ISE), from ENTSO-E and national TSOs", "url": "https://www.energy-charts.info/", "licence": "CC BY 4.0"},
-    "aemo": {"name": "AEMO NEM data dashboard", "url": "https://aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/data-dashboard-nem",
+    "aemo": {"name": "AEMO NEMWeb — 5-minute dispatch (DispatchIS)", "url": "https://nemweb.com.au/Reports/Current/DispatchIS_Reports/",
              "licence": "© AEMO — used under AEMO's copyright permissions, with attribution"},
     "aemowa": {"name": "AEMO WA — WEM data", "url": "https://data.wa.aemo.com.au/", "licence": "© AEMO — used under AEMO's copyright permissions, with attribution"},
     "elexon": {"name": "Elexon Insights Solution (BMRS) — FUELINST", "url": "https://bmrs.elexon.co.uk/generation-by-fuel-type", "licence": "BMRS Data Licence (open, attribution)"},
@@ -142,6 +142,8 @@ ERR = {}        # id -> error string
 
 
 def put(gid, g, series=None):
+    if g.get("load") is None and g.get("gen") is None and not g.get("fuels"):
+        raise ValueError(f"{gid}: source returned no load or generation")
     name, country, names, lat, lon = META[gid] if gid in META else (None,) * 5
     g = {"id": gid, "name": g.pop("name", name), "country": g.pop("country", country), "names": g.pop("names", names),
          "lat": g.pop("lat", lat), "lon": g.pop("lon", lon), **g}
@@ -174,11 +176,28 @@ EC_FUEL = [
 EC_SKIP = re.compile(r"load|residual|renewable share|cross border|import|export|self-consumption", re.I)
 
 
+EC_PER_RUN = 13   # Energy-Charts rate-limits bursts, so each run fetches a rotating third of the countries (each refreshes ~every 45 min)
+
+
 def energy_charts():
-    for code, (name, names, lat, lon) in EC.items():
+    codes = list(EC)
+    k = int(NOW.timestamp() // STEP) % max(1, -(-len(codes) // EC_PER_RUN))
+    todo = codes[k * EC_PER_RUN:(k + 1) * EC_PER_RUN]
+    try:   # countries never fetched yet go first
+        have = {g["id"] for g in json.loads(LIVE.read_text()).get("grids", [])}
+        todo = [c for c in codes if "eu-" + c not in have][:EC_PER_RUN] or todo
+    except Exception:  # noqa: BLE001
+        pass
+    log("  this run:", ",".join(todo))
+    for code in todo:
+        name, names, lat, lon = EC[code]
         gid = "eu-" + code
         try:
-            r = get(f"https://api.energy-charts.info/public_power?country={code}", timeout=40)
+            r = S.get(f"https://api.energy-charts.info/public_power?country={code}", timeout=40)
+            if r.status_code == 429:
+                log(f"  429 from Energy-Charts (Retry-After={r.headers.get('Retry-After')}); stopping Energy-Charts for this run")
+                break
+            r.raise_for_status()
             d = r.json()
             ts = d.get("unix_seconds") or []
             pts = d.get("production_types") or []
@@ -188,10 +207,18 @@ def energy_charts():
             gens = [(n, v) for n, v in by.items() if not EC_SKIP.search(n)]
             load = by.get("Load") or by.get("Load (incl. self-consumption)") or []
             xb = by.get("Cross border electricity trading") or []
+            # TSOs report at different speeds, so the newest intervals are often partial. Use the newest interval where
+            # every series that reported in the last 3 hours is present, and load is not an obvious partial value.
+            live_series = [v for _, v in gens if any(x is not None for x in v[-12:])]
             def ok(i):
-                have = sum(1 for _, v in gens if i < len(v) and v[i] is not None)
-                return have >= max(1, len(gens) // 2) and (not load or (i < len(load) and load[i] is not None))
-            idx = next((i for i in range(len(ts) - 1, -1, -1) if ok(i)), None)
+                return all(i < len(v) and v[i] is not None for v in live_series) and (not load or (i < len(load) and load[i] is not None))
+            cands = [i for i in range(len(ts) - 1, -1, -1) if ok(i)]
+            idx = None
+            for i in cands[:8]:
+                prev = next((j for j in cands if j < i), None)
+                if not load or prev is None or load[i] >= 0.8 * load[prev]:
+                    idx = i
+                    break
             if idx is None:
                 raise ValueError("no complete interval")
             fuels = {}
@@ -225,7 +252,7 @@ def energy_charts():
         except Exception as e:  # noqa: BLE001
             ERR[gid] = f"{type(e).__name__}: {e}"[:200]
             log(f"  {gid}: FAILED {ERR[gid]}")
-        time.sleep(1.2)
+        time.sleep(4)
 
 
 # ---------------------------------------------------------------- Elexon (Great Britain)
@@ -273,61 +300,63 @@ def elexon():
 
 
 # ---------------------------------------------------------------- AEMO NEM (eastern Australia)
+NEM_TZ = timezone(timedelta(hours=10))   # NEM market time: AEST all year
+
+
+def mms_tables(text):
+    """Parse an AEMO MMS CSV (I = header, D = data rows) into {TABLE: [dict, ...]}."""
+    out, hdr = {}, {}
+    for r in csv.reader(io.StringIO(text)):
+        if len(r) < 4:
+            continue
+        key = f"{r[1]}.{r[2]}"
+        if r[0] == "I":
+            hdr[key] = r[4:]
+        elif r[0] == "D" and key in hdr:
+            out.setdefault(key, []).append(dict(zip(hdr[key], r[4:])))
+    return out
+
+
+def nemweb_latest(folder, pattern):
+    import zipfile
+    idx = get(f"https://nemweb.com.au/Reports/Current/{folder}/").text
+    files = sorted(set(re.findall(pattern, idx)))
+    if not files:
+        raise ValueError(f"no files in {folder}")
+    z = zipfile.ZipFile(io.BytesIO(get(f"https://nemweb.com.au/Reports/Current/{folder}/{files[-1]}").content))
+    return files[-1], z.read(z.namelist()[0]).decode("utf-8", "replace")
+
+
+NEM_IC = {"N-Q-MNSP1": "Terranora (NSW–QLD)", "NSW1-QLD1": "QNI (NSW–QLD)", "VIC1-NSW1": "VIC–NSW", "V-SA": "Heywood (VIC–SA)",
+          "V-S-MNSP1": "Murraylink (VIC–SA)", "T-V-MNSP1": "Basslink (TAS–VIC)"}
+
+
 def aemo_nem():
-    d = get("https://visualisations.aemo.com.au/aemo/apps/api/report/ELEC_NEM_SUMMARY").json()
-    rows = d.get("ELEC_NEM_SUMMARY") or []
-    if not rows:
-        raise ValueError("no ELEC_NEM_SUMMARY rows; keys=" + ",".join(d.keys()))
-    log("  NEM summary keys:", sorted(rows[0].keys()))
-    regions, ts = [], None
-    L = G = SS = 0.0
-    for r in rows:
-        load, sch, semi, ni = num(r.get("TOTALDEMAND")), num(r.get("SCHEDULEDGENERATION")), num(r.get("SEMISCHEDULEDGENERATION")), num(r.get("NETINTERCHANGE"))
-        gen = (sch or 0) + (semi or 0)
-        regions.append({"id": r.get("REGIONID"), "load": rnd(load), "gen": rnd(gen), "net_import": rnd(-ni) if ni is not None else None,
-                        "price": num(r.get("PRICE") or r.get("RRP"))})
-        L += load or 0; G += gen; SS += semi or 0
-        t = r.get("SETTLEMENTDATE")
-        ts = ts or t
-    # AEMO times are market time (AEST, UTC+10, no daylight saving)
-    tsu = iso(datetime.fromisoformat(ts.replace("Z", "")).replace(tzinfo=timezone(timedelta(hours=10)))) if ts else iso(NOW)
-    links = []
-    for k in ("ELEC_NEM_SUMMARY_INTERCONNECTOR", "INTERCONNECTORFLOWS"):
-        for r in d.get(k) or []:
-            links.append({"name": r.get("INTERCONNECTORID") or r.get("NAME"), "mw": num(r.get("METEREDMWFLOW") or r.get("MWFLOW") or r.get("VALUE"))})
-    for k, v in d.items():
-        if k != "ELEC_NEM_SUMMARY" and isinstance(v, list) and v:
-            log(f"  extra key {k}: {json.dumps(v[0])[:300]}")
-    g = {"ts": tsu, "load": L, "gen": G, "net_import": 0, "fuels": {}, "regions": regions,
-         "gen_split": {"Scheduled": rnd(G - SS), "Semi-scheduled (wind & solar farms)": rnd(SS)},
-         "load_note": "Operational demand met by scheduled and semi-scheduled generation. Rooftop solar (often several GW at midday) is behind the meter and not counted.",
-         "gen_note": "Scheduled + semi-scheduled generation. AEMO's dashboard summary gives no fuel split; semi-scheduled is mostly wind and solar farms.",
-         "source": SRC["aemo"]}
+    name, text = nemweb_latest("DispatchIS_Reports", r"PUBLIC_DISPATCHIS_\d{12}_\d+\.zip")
+    t = mms_tables(text)
+    rs = [r for r in t.get("DISPATCH.REGIONSUM", []) if r.get("INTERVENTION", "0") == "0"]
+    if not rs:
+        raise ValueError(f"no REGIONSUM rows in {name}")
+    price = {r["REGIONID"]: num(r.get("RRP")) for r in t.get("DISPATCH.PRICE", []) if r.get("INTERVENTION", "0") == "0"}
+    regions, L, G = [], 0.0, 0.0
+    for r in sorted(rs, key=lambda r: r["REGIONID"]):
+        load, gen, ni = num(r.get("TOTALDEMAND")), num(r.get("DISPATCHABLEGENERATION")), num(r.get("NETINTERCHANGE"))
+        regions.append({"id": r["REGIONID"].rstrip("1"), "load": rnd(load), "gen": rnd(gen), "net_import": rnd(-ni) if ni is not None else None,
+                        "price": price.get(r["REGIONID"])})
+        L += load or 0
+        G += gen or 0
+    ts = datetime.strptime(rs[0]["SETTLEMENTDATE"].strip('"'), "%Y/%m/%d %H:%M:%S").replace(tzinfo=NEM_TZ)
+    links = [{"name": NEM_IC.get(r["INTERCONNECTORID"], r["INTERCONNECTORID"]), "mw": num(r.get("METEREDMWFLOW") or r.get("MWFLOW")),
+              "note": "positive = flow from the first-named region to the second"}
+             for r in t.get("DISPATCH.INTERCONNECTORRES", []) if r.get("INTERVENTION", "0") == "0"]
+    g = {"ts": iso(ts), "load": L, "gen": G, "net_import": 0, "fuels": {}, "regions": regions,
+         "load_note": "Operational demand (TOTALDEMAND) summed over the five NEM regions. Rooftop solar is behind the meter and not counted, so midday demand looks low.",
+         "gen_note": "Dispatchable (scheduled + semi-scheduled) generation from AEMO's 5-minute dispatch. This feed has no fuel split.",
+         "net_import_note": "The NEM has no links to other grids; regional net flows are shown per region (+ = importing from neighbours).",
+         "source": {**SRC["aemo"], "url": "https://nemweb.com.au/Reports/Current/DispatchIS_Reports/"}}
     if links:
-        g["links"] = links
-    # fuel mix, if the dashboard's fuel endpoint answers
-    for path in ("FUEL_MIX", "FUELMIX", "GENERATION_MIX", "FUEL_TYPE"):
-        try:
-            r = S.get(f"https://visualisations.aemo.com.au/aemo/apps/api/report/{path}", timeout=20)
-            log(f"  probe {path}: {r.status_code} {r.text[:200]!r}")
-        except Exception as e:  # noqa: BLE001
-            log(f"  probe {path}: {e}")
-    ser = []
-    try:
-        r = S.post("https://visualisations.aemo.com.au/aemo/apps/api/report/5MIN", json={"timeScale": ["30MIN"]}, timeout=40)
-        r.raise_for_status()
-        rows5 = r.json().get("5MIN") or []
-        tot = {}
-        for x in rows5:
-            if x.get("PERIODTYPE") not in (None, "ACTUAL"):
-                continue
-            t = datetime.fromisoformat(x["SETTLEMENTDATE"].replace("Z", "")).replace(tzinfo=timezone(timedelta(hours=10))).timestamp()
-            tot.setdefault(t, {})[x.get("REGIONID")] = num(x.get("TOTALDEMAND"))
-        ser = [(t, sum(v or 0 for v in rr.values()), None) for t, rr in sorted(tot.items()) if len(rr) >= 5]
-        log(f"  NEM 5MIN history points: {len(ser)}")
-    except Exception as e:  # noqa: BLE001
-        log(f"  NEM 5MIN history failed: {e}")
-    put("au-nem", g, ser)
+        g["internal_links"] = [{**l, "mw": rnd(l["mw"])} for l in links if l["mw"] is not None]
+    put("au-nem", g)
 
 
 # ---------------------------------------------------------------- AEMO WEM (south-west WA)
@@ -350,7 +379,7 @@ def aemo_wem():
                 return None
             def when(row):
                 for k in row:
-                    if k.strip().upper() in ("AS_AT", "TRADING_INTERVAL", "INTERVAL", "DISPATCH_INTERVAL"):
+                    if k.strip().upper() in ("TRADING_DAY_INTERVAL", "TRADING_INTERVAL", "DISPATCH_INTERVAL"):
                         try:
                             return datetime.fromisoformat(row[k].strip().replace(" ", "T")).replace(tzinfo=timezone(timedelta(hours=8)))
                         except ValueError:
@@ -364,12 +393,12 @@ def aemo_wem():
             nsg = pick(last, "ACTUAL_NSG", "NON_SCHEDULED_GENERATION", "ACTUAL_NON_SCHEDULED_GENERATION")
             sg = pick(last, "ACTUAL_SG", "SCHEDULED_GENERATION", "ACTUAL_SCHEDULED_GENERATION")
             ser = [(when(x).timestamp(), None, pick(x, "ACTUAL_TOTAL_GENERATION", "TOTAL_GENERATION")) for x in act]
-            g = {"ts": iso(when(last)), "load": gen, "gen": gen, "net_import": 0, "fuels": {},
+            g = {"ts": iso(when(last)), "load": gen, "interval_min": 30, "gen": gen, "net_import": 0, "fuels": {},
                  "load_note": "The WEM is an islanded grid with no interconnectors, so load equals generation (excluding rooftop solar, which is behind the meter).",
                  "gen_note": "Total sent-out generation from AEMO WA's near-real-time feed. No fuel split in this feed.",
                  "source": SRC["aemowa"]}
             if sg is not None or nsg is not None:
-                g["gen_split"] = {"Scheduled": rnd(sg), "Non-scheduled (mostly wind & solar farms)": rnd(nsg)}
+                g["gen_split"] = {"Scheduled": rnd(sg if sg is not None else gen - nsg), "Non-scheduled (mostly wind & solar farms)": rnd(nsg)}
             put("au-wem", g, ser)
             return
         except Exception as e:  # noqa: BLE001
@@ -422,9 +451,10 @@ def ercot():
         raise ValueError("no fuel-mix data; keys=" + ",".join(fm.keys()))
     ivs = data[days[-1]]
     tlast = sorted(ivs.keys())[-1]
+    log("  ERCOT last interval:", tlast, json.dumps(ivs[tlast])[:400])
     fuels = {}
     for k, v in ivs[tlast].items():
-        addf(fuels, ER_FUEL.get(k.lower(), "Other"), num(v.get("gen") if isinstance(v, dict) else v))
+        addf(fuels, ER_FUEL.get(k.lower().strip(), "Other"), num(v.get("gen") if isinstance(v, dict) else v))
     ts = datetime.fromisoformat(tlast)
     load = None
     try:
@@ -481,40 +511,41 @@ def nyiso():
 
 # ---------------------------------------------------------------- MISO
 def miso():
-    u = "https://api.misoenergy.org/MISORTWDDataBroker/DataBrokerServices.asmx"
-    fm = get(u, params={"messageType": "getfuelmix", "returnType": "json"}).json()
-    log("  MISO fuelmix:", json.dumps(fm)[:300])
-    fuels = {}
-    ts = None
-    for f in fm.get("Fuel", {}).get("Type", []):
-        cat = f.get("CATEGORY", "")
-        k = {"Coal": "Coal", "Natural Gas": "Gas", "Nuclear": "Nuclear", "Wind": "Wind", "Solar": "Solar", "Hydro": "Hydro", "Storage": "Storage"}.get(cat, "Other")
+    u = "https://public-api.misoenergy.org/api/"
+    fm = get(u + "FuelMix").json()
+    fuels, ts = {}, None
+    for f in (fm.get("Fuel") or {}).get("Type", []):
+        k = {"Coal": "Coal", "Natural Gas": "Gas", "Nuclear": "Nuclear", "Wind": "Wind", "Solar": "Solar", "Hydro": "Hydro", "Storage": "Storage"}.get(f.get("CATEGORY"), "Other")
         addf(fuels, k, num(f.get("ACT")))
         ts = ts or f.get("INTERVALEST")
-    load = None
+    if not fuels:
+        log("  MISO fuel mix sample:", json.dumps(fm)[:400])
+    load, ser = None, []
     try:
-        tl = get(u, params={"messageType": "gettotalload", "returnType": "json"}).json()
-        fivem = (tl.get("LoadInfo") or {}).get("FiveMinTotalLoad") or []
-        if fivem:
-            load = num(fivem[-1].get("Load", {}).get("Value") if isinstance(fivem[-1].get("Load"), dict) else fivem[-1].get("Value"))
-        log("  MISO load sample:", json.dumps(fivem[-1:])[:300])
+        tl = get(u + "RealTimeTotalLoad").json()
+        info = tl.get("LoadInfo") or {}
+        pts = info.get("FiveMinTotalLoad") or []
+        log("  MISO load ref:", info.get("RefId"), json.dumps(pts[-1:])[:200])
+        if pts:
+            last = pts[-1].get("Load") or pts[-1]
+            load = num(last.get("Value"))
     except Exception as e:  # noqa: BLE001
         log("  MISO load failed:", e)
     imp = None
     try:
-        it = get(u, params={"messageType": "getimporttotal5", "returnType": "json"}).json()
-        log("  MISO import:", json.dumps(it)[:300])
-        rows = (it.get("ImportTotal") or {}).get("Import") or it.get("Import") or []
-        if isinstance(rows, list) and rows:
-            imp = num(rows[-1].get("Value") or rows[-1].get("VALUE"))
+        it = get(u + "Interchange/GetNai/Imports").json()
+        log("  MISO NAI:", json.dumps(it)[:200])
+        rec = it[-1] if isinstance(it, list) and it else it
+        imp = num(rec.get("Value")) if isinstance(rec, dict) else None
     except Exception as e:  # noqa: BLE001
-        log("  MISO import failed:", e)
+        log("  MISO NAI failed:", e)
     try:
-        tsu = iso(datetime.strptime(ts, "%Y-%m-%d %I:%M:%S %p").replace(tzinfo=ZoneInfo("America/New_York")))  # MISO 'EST'
+        tsu = iso(datetime.strptime(ts, "%Y-%m-%d %I:%M:%S %p").replace(tzinfo=timezone(timedelta(hours=-5))))  # MISO 'EST' (no DST)
     except Exception:  # noqa: BLE001
         tsu = iso(NOW)
     put("us-miso", {"ts": tsu, "load": load, "fuels": fuels, "net_import": imp,
-                    "load_note": "MISO five-minute total load.", "gen_note": "MISO real-time fuel mix.", "source": SRC["miso"]})
+                    "net_import_note": "MISO net actual interchange (imports positive)." if imp is not None else None,
+                    "load_note": "MISO five-minute total load.", "gen_note": "MISO real-time fuel mix.", "source": SRC["miso"]}, ser)
 
 
 # ---------------------------------------------------------------- IESO (Ontario)
@@ -530,11 +561,12 @@ def ieso():
     for gen in root.iter("Generator"):
         fuel = (gen.findtext("FuelType") or "").upper()
         for o in gen.iter("Output"):
-            h, e = num(o.findtext("OutputHour")), num(o.findtext("EnergyMW"))
+            h, e = num(o.findtext("Hour") or o.findtext("OutputHour")), num(o.findtext("EnergyMW"))
             if h is not None and e is not None:
                 totals.setdefault(int(h), {}).setdefault(fuel, 0)
                 totals[int(h)][fuel] += e
     if not totals:
+        log("  IESO XML sample:", get("https://reports-public.ieso.ca/public/GenOutputCapability/PUB_GenOutputCapability.xml").text[:1500])
         raise ValueError("no generator output rows")
     hr = max(totals)
     m = {"NUCLEAR": "Nuclear", "GAS": "Gas", "HYDRO": "Hydro", "WIND": "Wind", "SOLAR": "Solar", "BIOFUEL": "Biomass", "OTHER": "Other"}
@@ -592,6 +624,7 @@ def aeso():
         if v is not None:
             links.append({"name": name, "mw": -v})  # AESO: positive = export
     log(f"  AESO parsed load={load} gen={gen} ni={ni} fuels={fuels} links={links}")
+    log("  AESO generation section:", (sec.group(1) if sec else txt)[:900])
     if load is None:
         log("  AESO text sample:", txt[:1500])
         raise ValueError("could not read AIL")
@@ -600,41 +633,49 @@ def aeso():
 
 
 # ---------------------------------------------------------------- ONS (Brazil)
+ONS_SUB = {"sudesteECentroOeste": "SE/CO", "sul": "S", "nordeste": "NE", "norte": "N"}
+ONS_FUEL = {"hidraulica": "Hydro", "termica": "Other", "eolica": "Wind", "nuclear": "Nuclear", "solar": "Solar", "mmgd": "Solar",
+            "itaipu50HzBrasil": "Hydro", "itaipu60Hz": "Hydro"}
+
+
 def ons():
     d = get("https://integra.ons.org.br/api/energiaagora/GetBalancoEnergetico/null").json()
-    log("  ONS keys:", list(d.keys())[:20], json.dumps(d)[:400])
-    fuels, load, links, regions = {}, 0.0, [], []
-    sin = d.get("sin") or d.get("SIN") or {}
-    for sub in ("sudesteECentroOeste", "sul", "nordeste", "norte"):
+    log("  ONS internacional:", json.dumps(d.get("internacional"))[:300], "intercambio:", json.dumps(d.get("intercambio"))[:300])
+    fuels, regions, links = {}, [], []
+    load = gen = 0.0
+    dist = 0.0
+    for sub, short in ONS_SUB.items():
         s = d.get(sub) or {}
         gt = s.get("geracao") or {}
-        regions.append({"id": sub, "load": rnd(num(s.get("cargaVerificada"))), "gen": rnd(num(gt.get("total")))})
-    g = sin.get("geracao") if sin else None
-    if not g:
-        g = {}
-        for sub in ("sudesteECentroOeste", "sul", "nordeste", "norte"):
-            for k, v in ((d.get(sub) or {}).get("geracao") or {}).items():
-                g[k] = (g.get(k) or 0) + (num(v) or 0)
-    for k, v in g.items():
-        f = {"hidraulica": "Hydro", "termica": "Other", "eolica": "Wind", "nuclear": "Nuclear", "solar": "Solar"}.get(k)
-        if f:
-            addf(fuels, f, num(v))
-    load = num(sin.get("cargaVerificada")) if sin else None
-    if load is None:
-        load = sum(r["load"] or 0 for r in regions) or None
-    inter = d.get("internacional") or {}
-    for k, v in inter.items():
-        links.append({"name": k.capitalize(), "mw": num(v)})
-    ts = d.get("Data") or d.get("data") or d.get("instante")
+        for k, v in gt.items():
+            if k in ONS_FUEL:
+                addf(fuels, ONS_FUEL[k], num(v))
+        dist += num(gt.get("mmgd")) or 0
+        l, g = num(s.get("cargaVerificada")), num(gt.get("total"))
+        imp, exp = num(s.get("importacao")), num(s.get("exportacao"))
+        regions.append({"id": short, "load": rnd(l), "gen": rnd(g), "net_import": rnd((imp or 0) - (exp or 0)) if imp is not None or exp is not None else None})
+        load += l or 0
+        gen += g or 0
+    for k, v in (d.get("internacional") or {}).items():
+        v = num(v.get("valor") if isinstance(v, dict) else v)
+        if v is not None:
+            links.append({"name": {"paraguai": "Paraguay", "uruguai": "Uruguay"}.get(k.lower(), k.capitalize()), "mw": v})
+    ts = d.get("Data")
     try:
-        tsu = iso(datetime.fromisoformat(ts.replace("Z", "+00:00")))
+        tsu = iso(datetime.fromisoformat(ts))
     except Exception:  # noqa: BLE001
         tsu = iso(NOW)
-    put("br", {"ts": tsu, "load": load, "fuels": fuels, "regions": regions, "links": links,
-               "net_import": sum(l["mw"] or 0 for l in links) if links else None,
-               "fuel_note": "ONS reports thermal as one total (gas, coal, oil, biomass), shown here as 'Other'.",
-               "load_note": "ONS verified load for the National Interconnected System (SIN).", "gen_note": "SIN generation by source.",
+    put("br", {"ts": tsu, "load": load or None, "gen": gen or None, "fuels": fuels, "regions": regions, "links": links,
+               "net_import": sum(l["mw"] for l in links) if links else None,
+               "fuel_note": f"ONS reports thermal as one total (gas, coal, oil, biomass), shown here as 'Other'. Solar includes {fmt_mw(dist)} of estimated distributed (rooftop) solar (MMGD). Hydro includes Brazil's share of Itaipu.",
+               "net_import_note": "International exchanges as published by ONS (sign as published: + = into Brazil).",
+               "load_note": "ONS verified load (carga verificada) for the National Interconnected System (SIN), summed over the four subsystems.",
+               "gen_note": "SIN generation by source, including estimated distributed solar.",
                "source": SRC["ons"]})
+
+
+def fmt_mw(v):
+    return f"{v / 1000:.1f} GW" if v >= 1000 else f"{round(v)} MW"
 
 
 # ---------------------------------------------------------------- Energinet (Denmark)
