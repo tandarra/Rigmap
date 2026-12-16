@@ -807,9 +807,11 @@ def energinet():
 
 
 # ---------------------------------------------------------------- Taipower (Taiwan)
-TW_FUEL = [(r"nuclear", "Nuclear"), (r"coal", "Coal"), (r"lng|gas", "Gas"), (r"co-?gen", "Other"), (r"oil|diesel", "Oil"),
-           (r"pumping load", "Storage"), (r"pumping gen", "Storage"), (r"storage", "Storage"), (r"hydro", "Hydro"), (r"wind", "Wind"),
-           (r"solar", "Solar"), (r"geothermal", "Geothermal"), (r"renewable|biomass|waste", "Biomass")]
+TW_FUEL = [("核能", "Nuclear"), ("燃煤", "Coal"), ("汽電共生", "Other"), ("燃氣", "Gas"), ("燃油", "Oil"), ("輕油", "Oil"),
+           ("抽蓄", "Storage"), ("儲能", "Storage"), ("水力", "Hydro"), ("風力", "Wind"), ("太陽能", "Solar"), ("地熱", "Geothermal"),
+           ("生質", "Biomass"), ("再生", "Biomass"),
+           (r"nuclear", "Nuclear"), (r"coal", "Coal"), (r"lng|gas", "Gas"), (r"co-?gen", "Other"), (r"oil|diesel", "Oil"),
+           (r"pumping", "Storage"), (r"storage", "Storage"), (r"hydro", "Hydro"), (r"wind", "Wind"), (r"solar", "Solar")]
 
 
 def taipower():
@@ -822,33 +824,35 @@ def taipower():
     d = json.loads(raw.decode("utf-8-sig"))
     keys = list(d.keys())
     log("  Taipower keys:", keys[:5], json.dumps(d)[:300])
-    when = next((v for k, v in d.items() if isinstance(v, str) and re.match(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}", v)), None)
-    rows = d.get("aaData") or next((v for v in d.values() if isinstance(v, list)), [])
+    when = d.get("DateTime") or next((v for k, v in d.items() if isinstance(v, str) and re.match(r"\d{4}-\d{2}-\d{2}", v)), None)
+    rows = d.get("aaData") or []
     fuels, pumping = {}, 0.0
     for r in rows:
-        if isinstance(r, dict):
-            r = list(r.values())
-        if len(r) < 5:
+        if isinstance(r, dict):   # keys: 機組類型 (type), 機組名稱 (unit), 裝置容量(MW), 淨發電量(MW) (net output), ...
+            typ = str(next((v for k, v in r.items() if "類型" in k), ""))
+            unit = str(next((v for k, v in r.items() if "名稱" in k), ""))
+            out = next((v for k, v in r.items() if k.startswith("淨發電量") and "比" not in k), None)
+        elif len(r) >= 5:
+            typ, unit, out = str(r[0]), str(r[2]), r[4]
+        else:
             continue
-        typ = re.sub(r"<[^>]+>", "", str(r[0]))
-        unit = str(r[2])
-        if "小計" in unit or "subtotal" in unit.lower():
+        typ = re.sub(r"<[^>]+>", "", typ)
+        if "小計" in unit or "subtotal" in unit.lower() or "合計" in unit:
             continue
-        v = num(re.sub(r"\(.*?\)", "", str(r[4])).strip())
+        v = num(re.sub(r"\(.*?\)", "", str(out)).strip())
         if v is None:
             continue
-        m = re.search(r"\(([^)]+)\)", typ)
-        eng = (m.group(1) if m else typ).lower()
-        f = next((f for pat, f in TW_FUEL if re.search(pat, eng)), "Other")
-        if "pumping load" in eng or "抽蓄負載" in typ:
+        f = next((f for pat, f in TW_FUEL if re.search(pat, typ, re.I)), "Other")
+        if "負載" in typ or "pumping load" in typ.lower():
             v = -abs(v)
             pumping += v
         addf(fuels, f, v)
+    log("  Taipower types:", sorted({str(next((v for k, v in r.items() if "類型" in k), "")) for r in rows if isinstance(r, dict)})[:30])
     if not fuels:
         raise ValueError("no unit rows")
     gen = sum(v for v in fuels.values() if v > 0)
     try:
-        ts = iso(datetime.strptime(when.strip(), "%Y-%m-%d %H:%M").replace(tzinfo=timezone(timedelta(hours=8))))
+        ts = iso(datetime.fromisoformat(when.strip().replace(" ", "T")[:16]).replace(tzinfo=timezone(timedelta(hours=8))))
     except Exception:  # noqa: BLE001
         ts = iso(NOW)
     put("tw", {"name": "Taiwan", "country": "Taiwan", "names": ["Taiwan"], "lat": 23.7, "lon": 121.0, "ts": ts,
