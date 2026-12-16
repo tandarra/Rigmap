@@ -30,6 +30,7 @@ SOURCES = [
     {"name": "OurAirports", "license": "Public domain", "url": "https://ourairports.com/data/"},
     {"name": "OpenStreetMap (railways)", "license": "ODbL — © OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright"},
     {"name": "RigMap curated ports (approximate)", "license": "CC0", "url": "https://github.com/tandarra/rigmap"},
+    {"name": "RigMap curated mines (data/mines_curated.csv)", "license": "CC0", "url": "https://github.com/tandarra/rigmap/blob/main/data/mines_curated.csv"},
 ]
 COMMS = ["Iron ore", "Coal", "Gold", "Copper", "Lithium", "Nickel", "Bauxite", "Uranium", "Rare earths", "Zinc / lead", "Silver", "Diamonds", "Mineral sands", "Other"]
 # order matters: first match wins for the primary commodity
@@ -592,9 +593,22 @@ PORTS = [
     (-28.80, 32.08, "Richards Bay Coal Terminal", "Thermal coal"),
     (-33.03, 17.95, "Saldanha Bay", "Iron ore (Kumba)"),
     (68.43, 17.42, "Narvik", "Iron ore (LKAB)"),
+    (-38.16, 174.68, "Taharoa offshore loading terminal", "Ironsand (Taharoa Ironsands)"),
 ]
 ports = [[la, lo, n, c, 1] for la, lo, n, c in PORTS]
 
+
+# ---------- 6. curated mines (fills gaps in Wikidata/OSM; replaces near-duplicates) ----------
+def _tok(n):
+    return set(re.findall(r"[a-z]{3,}", n.lower())) - {"mine", "mines", "mining", "the", "and", "project", "opencast", "pit"}
+for c in csv.DictReader(open(ROOT / "data/mines_curated.csv", encoding="utf-8")):
+    la, lo = float(c["lat"]), float(c["lon"])
+    for k in [k for k, m in mines.items() if km(la, lo, m["lat"], m["lon"]) < 5 and _tok(m["name"]) & _tok(c["name"])]:
+        print("curated", c["name"], "replaces", mines[k]["name"]); del mines[k]
+    mines[c["id"]] = {"lat": la, "lon": lo, "name": c["name"], "comm": c["commodity"] if c["commodity"] in COMMS else "Other", "prods": c["products"],
+                      "status": c["status"] or "o", "country": c["country"], "op": c["operator"], "own": c["owner"], "start": c["start"], "end": c["end"],
+                      "id": c["id"], "wiki": c["wiki"], "image": "", "src": 6, "note": c.get("note", "")}
+print("curated mines:", sum(1 for m in mines.values() if m["src"] == 6))
 
 # ---------- write ----------
 if not mines:
@@ -605,7 +619,7 @@ for m in sorted(mines.values(), key=lambda m: (m["lat"], m["lon"])):
     ai, ak = nearest_airport(m["lat"], m["lon"])
     mine_rows.append([m["lat"], m["lon"], m["name"], T["comms"].get(m["comm"], 13), m["prods"] if m["prods"].lower() != m["comm"].lower() else "", m["status"],
                       ix("countries", m["country"]), ix("companies", m["op"]), ix("companies", m["own"]), m["start"], m["end"], m["id"], m["wiki"], m["image"],
-                      m["src"], ai, ak])
+                      m["src"], ai, ak] + ([m["note"]] if m.get("note") else []))
 camp_rows = []
 for c in camps:
     ai, ak = nearest_airport(c["lat"], c["lon"])

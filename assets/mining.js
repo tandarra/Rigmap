@@ -54,10 +54,10 @@
     D = d; COMPANIES = comps || {}; delete COMPANIES._note;
     const tbl = (t, i) => (i != null && i >= 0 ? d[t][i] : "");
     A = d.airports.map(([lat, lon, name, iata, icao, type, sched, ci, town], i) => ({ i, lat, lon, name, iata, icao, type, sched, country: tbl("countries", ci), town, fifo: !!(iata || sched) }));
-    M = d.mines.map(([lat, lon, name, cmi, prods, status, ci, oi, wi, start, end, id, wiki, image, src, ai, ak], i) => {
+    M = d.mines.map(([lat, lon, name, cmi, prods, status, ci, oi, wi, start, end, id, wiki, image, src, ai, ak, note], i) => {
       const op = tbl("companies", oi), own = tbl("companies", wi), comm = d.comms[cmi] || "Other";
       const cop = op ? companyOf(op) : "", cown = own ? companyOf(own) : "";
-      return { kind: "mine", i, lat, lon, name, comm, prods, status, country: tbl("countries", ci), op, own, cop, cown, start, end, id, wiki, image, src, ap: A[ai], apkm: ak,
+      return { kind: "mine", i, lat, lon, name, comm, prods, status, country: tbl("countries", ci), op, own, cop, cown, start, end, id, wiki, image, src, note: note || "", ap: A[ai], apkm: ak,
         score: (wiki ? 3 : 0) + (image ? 2 : 0) + (op || own ? 1 : 0) + (COMPANIES[cop] || COMPANIES[cown] ? 2 : 0) + (comm !== "Other" ? 1 : 0),
         search: `${name} ${op} ${own} ${COMP[cop]?.name || ""} ${COMP[cown]?.name || ""} ${comm} ${prods} ${tbl("countries", ci)}`.toLowerCase() };
     });
@@ -266,7 +266,8 @@
   function recordURL(id) {
     if (/^Q\d+$/.test(id)) return `https://www.wikidata.org/wiki/${id}`;
     const m = /^osm-([nwr])(\d+)$/.exec(id);
-    return m ? `https://www.openstreetmap.org/${{ n: "node", w: "way", r: "relation" }[m[1]]}/${m[2]}` : "";
+    if (m) return `https://www.openstreetmap.org/${{ n: "node", w: "way", r: "relation" }[m[1]]}/${m[2]}`;
+    return /^[a-z]{2}-/.test(id) ? "https://github.com/tandarra/rigmap/blob/main/data/mines_curated.csv" : "";
   }
   const photoHTML = (src, page, credit) => `<img class="bg" src="${esc(src)}" alt="" aria-hidden="true" referrerpolicy="no-referrer" onerror="this.remove()">
     <img class="photo" src="${esc(src)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.querySelectorAll('img').forEach(i=>i.remove())">
@@ -324,13 +325,14 @@
           <div class="fact"><span>Status</span><b>${m.status === "o" ? "Operating <span class='muted'>(no closure recorded)</span>" : "Closed"}</b></div>
           <div class="fact full"><span>Closest airport for FIFO</span><b>${airLine(m.ap, m.apkm)}</b></div>
         </div>
-        <p class="note">Source: ${m.src === 0 ? `<a href="${esc(rec)}" target="_blank" rel="noopener">Wikidata</a> (CC0)` : `<a href="${esc(rec)}" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL)`}, record ${esc(m.id)}. Volunteer-maintained — operator, owner and status may be out of date.</p>
+        ${m.note ? `<p class="note">${esc(m.note)}</p>` : ""}
+        <p class="note">Source: ${m.src === 0 ? `<a href="${esc(rec)}" target="_blank" rel="noopener">Wikidata</a> (CC0)` : m.src === 6 ? `<a href="${esc(rec)}" target="_blank" rel="noopener">RigMap curated list</a> — corrections welcome` : `<a href="${esc(rec)}" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL)`}, record ${esc(m.id)}.${m.src === 6 ? "" : " Volunteer-maintained — operator, owner and status may be out of date."}</p>
         <h4 class="sec">Nearest FIFO camps</h4>${navList(camps, "data-gc", (c) => c.op ? COMP[c.cop]?.name || c.op : "")}
         <h4 class="sec">Weather now</h4><div id="wx"></div>
         <h4 class="sec">Verify &amp; explore</h4>
         <div class="links">
           ${link(m.wiki ? `https://en.wikipedia.org/wiki/${encodeURIComponent(m.wiki).replace(/%2F/g, "/")}` : `https://en.wikipedia.org/w/index.php?search=${q}`, "📚", "Wikipedia", m.wiki ? "article" : "search")}
-          ${link(rec, "📄", m.src === 0 ? "Wikidata" : "OpenStreetMap", "source record")}
+          ${link(rec, "📄", m.src === 0 ? "Wikidata" : m.src === 6 ? "RigMap list" : "OpenStreetMap", "source record")}
           ${commonLinks(m.name, m.lat, m.lon, `mine ${COMP[ck]?.name || m.op || ""}`)}
           ${m.ap ? `<a href="#" data-ga="${m.ap.i}" class="mn-go">✈️<span>${esc(m.ap.iata || m.ap.icao)} airport<small>${fmtKm(m.apkm)} away</small></span></a>` : ""}
           <a href="#mine=${esc(encodeURIComponent(m.id))}" data-copy>🔗<span>Copy link<small>share this mine</small></span></a>
