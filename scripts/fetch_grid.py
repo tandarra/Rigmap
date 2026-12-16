@@ -805,7 +805,13 @@ TW_FUEL = [(r"nuclear", "Nuclear"), (r"coal", "Coal"), (r"lng|gas", "Gas"), (r"c
 
 
 def taipower():
-    d = json.loads(get("https://service.taipower.com.tw/data/opendata/apply/file/d006001/001.json").content.decode("utf-8-sig"))
+    url = "https://service.taipower.com.tw/data/opendata/apply/file/d006001/001.json"
+    try:
+        raw = get(url, timeout=(15, 90)).content
+    except requests.exceptions.Timeout:
+        time.sleep(5)
+        raw = get(url, timeout=(15, 90)).content
+    d = json.loads(raw.decode("utf-8-sig"))
     keys = list(d.keys())
     log("  Taipower keys:", keys[:5], json.dumps(d)[:300])
     when = next((v for k, v in d.items() if isinstance(v, str) and re.match(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}", v)), None)

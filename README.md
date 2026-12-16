@@ -65,6 +65,17 @@ To set a value by hand, fill these optional columns:
 - Photos come from operator websites, through the `og:image` tag on each rig's spec page, or from Wikimedia Commons with the author and licence shown.
 - This project is not affiliated with any operator.
 
+## Live grid (Energy tab)
+
+`grid.yml` runs `scripts/fetch_grid.py` about every 15 minutes. It writes `data/grid_live.json` (latest load, generation, fuel mix and net imports per grid) and `data/grid_history.json` (the last 24 hours at 15-minute steps, for the sparklines). Each grid carries its own source, licence and timestamp. If a source fails, the last good reading is kept and marked stale.
+
+Free, no-key sources: Energy-Charts / Fraunhofer ISE (most of Europe), Elexon (Great Britain), AEMO NEMWeb (eastern Australia), AEMO WA (WEM), CAISO, ERCOT, NYISO, MISO, IESO (Ontario), AESO (Alberta), Hydro-Québec, ONS (Brazil), Energinet (Denmark) and Taipower (Taiwan).
+
+Optional free keys add more grids. Add them as repo secrets (Settings → Secrets and variables → Actions):
+
+- `EIA_API_KEY`: register at https://www.eia.gov/opendata/register.php. Adds the US Lower 48 total plus PJM, SPP, ISO-NE, Southern, TVA, BPA and FPL.
+- `EMI_API_KEY`: sign up at https://emi.developer.azure-api.net/ and subscribe to the real-time dispatch API. Adds New Zealand.
+
 ## Country working folders (production & LNG)
 
 Production assets live in **one folder per country** — [`data/countries/<country>/`](data/countries/) — with
