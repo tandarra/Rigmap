@@ -167,7 +167,8 @@ def sparql(q):
 try:
     q = """
 SELECT ?item ?itemLabel ?coord ?cap ?ownLabel ?opLabel ?start ?end ?stateLabel ?typeLabel ?countryLabel ?article WHERE {
-  ?item wdt:P31/wdt:P279* wd:Q159719; wdt:P625 ?coord.
+  ?item wdt:P31/wdt:P279* wd:Q159719; wdt:P625 ?coord; p:P625/psv:P625/wikibase:geoLongitude ?lon.
+  FILTER(?lon >= LON0 && ?lon < LON1)
   OPTIONAL { ?item wdt:P2109 ?cap. }
   OPTIONAL { ?item wdt:P127 ?own. }
   OPTIONAL { ?item wdt:P137 ?op. }
@@ -180,8 +181,16 @@ SELECT ?item ?itemLabel ?coord ?cap ?ownLabel ?opLabel ?start ?end ?stateLabel ?
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul,es,fr,de,pt,ru,zh,ja". }
 }"""
     seen, added, merged = {}, 0, 0
-    res = sparql(q)
-    if not res:
+    res, ok = [], True
+    for lon0 in range(-180, 180, 30):          # in longitude bands — one big query gets cut off mid-response
+        part = sparql(q.replace("LON0", str(lon0)).replace("LON1", str(lon0 + 30)))
+        print(f"wikidata band {lon0}..{lon0 + 30}: {len(part)} rows")
+        if not part and lon0 in (-120, -90, 0, 90, 120):   # bands that always have plants
+            ok = False
+        res += part
+        time.sleep(3)
+    if not ok:
+        res = []
         reuse_previous(1)
     for b in res:
         qid = b["item"]["value"].rsplit("/", 1)[-1]
