@@ -46,7 +46,7 @@
     const f = Object.entries(g.fuels || {});
     const tot = f.filter(([, v]) => v > 0).reduce((s, [, v]) => s + v, 0);
     if (!f.length) return "";
-    return `<div class="gl-fuels">${f.map(([k, v]) => `<span><i style="background:${FUEL[k] || FUEL.Other}"></i>${esc(k)} <b>${fmt(v)}</b>${v > 0 && tot ? ` <small>${Math.round((v / tot) * 100)}%</small>` : v < 0 ? " <small>charging</small>" : ""}</span>`).join("")}</div>`;
+    return `<div class="gl-fuels">${f.map(([k, v]) => `<span><i style="background:${FUEL[k] || FUEL.Other}"></i>${esc(k)} <b>${fmt(v)}</b>${v > 0 && tot ? ` <small>${Math.round((v / tot) * 100)}%</small>` : v < 0 && k === "Storage" ? " <small>charging</small>" : ""}</span>`).join("")}</div>`;
   }
   function flow(g) {
     if (g.net_import == null) return "";
@@ -87,11 +87,11 @@
     const split = g.gen_split ? Object.entries(g.gen_split).filter(([, v]) => v != null) : [];
     const links = (g.links || []).slice().sort((a, b) => Math.abs(b.mw) - Math.abs(a.mw)).slice(0, 10);
     return `<div class="gl-card" data-id="${esc(g.id)}">
-      <div class="gl-head"><b>${esc(g.name)}</b>${g.names && g.name !== g.country ? `<span class="muted">${esc(g.country)}</span>` : ""}<button class="gl-x" aria-label="Collapse">×</button></div>
+      <div class="gl-head"><b>${esc(g.name)}</b>${g.country && !g.name.includes(g.country) ? `<span class="muted">${esc(g.country)}</span>` : ""}<button class="gl-x" aria-label="Collapse">×</button></div>
       <div class="gl-big">
         <div><span>Load</span><b>${fmt(g.load)}</b></div>
         <div><span>Generation</span><b>${fmt(g.gen)}</b></div>
-        <div><span>Net flow</span><b class="small">${g.net_import == null ? "—" : g.net_import > 0.5 ? `▼ ${fmt(g.net_import)}<small>import</small>` : g.net_import < -0.5 ? `▲ ${fmt(-g.net_import)}<small>export</small>` : `0<small>${g.islanded ? "no links to other grids" : "balanced"}</small>`}</b></div>
+        <div><span>Net flow</span><b class="small">${g.net_import == null ? "—" : g.net_import > 0.5 ? `▼ ${fmt(g.net_import)}<small>import</small>` : g.net_import < -0.5 ? `▲ ${fmt(-g.net_import)}<small>export</small>` : `0<small>${g.islanded ? "islanded" : "balanced"}</small>`}</b></div>
       </div>
       ${mixBar(g)}${mixLegend(g)}
       ${split.length ? `<div class="gl-fuels">${split.map(([k, v]) => `<span>${esc(k)} <b>${fmt(v)}</b></span>`).join("")}</div>` : ""}
@@ -123,7 +123,10 @@
     const newest = Math.min(...G.map(ageMin));
     let html = `<h3>Live grid <span class="hint">${G.length} grids · load vs generation · ${esc(ago(newest))}</span></h3>`;
     if (sel.length) {
-      html += sel.map(card).join("");
+      // a country with several grids (US, Canada, Australia): biggest one open, the rest as rows you can open
+      const ss = sel.slice().sort((a, b) => (b.load ?? b.gen ?? 0) - (a.load ?? a.gen ?? 0)), mx = ss[0].load ?? ss[0].gen ?? 1;
+      html += card(ss[0]);
+      if (ss.length > 1) html += `<ul class="gl-list">${ss.slice(1).map((g) => (open.has(g.id) ? `<li class="gl-open">${card(g)}</li>` : row(g, mx))).join("")}</ul>`;
       html += `<button class="linkbtn gl-all" data-a="clear">See all ${G.length} live grids</button>`;
     } else {
       const list = G.slice().sort((a, b) => (b.load ?? b.gen ?? 0) - (a.load ?? a.gen ?? 0));
@@ -147,7 +150,14 @@
     const r = e.target.closest("[data-id]");
     if (!r) return;
     const id = r.dataset.id;
-    if (x) { open.delete(id); if (matches(G.find((g) => g.id === id) || {})) return; }
+    if (x) {
+      open.delete(id);
+      const sel = G.filter(matches).sort((a, b) => (b.load ?? b.gen ?? 0) - (a.load ?? a.gen ?? 0));
+      if (sel[0] && sel[0].id === id) {   // closing the featured card clears the country filter
+        const fc = document.getElementById("f-country");
+        if (fc) { fc.value = ""; fc.dispatchEvent(new Event("change")); }
+      }
+    }
     else if (r.classList.contains("gl-row")) open.add(id);
     else return;
     render();

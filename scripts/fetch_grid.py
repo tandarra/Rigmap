@@ -72,7 +72,9 @@ def addf(fuels, k, v):
 
 def finish(g):
     """Round numbers, drop zero fuels, fill gen from fuels when the source gave no total."""
-    f = {k: rnd(v) for k, v in (g.get("fuels") or {}).items() if v is not None and abs(v) >= 0.5}
+    # negative output on a non-storage fuel is station auxiliary load, not generation: show it as zero
+    f = {k: rnd(v if v > 0 or k == "Storage" else 0) for k, v in (g.get("fuels") or {}).items() if v is not None}
+    f = {k: v for k, v in f.items() if abs(v) >= 0.5}
     g["fuels"] = dict(sorted(f.items(), key=lambda kv: -kv[1]))
     if g.get("gen") is None and f:
         g["gen"] = sum(v for v in f.values() if v > 0)
@@ -512,13 +514,14 @@ def ercot():
             continue
         addf(fuels, ER_FUEL.get(k.lower().strip(), "Other"), num(v.get("gen") if isinstance(v, dict) else v))
     ts = datetime.fromisoformat(tlast)
-    load = None
+    load, dser = None, []
     try:
         sd = get("https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json").json()
         rows = [r for r in (sd.get("data") or []) if num(r.get("demand")) is not None and r.get("timestamp")]
         rows = [r for r in rows if datetime.fromisoformat(r["timestamp"]) <= datetime.now(timezone.utc)]
         if rows:
             load = num(rows[-1]["demand"])
+            dser = [(datetime.fromisoformat(r["timestamp"]).timestamp(), num(r["demand"]), None) for r in rows]
     except Exception as e:  # noqa: BLE001
         log("  ERCOT supply-demand failed:", e)
     ser = []
@@ -526,6 +529,7 @@ def ercot():
         for tt, row in data[day].items():
             gi = sum((num(v.get("gen") if isinstance(v, dict) else v) or 0) for v in row.values())
             ser.append((datetime.fromisoformat(tt).timestamp(), None, gi))
+    ser += dser
     put("us-erco", {"ts": iso(ts), "load": load, "fuels": fuels, "net_import": None,
                     "load_note": "ERCOT system demand.", "gen_note": "Generation by fuel from ERCOT's fuel-mix dashboard; storage negative when charging. ERCOT has only small DC ties to other grids.",
                     "source": SRC["ercot"]}, ser)
