@@ -1,0 +1,37 @@
+name: Mining railways (OSM)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 3,17 * *"   # twice a month
+  push:
+    paths: ["scripts/fetch_mining.py", ".github/workflows/mining-rail.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mining-rail-commit
+  cancel-in-progress: false
+
+jobs:
+  rail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests shapely
+      - run: python scripts/fetch_mining.py
+        env:
+          RAIL_ONLY: "1"
+      - name: Commit if changed
+        run: |
+          git config user.name "rigmap-bot"
+          git config user.email "rigmap-bot@users.noreply.github.com"
+          git add data/mining_rail.geojson
+          git diff --cached --quiet && exit 0
+          git commit -m "Mining railways update"
+          git pull --rebase && git push

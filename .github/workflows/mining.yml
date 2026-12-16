@@ -25,6 +25,8 @@ jobs:
           python-version: "3.12"
       - run: pip install requests shapely openpyxl
       - run: python scripts/fetch_mining.py
+        env:
+          SKIP_RAIL: "1"
       - name: Commit if changed
         run: |
           git config user.name "rigmap-bot"
