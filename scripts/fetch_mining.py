@@ -123,14 +123,21 @@ def prev():
 OFFLINE = bool(__import__("os").environ.get("MINING_OFFLINE"))   # local testing: skip Wikidata / Overpass
 
 
-def overpass(q, label, tries=2):
+T0 = time.time()
+OVERPASS_BUDGET = 75 * 60   # stop asking Overpass after this long; failed tiles fall back to the previous file
+
+
+def overpass(q, label, tries=2, force=False):
     """POST a query; on failure try the next mirror, then go round once more after a pause. None if every attempt failed."""
     if OFFLINE:
+        return None
+    if not force and time.time() - T0 > OVERPASS_BUDGET:
+        print(f"overpass {label}: skipped (time budget used)")
         return None
     for attempt in range(tries):
         for ep in OVERPASS:
             try:
-                r = requests.post(ep, data={"data": q}, headers=UA, timeout=400)
+                r = requests.post(ep, data={"data": q}, headers=UA, timeout=200)
                 if r.status_code != 200:
                     raise RuntimeError(f"HTTP {r.status_code}: {r.text[:160]!r}")
                 try:
@@ -150,22 +157,22 @@ def overpass(q, label, tries=2):
     return None
 
 
-def overpass_tiles(body, tiles, label, out="out center tags;", head="[out:json][timeout:300]"):
+def overpass_tiles(body, tiles, label, out="out center tags;", head="[out:json][timeout:180]", force=False):
     """Run the same query over several bounding boxes. Returns (elements, failed_tiles)."""
-    out, failed, keys = {}, [], Counter()
+    found, failed, keys = {}, [], Counter()
     for t in tiles:
-        els = overpass(f"{head}[bbox:{t}];({body});{out}", f"{label} {t}")
+        els = overpass(f"{head}[bbox:{t}];({body});{out}", f"{label} {t}", force=force)
         if els is None:
             failed.append(t)
             continue
         for e in els:
-            out[(e["type"], e["id"])] = e
+            found[(e["type"], e["id"])] = e
             keys.update(e.get("tags", {}).keys())
         time.sleep(3)
     if keys:
         print(f"  {label} tag keys:", [k for k, _ in keys.most_common(30)])
-    print(f"{label}: {len(out)} elements from {len(tiles) - len(failed)}/{len(tiles)} tiles")
-    return list(out.values()), failed
+    print(f"{label}: {len(found)} elements from {len(tiles) - len(failed)}/{len(tiles)} tiles")
+    return list(found.values()), failed
 
 
 def in_tiles(lat, lon, tiles):
@@ -501,8 +508,8 @@ RAIL_WORLD_BODY = (f'way["railway"="rail"]["operator"~"{RAIL_OPS}",i];'
                    'way["railway"="rail"]["name"~"Carajás|Vitória a Minas|Sishen|Saldanha|Ofotbanen|Malmbanan|Ore Line|Mauritania|QNS|Chemin de fer Cartier|Bauxite",i];')
 rail_feats = []
 ways = {}
-els_au, fail_au = overpass_tiles(RAIL_AU_BODY, AU_TILES, "rail Australia", out="out geom tags;")
-els_w, fail_w = overpass_tiles(RAIL_WORLD_BODY, [t for t in WORLD_TILES if not in_tiles(-20, 120, [t])] + ["-30,90,0,135"], "rail world", out="out geom tags;")
+els_au, fail_au = overpass_tiles(RAIL_AU_BODY, AU_TILES, "rail Australia", out="out geom tags;", force=True)
+els_w, fail_w = overpass_tiles(RAIL_WORLD_BODY, [t for t in WORLD_TILES if not in_tiles(-20, 120, [t])] + ["-30,90,0,135"], "rail world", out="out geom tags;", force=True)
 rail_failed = fail_au + fail_w
 for el in els_au + els_w:
     if el.get("type") == "way" and el.get("geometry"):
