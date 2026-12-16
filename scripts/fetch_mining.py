@@ -280,7 +280,7 @@ if RAIL_REGION == "world":
 # Australia: Geoscience Australia's Foundation Rail Infrastructure (CC BY 4.0) — authoritative and far more reliable than Overpass
 GA_RAIL = "https://services.ga.gov.au/gis/rest/services/Foundation_Rail_Infrastructure/MapServer/1/query"
 MINING_RAIL_RX = re.compile(r"rio tinto|hamersley|robe river|pilbara|bhp|mt newman|mount newman|goldsworthy|fortescue|\bfmg\b|roy hill|hancock|aurizon|"
-                            r"arc infrastructure|brookfield|goonyella|blackwater|moura|newlands|goonyella|hunter valley|coal|\\bore\\b|\\bmines?\\b|mining|bauxite|"
+                            r"arc infrastructure|brookfield|goonyella|blackwater|moura|newlands|goonyella|hunter valley|coal|\bore\b|\bmines?\b|mining|bauxite|"
                             r"alcoa|south32|glencore|whitehaven|yancoal|anglo|peabody|mineral resources|atlas iron|one rail|genesee", re.I)
 ga_ok = False
 if not SKIP_RAIL and RAIL_REGION != "world":
