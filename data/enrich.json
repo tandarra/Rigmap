@@ -23,12 +23,7 @@
    "image_page": "https://commons.wikimedia.org/wiki/File:Cruzador_Almirante_Barroso_1.jpg"
   },
   "almirante-tamandar": {},
-  "anchor": {
-   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Liebherr_drilling_LB_36_rig_ANCHOR.jpg/1280px-Liebherr_drilling_LB_36_rig_ANCHOR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "image_credit": "PvOberstein",
-   "image_license": "CC0",
-   "image_page": "https://commons.wikimedia.org/wiki/File:Liebherr_drilling_LB_36_rig_ANCHOR.jpg"
-  },
+  "anchor": {},
   "angel": {},
   "angola-lng": {},
   "aplng-plant": {},
@@ -184,12 +179,7 @@
    "image_page": "https://commons.wikimedia.org/wiki/File:Offshore-Heidrun_%288220915890%29.jpg",
    "wiki": "https://en.wikipedia.org/wiki/Heidrun_oil_field"
   },
-  "hibernia": {
-   "image": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Hibernia_%28Cunard%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "image_credit": "James E. Buttersworth",
-   "image_license": "Public domain",
-   "image_page": "https://commons.wikimedia.org/wiki/File:Hibernia_(Cunard).jpg"
-  },
+  "hibernia": {},
   "hides-gcp": {},
   "hidra": {},
   "hilli-episeyo": {},
@@ -1335,5 +1325,5 @@
   "yas": {},
   "zirku": {}
  },
- "updated": "2026-12-16T16:59:43Z"
+ "updated": "2026-12-21T11:34:01Z"
 }
